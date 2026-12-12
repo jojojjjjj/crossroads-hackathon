@@ -1,0 +1,94 @@
+[
+  {
+    "branch": "投机解码", "key": "verification-and-acceptance",
+    "zh": "验证与接受规则", "en": "Verification and acceptance",
+    "papers": [
+      "arxiv:1811.03115", "arxiv:2203.16487", "arxiv:2211.17192",
+      "arxiv:2302.01318", "arxiv:2501.19309", "arxiv:2502.05202"
+    ]
+  },
+  {
+    "branch": "投机解码", "key": "draft-generation",
+    "zh": "草稿生成", "en": "Draft generation",
+    "papers": [
+      "arxiv:2311.08252", "arxiv:2401.10774", "arxiv:2401.15077", "arxiv:2402.01528",
+      "arxiv:2402.02057", "arxiv:2402.05109", "arxiv:2403.09919", "arxiv:2503.01840"
+    ]
+  },
+  {
+    "branch": "投机解码", "key": "trees-and-budgets",
+    "zh": "候选树与投机预算", "en": "Draft trees and budgets",
+    "papers": [
+      "arxiv:2305.09781", "arxiv:2402.12374", "arxiv:2405.04304",
+      "arxiv:2406.14066", "arxiv:2406.16858"
+    ]
+  },
+  {
+    "branch": "投机解码", "key": "early-exit-and-self-speculation",
+    "zh": "提前退出与自投机", "en": "Early exit and self-speculation",
+    "papers": [
+      "arxiv:2207.07061", "arxiv:2309.08168", "arxiv:2404.16710",
+      "arxiv:2404.18911", "arxiv:2410.06916"
+    ]
+  },
+  {
+    "branch": "投机解码", "key": "sparse-cache-drafting",
+    "zh": "稀疏缓存草稿", "en": "Sparse-cache drafting",
+    "papers": ["arxiv:2404.11912", "arxiv:2408.11049"]
+  },
+  {
+    "branch": "注意力内核", "key": "tiling-and-partitioning",
+    "zh": "分块与工作划分", "en": "Tiling and work partitioning",
+    "papers": ["arxiv:2112.05682", "arxiv:2205.14135", "arxiv:2307.08691"]
+  },
+  {
+    "branch": "注意力内核", "key": "decode-parallelism",
+    "zh": "解码并行", "en": "Decode parallelism",
+    "papers": ["arxiv:2311.01282", "arxiv:2405.10480"]
+  },
+  {
+    "branch": "注意力内核", "key": "hardware-pipelines",
+    "zh": "硬件专用流水线", "en": "Hardware-specific pipelines",
+    "papers": ["arxiv:2407.08608", "arxiv:2506.01969"]
+  },
+  {
+    "branch": "注意力内核", "key": "mask-and-layout-interfaces",
+    "zh": "掩码与缓存布局接口", "en": "Mask and cache layout interfaces",
+    "papers": ["arxiv:2410.01359", "arxiv:2412.05496", "arxiv:2501.01005"]
+  },
+  {
+    "branch": "共同基础", "key": "attention-and-normalization",
+    "zh": "注意力与归一化", "en": "Attention and normalization",
+    "papers": ["arxiv:1706.03762", "arxiv:1805.02867"]
+  },
+  {
+    "branch": "共同基础", "key": "context-and-position",
+    "zh": "上下文与位置", "en": "Context and position",
+    "papers": ["arxiv:1901.02860", "arxiv:2104.09864"]
+  },
+  {
+    "branch": "共同基础", "key": "kv-heads-and-representations",
+    "zh": "键值头与缓存表示", "en": "KV heads and representations",
+    "papers": ["arxiv:1911.02150", "arxiv:2305.13245", "arxiv:2405.04434"]
+  },
+  {
+    "branch": "共同基础", "key": "multi-device-inference",
+    "zh": "多设备推理", "en": "Multi-device inference",
+    "papers": ["arxiv:2211.05102"]
+  },
+  {
+    "branch": "评估与负载", "key": "workloads-and-measurement",
+    "zh": "负载与性能测量", "en": "Workloads and performance measurement",
+    "papers": ["arxiv:2401.17644", "arxiv:2511.16682"]
+  },
+  {
+    "branch": "评估与负载", "key": "serving-simulation",
+    "zh": "服务仿真", "en": "Serving simulation",
+    "papers": ["arxiv:2405.05465", "arxiv:2408.05499"]
+  },
+  {
+    "branch": "评估与负载", "key": "long-context-evaluation",
+    "zh": "长上下文能力评估", "en": "Long-context evaluation",
+    "papers": ["arxiv:2404.06654"]
+  }
+]

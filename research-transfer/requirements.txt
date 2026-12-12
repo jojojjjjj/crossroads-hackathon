@@ -1,0 +1,8 @@
+jsonschema==4.26.0
+
+# Transitive versions exercised in the Python 3.12 pilot.
+attrs==26.1.0 ; python_version == "3.12"
+jsonschema-specifications==2025.9.1 ; python_version == "3.12"
+referencing==0.37.0 ; python_version == "3.12"
+rpds-py==2026.9.1 ; python_version == "3.12"
+typing-extensions==4.16.0 ; python_version == "3.12"

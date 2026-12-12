@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "basis": "Display assignments from reviewed USES_MECHANISM records in release 0.2.3. Each assignment selects a building for a public concept. It does not attribute invention or priority.",
+  "papers": {
+    "mechanism:tree-verification": "arxiv:2305.09781",
+    "mechanism:cumulative-attention-token-retention": "arxiv:2306.14048",
+    "mechanism:chunk-prefill-mixed-batch": "arxiv:2403.02310",
+    "mechanism:exact-prompt-prefix-kv-reuse": "arxiv:2312.07104",
+    "mechanism:pd-kv-transfer": "arxiv:2401.09670",
+    "mechanism:sparse-kv-draft-full-verify": "arxiv:2404.11912",
+    "mechanism:selective-decode-kv-staging": "arxiv:2608.07009"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "paper_id": "arxiv:2410.10819",
+  "work_id": "W4403571350",
+  "title": "DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads",
+  "version": "v1",
+  "url": "https://arxiv.org/html/2410.10819v1",
+  "sha256": "d00efe25385468b029becff95af20ef7f4bacfa6bd6f6df6d90c6de167629d66",
+  "review": {"decision": "verified", "reviewer": "Crossroads agent source review", "date": "2026-11-21", "content_sha256": "01d8897f934a526402768895ed6150c8a10f62b938dd30394f1060ebdb4735f6"},
+  "topic": "KV cache compression for long-context inference",
+  "publication": {
+    "branch": "KV缓存与复用",
+    "name": "Head-selective KV caching",
+    "phase": "Prefill and decode",
+    "bottleneck": "Storing full historical KV for every head increases the cache footprint.",
+    "quality_reference": "For Llama-3-8B-Instruct-1048K the LongBench averages are 40.21 for DuoAttention and 32.26 for StreamingLLM under the 50% KV budget, and 40.08 for the full-cache reference. Individual task scores vary.",
+    "finding_evidence_id": "longbench-budget",
+    "version_date": "2024-10-14"
+  },
+  "method_id": "arxiv:2410.10819#head-selective-cache",
+  "method": "Calibrate a gate for each KV head with the model weights frozen. At inference, use full attention for retrieval heads and keep the initial sink tokens and a recent window for streaming heads.",
+  "evidence": [
+    {
+      "id": "streamingllm-attribution",
+      "anchor": "S4.SS0.SSS0.Px2",
+      "locator": "Section 4, Approximate Attention",
+      "needle": "StreamingLLM",
+      "paraphrase": "The authors credit Xiao et al. with retaining an initial token span and a recent window during decoding."
+    },
+    {
+      "id": "gate-calibration",
+      "anchor": "S2.SS2.SSS0.Px2",
+      "locator": "Section 2.2, Optimization-based Identification",
+      "needle": "parameters remaining fixed",
+      "paraphrase": "The gate for each KV head mixes full attention with attention over sink and recent tokens during calibration. The model weights stay fixed. In GQA, a gate covers the query heads sharing that KV head."
+    },
+    {
+      "id": "head-threshold",
+      "anchor": "S2.SS3.SSS0.Px1",
+      "locator": "Section 2.3, equation 4",
+      "needle": "sparsity quantile",
+      "paraphrase": "At deployment, a threshold chosen from a sparsity quantile splits the optimized gate values into retrieval and streaming head assignments."
+    },
+    {
+      "id": "split-cache",
+      "anchor": "S2.SS3.SSS0.Px3",
+      "locator": "Section 2.3, Decoding, figure 5",
+      "needle": "two KV caches",
+      "paraphrase": "Each layer keeps complete token history for retrieval heads and a bounded cache of sink and recent tokens for streaming heads."
+    },
+    {
+      "id": "calibration-setup",
+      "anchor": "S3.SS1.SSS0.Px2",
+      "locator": "Section 3.1, Implementation Details",
+      "needle": "2,000 steps",
+      "paraphrase": "The authors calibrate with synthetic passkeys inserted into BookSum, batch size one, and 128 sink plus 256 recent tokens. Their gate optimization runs for 2,000 steps on A100 GPUs."
+    },
+    {
+      "id": "longbench-budget",
+      "anchor": "A1.T3",
+      "locator": "Appendix A.2, table 3, Average row",
+      "needle": "40.21",
+      "paraphrase": "For Llama-3-8B-Instruct-1048K the LongBench averages are 40.21 for DuoAttention and 32.26 for StreamingLLM under the 50% KV budget, and 40.08 for the full-cache reference. Individual task scores vary."
+    }
+  ],
+  "links": [
+    {
+      "prior_method_id": "arxiv:2309.17453#rolling-cache",
+      "kind": "MODIFIES",
+      "scope": "The change applies to which KV heads retain an initial token span and a recent window during decoding.",
+      "kept": "Streaming heads preserve the attention sinks and the most recent tokens from the rolling-cache policy.",
+      "changed": "DuoAttention assigns a cache policy per KV head and reserves complete history for heads classified as retrieval heads.",
+      "prior_evidence_ids": ["rolling-method"],
+      "evidence_ids": ["streamingllm-attribution", "gate-calibration", "head-threshold", "split-cache", "calibration-setup", "longbench-budget"],
+      "open_conditions": [
+        "Head assignments, the usable retrieval-head ratio, and task accuracy for a new model require verification.",
+        "Online tail latency under mixed request lengths and arrival rates remains unverified by the cited benchmark."
+      ],
+      "reported_conditions": [
+        "The paper calibrates gates for each model using passkey retrieval supervision while keeping model weights fixed.",
+        "The LongBench averages cited here apply to Llama-3-8B-Instruct-1048K at a 50% KV budget for both compressed methods."
+      ],
+      "costs": [
+        "Deployment requires suitable head assignments and separate cache handling for retrieval and streaming heads.",
+        "Retaining all tokens for retrieval heads leaves a memory cost that grows with context length."
+      ]
+    }
+  ]
+}

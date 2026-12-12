@@ -1,0 +1,20 @@
+{
+  "sha256": "836b024bb17e47d97aa3913177b8dc4149a089be7b4cff0c45a367f83d6390de",
+  "size_bytes": 22970963,
+  "duration": 115.0,
+  "frames": 3450,
+  "width": 1920,
+  "height": 1080,
+  "fps": "30/1",
+  "video": "h264",
+  "format": "yuv420p",
+  "audio": "aac",
+  "sample_rate": "48000",
+  "channels": 2,
+  "integrated_lufs": -16.9,
+  "true_peak_dbtp": -3.0,
+  "fast_start": true,
+  "full_decode": true,
+  "black_runs_at_least_100ms": 0,
+  "silence_at_least_1s": 0
+}

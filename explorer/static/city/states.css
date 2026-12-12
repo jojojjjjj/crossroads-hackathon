@@ -1,0 +1,17 @@
+.state-guide { max-width: 1560px; margin: auto; padding: 0 clamp(24px,4vw,76px) 36px; }
+.state-hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(32px,5vh,65px) 0 32px; border-bottom: 1px solid var(--line); }
+.state-hero h1 { font: 560 clamp(32px,3vw,54px)/1.18 var(--serif); margin: 0 0 12px; }
+.state-hero p { max-width: 52%; color: var(--muted); font-size: 15px; line-height: 1.65; }
+.state-skyline { position: absolute; bottom: -12px; right: -2%; height: 92%; width: 43%; display: flex; align-items: flex-end; justify-content: end; opacity: .55; z-index: -1; pointer-events: none; }
+.state-skyline img { width: 36%; max-height: 94%; object-fit: contain; margin-left: -18%; filter: sepia(.26); }
+.state-skyline img:nth-child(even) { width: 30%; }
+.state-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(12px,1.5vw,26px); margin: 28px 0; }
+.state-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-top: 3px solid #8e9a80; padding: clamp(18px,2vw,32px); border-radius: 5px; background: #fbf8ef; }
+.state-card:nth-child(3n+2) { border-top-color: #ad926a; }
+.state-card:nth-child(3n) { border-top-color: #819890; }
+.state-card h2 { display: flex; align-items: center; gap: 9px; margin: 0; font-size: clamp(20px,1.6vw,27px); font-weight: 560; }
+.state-card h2 svg { color: #747e69; }
+.state-card p { margin: 13px 0 18px; line-height: 1.7; font-size: 14px; color: #535b50; }
+.state-value { font: 520 16px/1.4 var(--serif); color: #5a674f; margin-bottom: 14px; }
+.state-actions { margin-top: auto; }
+@media(max-width: 950px) { .state-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }

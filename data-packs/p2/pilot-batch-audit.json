@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "version": "0.2.0-batch001",
+  "cutoff": "2026-11-21",
+  "base_sha256": "864599e7c759fc4657b887a874c24ddd9f722d28f81ab3720d125eeee00eaaa6",
+  "candidate_sha256": "3cf19fc05d3f7a06d8c1a302cb211b1c6b4f1a71536b5980a083158779084265",
+  "candidate_bytes": 1040427,
+  "counts": {
+    "catalog_papers": 247,
+    "added_catalog_papers": 145,
+    "distinct_doi_arxiv_work_aliases": 639,
+    "directed_citations": 4537,
+    "edition_observations": 4537,
+    "citing_catalog_papers": 150,
+    "catalog_to_catalog": 120,
+    "catalog_to_external": 4417,
+    "external_target_stubs": 2352,
+    "reviewed_papers": 102,
+    "methods": 114,
+    "evidence": 341,
+    "reviewed_method_relations": 51,
+    "inherited_documents": 102,
+    "review_receipts": 102,
+    "witnesses_sha256": "a554f380be5449d129ac7f214547b7ec451b672a88c580839a8922befb6122f3",
+    "inherited_prior_work_entries": 24,
+    "method_assertions_and_endpoints_sha256": "e519aafb1a9de5d91daae59b6ea63cc5c7e3da4199fe08e5c7cea6d8c46f417e"
+  },
+  "branches": {
+    "KV缓存与复用": {
+      "catalog": 39,
+      "added": 12
+    },
+    "共同基础": {
+      "catalog": 57,
+      "added": 49
+    },
+    "在线服务调度": {
+      "catalog": 71,
+      "added": 46
+    },
+    "投机解码": {
+      "catalog": 30,
+      "added": 4
+    },
+    "注意力内核": {
+      "catalog": 31,
+      "added": 20
+    },
+    "评估与负载": {
+      "catalog": 19,
+      "added": 14
+    }
+  },
+  "selected_batches": [
+    {
+      "file": "batch-001.json.gz",
+      "sha256": "80269b7ed93336a828901ab19ced9b0eab284a6765786c588d8af3ae1448bcb4",
+      "works": 150,
+      "selection": {
+        "ruleset": "p2-inference-titles-v3",
+        "batch": 1,
+        "candidate_type": "title-screened catalog metadata"
+      },
+      "retrieved_at": "2026-11-21T22:29:03+00:00"
+    }
+  ],
+  "package_only_lookup": {
+    "paper_id": "arxiv:2406.15486",
+    "title": "SampleAttention: Near-Lossless Acceleration of Long Context LLM Inference with Adaptive Structured Sparse Attention",
+    "source_url": "https://openalex.org/W4400025310",
+    "review_status": "catalog_only",
+    "outgoing_citations_to_reviewed_papers": 2
+  },
+  "scope": "Isolated publication trial, retained for verification."
+}

@@ -1,0 +1,237 @@
+{
+  "reviews": [
+    {
+      "work_id": "arxiv:2512.15550",
+      "title": "CTkvr: KV Cache Retrieval for Long-Context LLMs via Centroid then Token Indexing",
+      "read_level": "full_text",
+      "findings": [
+        {
+          "axis": "intervention",
+          "observation": "CTkvr retains sink and recent KV on the GPU and can offload the rest to CPU memory. Its query-centroid index selects historical tokens. This also changes placement and attention execution.",
+          "source": 0,
+          "locator": "Section 3.1.1, construction of the query-centroid index",
+          "needle": "as in StreamingLLM",
+          "anchor": "S3.SS1.SSS1"
+        },
+        {
+          "axis": "retrieval",
+          "observation": "The Llama-3-8B-1M needle evaluation recovered all tested needles across 200K to 1M tokens.",
+          "source": 0,
+          "locator": "Section 4.1.6, Figure 6",
+          "needle": "successfully retrieves all needles",
+          "anchor": "S4.SS1.SSS6"
+        },
+        {
+          "axis": "memory",
+          "observation": "Efficiency tests fix context length at 96K on Llama-3-8B and Yi-9B. Alongside a 48 GB A6000 and a 32 GB V100 the authors emulate a 24 GB device by imposing a limit on the A6000. This is evidence of an enforced capacity in that experiment.",
+          "source": 0,
+          "locator": "Section 4.2.1, system setup and footnote 9",
+          "needle": "imposing a memory limit",
+          "anchor": "S4.SS2.SSS1"
+        },
+        {
+          "axis": "latency",
+          "observation": "The accuracy–efficiency comparison scores RULER on Llama-3-8B and separately measures throughput across batch sizes at 96K. The efficiency endpoint is token throughput.",
+          "source": 0,
+          "locator": "Appendix B.2, Table 7 and Figure 12",
+          "needle": "96k context length setting",
+          "anchor": "A2.SS2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2512.15550v1",
+          "sha256": "8dcf55d7b7db69d9c3fbc91881cf2dc21845f4f0f19c9e121ea263e568c74bf7",
+          "format": "html",
+          "kind": "paper",
+          "version": "v1"
+        }
+      ],
+      "joint_status": "not_established",
+      "remaining": "The 24 GB setting applies to a fixed-length throughput experiment. The paper does not establish matched per-arm whole-device peaks, mixed arrivals carrying the distant-needle items, or arrival-to-final-token P99 on those requests.",
+      "access_notes": [
+        "Read arXiv v1, including the separate system-setup footnote and the joint accuracy/throughput discussion in Appendix B.2."
+      ]
+    },
+    {
+      "work_id": "arxiv:2602.03560",
+      "title": "HySparse: A Hybrid Sparse Attention Architecture with Oracle Token Selection and KV Cache Sharing",
+      "read_level": "full_text",
+      "findings": [
+        {
+          "axis": "intervention",
+          "observation": "A full-attention layer chooses top blocks and shares their indices and KV with later sparse layers. A separate sliding-window branch maintains its local KV. This is a trained architecture.",
+          "source": 0,
+          "locator": "Section 3.1, hybrid block",
+          "needle": "These indices are then reused",
+          "anchor": "S3.SS1.p2"
+        },
+        {
+          "axis": "retrieval",
+          "observation": "At 32K on its 80B MoE, HySparse scores 98.4 on RULER MK3, compared with 77.0 for full attention. The RULER table presents task scores by model and context length.",
+          "source": 0,
+          "locator": "Section 4.3, Table 3 and discussion",
+          "needle": "MK3",
+          "anchor": "S4.SS3.p1"
+        },
+        {
+          "axis": "memory",
+          "observation": "The discussion proposes offloading and prefetching the full-attention cache to reduce GPU memory and to permit larger batches. This passage describes a potential deployment.",
+          "source": 0,
+          "locator": "Section 5, KV offloading proposal",
+          "needle": "offload the full attention",
+          "anchor": "S5.SS0.SSS0.Px2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2602.03560v1",
+          "sha256": "c2430c118a3c84b14af79f8ea729a664197a7465446e9c1fa63ebd841bf301d2",
+          "format": "html",
+          "kind": "paper",
+          "version": "v1"
+        }
+      ],
+      "joint_status": "not_established",
+      "remaining": "No matched whole-device cap, mixed-arrival request trace, distance-binned outcome and request-completion P99 are identified together. Table 3 measures task quality for different trained architectures.",
+      "access_notes": [
+        "Read arXiv v1 including the RULER results, architecture ablations and future-work section."
+      ]
+    },
+    {
+      "work_id": "arxiv:2502.00299",
+      "title": "ChunkKV: Semantic-Preserving KV Cache Compression for Efficient Long-Context LLM Inference",
+      "read_level": "full_text",
+      "findings": [
+        {
+          "axis": "retrieval",
+          "observation": "On the 8K Llama-3-8B-Instruct needle test with a 128-entry KV budget, Figure 3 reports 73.8% for ChunkKV, 65.1% for PyramidKV and 23.7% for StreamingLLM. It plots recovery by insertion depth and context length.",
+          "source": 0,
+          "locator": "Section 4.2, Figure 3",
+          "needle": "accuracy 73.8%",
+          "anchor": "S4.F3"
+        },
+        {
+          "axis": "latency",
+          "observation": "An A40 runs Llama-3-8B-Instruct with batch size one. For each input/output configuration the authors average latency and throughput over ten repetitions, comparing ChunkKV with FullKV.",
+          "source": 0,
+          "locator": "Section 4.3, efficiency measurement protocol for Table 8",
+          "needle": "repeated 10 times",
+          "anchor": "S4.SS3.p2"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2502.00299v5",
+          "sha256": "aca184d7df59648da723bfd13c0a2bd48624cbbc70323a451b275cea2389acd8",
+          "format": "html",
+          "kind": "paper",
+          "version": "v5"
+        }
+      ],
+      "joint_status": "not_established",
+      "remaining": "The retained-KV budget in Figure 3 does not establish a shared total-device limit. Table 8 times isolated batch-one configurations and supplies no completion P99 for a mixed arrival trace of those needle prompts.",
+      "access_notes": [
+        "Reused the version-pinned v5 original already present in the published pilot corpus."
+      ]
+    },
+    {
+      "work_id": "arxiv:2406.02069",
+      "title": "PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling",
+      "read_level": "full_text",
+      "findings": [
+        {
+          "axis": "retrieval",
+          "observation": "On Llama-3-70B-Instruct with contexts up to 8K and a 128-entry KV cache, the reported needle retrieval accuracy reaches 100%, matching FullKV.",
+          "source": 0,
+          "locator": "Section 5.3.1, Figure 4",
+          "needle": "PyramidKV achieves 100.0",
+          "anchor": "S5.SS3.SSS1"
+        },
+        {
+          "axis": "memory",
+          "observation": "Memory evaluation uses Llama-3-8B-Instruct, FP16, batch one and a fixed 8192-token sequence. Table 2 accounts for KV cache memory at each retention budget.",
+          "source": 0,
+          "locator": "Section 5.3.2, Table 2 experiment",
+          "needle": "fixed batch size of 1",
+          "anchor": "S5.SS3.SSS2"
+        },
+        {
+          "axis": "latency",
+          "observation": "Llama-3-8B-Instruct timing compares PyramidKV, H2O, SnapKV and StreamingLLM for individual prompt-length/generation-length pairs. Entries are latency in seconds.",
+          "source": 0,
+          "locator": "Appendix M, Table 10, inference speed comparison",
+          "needle": "Each cell is the latency",
+          "anchor": "A13"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2406.02069v4",
+          "sha256": "f4bfc5a4ef9c9a8b70588421cb6c0b0dcf231427890aeaf5d2360fd01f8236f9",
+          "format": "html",
+          "kind": "paper",
+          "version": "v4"
+        }
+      ],
+      "joint_status": "not_established",
+      "remaining": "The 70B needle results, 8B KV-memory run and timing grid use distinct configurations. The paper does not establish an enforced common whole-device cap or request P99 from mixed arrivals carrying the retrieval prompts.",
+      "access_notes": [
+        "Reused the version-pinned v4 original in the published pilot corpus."
+      ]
+    },
+    {
+      "work_id": "https://doi.org/10.52202/085713-2974",
+      "title": "Hardware-aligned Hierarchical Sparse Attention for Efficient Long-term Memory Access",
+      "read_level": "full_text",
+      "findings": [
+        {
+          "axis": "intervention",
+          "observation": "Hierarchical Sparse Attention selects chunks for input-dependent historical access in a trained Mamba-based RAMba model.",
+          "source": 0,
+          "locator": "Abstract, physical page 1",
+          "needle": "divides inputs into chunks",
+          "page": 1
+        },
+        {
+          "axis": "retrieval",
+          "observation": "RAMba achieves perfect passkey accuracy at 64 million tokens on the reported task. The result refers to the RAMba architecture.",
+          "source": 0,
+          "locator": "Section 4.3, discussion of Figure 3, physical page 7",
+          "needle": "passkey retrieval",
+          "page": 7
+        },
+        {
+          "axis": "memory",
+          "observation": "The efficiency study reports memory relative to Mamba 370M. The operator runtime comparison uses three attention layers and excludes components such as the MLP and Mamba.",
+          "source": 0,
+          "locator": "Section 4.4, experimental setup, physical page 9",
+          "needle": "as a ratio",
+          "page": 9
+        },
+        {
+          "axis": "latency",
+          "observation": "At batch size 16, Table 7 times 100 generated tokens at fixed 4K, 16K or 64K prompt lengths and excludes prefill. It also compares offload and chunk-sharing configurations.",
+          "source": 0,
+          "locator": "Section 4.4, Table 7, physical page 9",
+          "needle": "for generating 100 tokens",
+          "page": 9
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/805c06617d2b643278936daadfde4280-Paper-Conference.pdf",
+          "sha256": "b53ed88bc9be32973668ff203496c88db578b3a3d2d2a605e030da327e604fb1",
+          "kind": "paper",
+          "format": "pdf",
+          "version": "NeurIPS 2025 proceedings"
+        }
+      ],
+      "joint_status": "not_established",
+      "remaining": "Relative memory and fixed-length generation times do not establish equal whole-GPU limits, a replay of mixed arrivals or request-completion P99 for the passkey population.",
+      "access_notes": [
+        "Read the NeurIPS 2025 camera-ready PDF linked by the official proceedings entry for DOI 10.52202/085713-2974. Its authors and title match arXiv:2504.16795v2."
+      ]
+    }
+  ]
+}

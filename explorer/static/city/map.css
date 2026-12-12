@@ -1,0 +1,77 @@
+.town-atlas { height:100%; min-height:0; display:grid; grid-template-columns:clamp(212px,17vw,285px) minmax(0,1fr); background:#f5f1e6; }
+.town-directory { display:flex; flex-flow:column; min-height:0; overflow:auto; border-right:1px solid #a99e83; z-index:1; background:linear-gradient(140deg,#faf7ed,#f3eddf); box-shadow:2px 0 7px #4f4b3220; }
+.town-directory-head { padding:clamp(25px,4vh,48px) clamp(20px,2.1vw,36px) 23px; }
+.town-bookmark { background:#9b733d; width:26px; height:3px; margin:0 0 16px; }
+.town-directory h1 { font:550 clamp(28px,2.35vw,43px)/1.2 var(--serif); letter-spacing:-.03em; margin:0 0 9px; }
+.town-subtitle { font-size:12px; line-height:1.6; color:#666c58; margin:0; }
+.town-listhead { display:flex; align-items:center; justify-content:space-between; margin:0 clamp(16px,1.55vw,27px); padding:12px 3px 10px; border-top:1px solid #cfc6af; border-bottom:1px solid #d9d0bb; color:#62715c; font:600 11px/1.35 var(--sans); letter-spacing:.07em; }
+.town-listhead span:last-child,.town-row-count { font:500 11px var(--mono); font-variant-numeric:tabular-nums; }
+.town-list { display:flex; flex-direction:column; padding:0 clamp(13px,1.2vw,24px); }
+.town-row { display:flex; position:relative; align-items:center; width:100%; background:transparent; border:0; border-bottom:1px solid #ded7c5; min-height:clamp(55px,7.6vh,86px); padding:8px 5px 8px 0; text-align:left; gap:8px; transition:background .15s; }
+.town-row:hover,.town-row[data-chosen] { background:#e7e3cf; }
+.town-row-model { width:clamp(31px,3.2vw,58px); height:40px; object-fit:contain; filter:saturate(.76); }
+.town-row-name { min-width:0; flex:1; font:500 14px/1.25 var(--serif); overflow-wrap:anywhere; }
+.town-row-name strong { display:block; font-weight:650; }
+.town-row-name small { display:block; margin-top:4px; color:#6b705e; font:11px/1.2 var(--sans); }
+.town-row-count { font-size:10.5px; color:#686e5c; }
+.town-coverage { margin:auto clamp(20px,1.8vw,33px) 0; padding:19px 0 clamp(19px,3vh,34px); border-top:1px solid #cfc6ae; color:#686c59; }
+.town-stat { display:flex; align-items:baseline; gap:7px; }
+.town-stat strong { font:500 clamp(27px,2vw,39px)/1 var(--serif); color:#485843; font-variant-numeric:lining-nums tabular-nums; }
+.town-stat span,.town-visible { font-size:11px; line-height:1.6; }
+.town-visible { margin-top:6px; }
+.town-back { border:0; background:none; padding:0; color:#656e59; font:500 12px var(--sans); margin-bottom:17px; }
+.town-district { min-height:48px; gap:9px; padding:8px 6px; }
+.town-district-pin { width:6px; height:6px; background:#9b9e7c; transform:rotate(45deg); margin-left:3px; }
+.town-stage { position:relative; min-width:0; height:100%; overflow:hidden; background:#ebe4cd; touch-action:none; user-select:none; isolation:isolate; }
+.town-stage:focus-visible { outline-offset:-3px; }
+.town-map-surface,.town-objects { position:absolute; inset:0; height:100%; width:100%; }
+.town-map-surface { cursor:grab; }
+.town-objects { pointer-events:none; overflow:hidden; }
+.town-objects button { position:absolute; pointer-events:auto; }
+.town-stage.is-dragging * { cursor:grabbing!important; }
+.town-building { background:none; border:0; padding:0; }
+.town-building:focus-visible { outline:2px dashed #826739; border-radius:5px; }
+.town-label { transform:translate(-50%,-100%); display:grid; place-items:center; width:max-content; max-width:210px; padding:7px 13px 8px; border:1px solid #968f73; border-radius:3px; background:linear-gradient(#faf6e7ef,#e9e2ccec); color:#303c2e; box-shadow:0 2px 4px #514c3326,0 0 0 2px #f8f2db77 inset; }
+.town-label::after { content:''; position:absolute; left:50%; top:100%; width:1px; height:12px; background:linear-gradient(#8c8367,#7a7d5a55); }
+.town-label strong { font:650 clamp(15px,1.27vw,24px)/1.15 var(--serif); }
+.town-label small { color:#626954; font:500 10px/1.1 var(--sans); margin-top:4px; }
+.town-label:hover { border-color:#766b45; background:#fff9e6; }
+.town-tooltip { position:absolute; width:250px; pointer-events:none; padding:10px 13px; border:1px solid #9c936f; background:#fcf8eaf5; border-radius:4px; box-shadow:0 4px 18px #3c3a2829; }
+.town-tooltip strong { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; font:600 15px/1.25 var(--serif); margin:4px 0; }
+.town-tooltip small,.town-tooltip span { color:#646951; font-size:10px; line-height:1.25; }
+.town-tools { position:absolute; right:19px; bottom:19px; display:flex; align-items:stretch; height:35px; border:1px solid #a69d7e; background:#f8f4e8ef; border-radius:4px; box-shadow:0 2px 9px #67604320; }
+.town-tools button { border:0; border-right:1px solid #cbc1a6; min-width:33px; background:none; padding:0 8px; color:#49523e; }
+.town-tools button:last-child { border:0; }
+.town-zoom { font:18px var(--sans); }
+.town-fit { font-size:12px; }
+.town-mini { position:absolute; right:19px; bottom:62px; width:139px; height:77px; border:1px solid #aaa184; padding:3px; background:#eee8d6f2; border-radius:4px; box-shadow:0 2px 9px #67604316; }
+.town-mini canvas { width:100%; height:100%; display:block; }
+.town-hint { display:flex; align-items:center; gap:7px; position:absolute; bottom:23px; left:21px; padding:6px 9px; color:#55604c; border:1px solid #b3aa8d; border-radius:3px; background:#faf5e5e8; font-size:11px; }
+.town-hint .city-icon { width:14px;height:14px; }
+.town-scale { position:absolute; right:140px; bottom:25px; color:#525c47; font:10px var(--mono); border-bottom:2px solid #757c61; padding:0 8px 3px; }
+.town-compass { position:absolute; right:28px; top:22px; display:flex; align-items:center; flex-direction:column; gap:3px; color:#53624c; font:bold 10px var(--serif); }
+.town-compass i { display:block; width:15px; height:38px; background:linear-gradient(90deg,#65715a 50%,#d4cfb3 50%); clip-path:polygon(50% 0,100% 70%,52% 58%,0 70%); }
+@media(max-height:820px) { .town-directory-head { padding-top:21px;padding-bottom:15px; } .town-bookmark { margin-bottom:12px; } .town-coverage { padding-bottom:13px;padding-top:12px; } }
+.town-objects { z-index:1; isolation:isolate; }
+.town-tools,.town-mini,.town-tooltip,.town-hint,.town-compass,.town-scale,.town-selection { z-index:2; }
+.town-tooltip { pointer-events:none; }
+.town-selection { position:absolute; left:18px; top:18px; display:flex; flex-direction:column; align-items:flex-start; gap:4px; text-align:left; padding:10px 13px; max-width:min(320px,50%); border:1px solid #a49778; border-radius:4px; background:#faf6e8f5; box-shadow:0 3px 12px #594f3626; }
+.town-selection strong { font:600 16px/1.35 var(--serif); white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+.town-selection span,.town-selection small { font:500 10px/1.5 var(--sans); color:#657158; }
+.town-subdistrict { min-height:34px; margin-left:14px; padding-left:9px; width:calc(100% - 14px); border-left:2px solid #d1c6a6; }
+.town-subdistrict .town-row-name { font:500 12px/1.4 var(--sans); }
+.town-street-label { z-index:1550; transform:translate(-50%,-50%); max-width:140px; overflow:hidden; white-space:nowrap; overflow-wrap:normal; text-overflow:ellipsis; padding:4px 8px; background:#f4efdddb; color:#525c42; border:1px solid #b6ae91; border-left:3px solid #87916c; border-radius:2px; font:600 11px/1.2 var(--serif); }
+.town-street-label:hover { background:#fff9e7; }
+
+.town-atlas {grid-template-columns:clamp(184px,15vw,280px) minmax(0,1fr)}
+.town-directory {background:linear-gradient(115deg,#faf4e7,#f4e8d8 70%,#f8f0e3);border-color:#c6b99f;box-shadow:none}
+.town-directory-head {padding:clamp(21px,3.1vh,37px) clamp(18px,1.6vw,32px) 16px}
+.town-directory h1 {font-size:clamp(24px,2.05vw,37px);font-weight:500}
+.town-back {margin-bottom:18px;color:#725533}
+.town-listhead {padding:12px 0 9px;font-size:11px;color:#786344}
+.town-district .town-row-name {font-size:clamp(14px,1.12vw,21px)}
+.town-row[data-chosen] {background:#e9dec7;box-shadow:inset 2px 0 #927248}
+.town-district-pin {background:#989870}
+.town-street-label {padding:5px 9px;max-width:180px;color:#4f4b35;background:#f9efdaf0;border-color:#b8a686;border-left:2px solid #918159;font-weight:500}
+.town-mini {width:clamp(130px,10.5vw,190px);height:clamp(74px,8vh,106px)}
+.town-sheet-control {position:absolute;z-index:2;right:19px;bottom:calc(70px + clamp(74px,8vh,106px));background:#faf1de;border:1px solid #a99776;padding:4px;font:12px var(--sans)}

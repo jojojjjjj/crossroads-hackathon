@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reviewed external method note",
+  "type": "object",
+  "required": ["paper_id", "work_id", "title", "version", "url", "sha256", "review", "topic", "method_id", "method", "evidence", "links"],
+  "properties": {
+    "paper_id": {"type": "string", "pattern": "^arxiv:[0-9]{4}\\.[0-9]{4,5}$"},
+    "work_id": {"type": "string", "pattern": "^W[0-9]+$"},
+    "title": {"$ref": "#/$defs/text"},
+    "version": {"type": "string", "pattern": "^v[1-9][0-9]*$"},
+    "url": {"$ref": "#/$defs/text"},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "review": {"type": "object", "required": ["decision", "reviewer", "date"], "properties": {
+      "decision": {"const": "verified"}, "reviewer": {"$ref": "#/$defs/text"}, "date": {"$ref": "#/$defs/text"}
+    }},
+    "topic": {"$ref": "#/$defs/text"},
+    "method_id": {"$ref": "#/$defs/methodId"},
+    "method": {"$ref": "#/$defs/text"},
+    "evidence": {"type": "array", "minItems": 1, "items": {
+      "type": "object", "required": ["id", "anchor", "locator", "needle", "paraphrase"],
+      "properties": {"id": {"$ref": "#/$defs/text"}, "anchor": {"$ref": "#/$defs/text"}, "locator": {"$ref": "#/$defs/text"},
+        "needle": {"type": "string", "minLength": 4, "maxLength": 150}, "paraphrase": {"$ref": "#/$defs/text"}}
+    }},
+    "links": {"type": "array", "minItems": 1, "items": {
+      "type": "object",
+      "required": ["prior_method_id", "kind", "scope", "kept", "changed", "prior_evidence_ids", "evidence_ids", "reported_conditions", "open_conditions", "costs"],
+      "properties": {"prior_method_id": {"$ref": "#/$defs/methodId"}, "kind": {"enum": ["BUILDS_ON", "MODIFIES"]},
+        "scope": {"$ref": "#/$defs/text"}, "kept": {"$ref": "#/$defs/text"}, "changed": {"$ref": "#/$defs/text"},
+        "prior_evidence_ids": {"$ref": "#/$defs/refs"}, "evidence_ids": {"$ref": "#/$defs/refs"},
+        "reported_conditions": {"$ref": "#/$defs/texts"}, "open_conditions": {"$ref": "#/$defs/texts"}, "costs": {"$ref": "#/$defs/texts"}}
+    }}
+  },
+  "$defs": {
+    "methodId": {"type": "string", "pattern": "^[^#]+#[^#]+$"},
+    "text": {"type": "string", "minLength": 1},
+    "texts": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/text"}}
+  }
+}

@@ -1,0 +1,107 @@
+1
+00:00:00,000 --> 00:00:08,000
+Crossroads  What if the answer is in another field?
+
+2
+00:00:08,000 --> 00:00:13,667
+Explore 10,080 papers across eight research areas.
+
+3
+00:00:13,667 --> 00:00:20,000
+Open a building to see a paper’s methods and
+findings.
+
+4
+00:00:20,000 --> 00:00:25,250
+Relate by Neo4j  Query the local graph behind this
+paper.
+
+5
+00:00:25,250 --> 00:00:30,000
+MEMORIZE  theory  Theorem 3 and equation 9
+
+6
+00:00:30,000 --> 00:00:35,100
+Two paths to the same passage.  Review more as
+recall falls.
+
+7
+00:00:35,100 --> 00:00:40,000
+These links stay within a paper.  A link across
+fields is a hypothesis to test.
+
+8
+00:00:40,000 --> 00:00:42,000
+Could flashcards teach us when to stand up?
+
+9
+00:00:42,000 --> 00:00:48,000
+$research-transfer Can flashcard scheduling help
+time standing  reminders? Compare with fixed timing
+at the same prompt budget.
+
+10
+00:00:48,000 --> 00:00:53,000
+SMArT Work used a vibrating cushion to prompt
+breaks.
+
+11
+00:00:53,000 --> 00:00:57,000
+A posture monitor tracked time spent sitting.
+
+12
+00:00:57,000 --> 00:01:01,000
+Now look at the flashcard scheduling rule.
+
+13
+00:01:01,000 --> 00:01:05,000
+As predicted recall falls, the model calls for more
+reviews.
+
+14
+00:01:05,000 --> 00:01:08,400
+Same number of reminders. New timing.
+
+15
+00:01:08,400 --> 00:01:15,000
+Use past breaks to target times when standing seems
+least likely.
+
+16
+00:01:15,000 --> 00:01:20,000
+The next test  Less time in seated bouts lasting at
+least 30 minutes under matched prompt counts.
+
+17
+00:01:20,000 --> 00:01:25,000
+A meeting may prevent a break even when a prompt
+arrives.
+
+18
+00:01:25,000 --> 00:01:31,000
+Formal benchmark stopped before scoring.  25 of 72
+conversations sealed.
+
+19
+00:01:31,000 --> 00:01:35,500
+6 interrupted, 41 never started, 0 graded.
+
+20
+00:01:35,500 --> 00:01:40,000
+33 successful Relate queries across the 6 sealed
+Crossroads runs.
+
+21
+00:01:40,000 --> 00:01:45,000
+How can we remove spikes without erasing real
+steps?
+
+22
+00:01:45,000 --> 00:01:50,000
+All three workflows sealed two runs each.  No
+grades. No ranking.
+
+23
+00:01:50,000 --> 00:01:55,000
+Crossroads  Trace the evidence. Design the next
+test.

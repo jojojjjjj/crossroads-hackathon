@@ -1,0 +1,18 @@
+[
+  [
+    "Current baseline",
+    "Fixed timing within each eligible block."
+  ],
+  [
+    "Proposed adaptation",
+    "Use prior unprompted breaks to estimate the chance of standing. Favor times with lower predicted chances."
+  ],
+  [
+    "Success criterion",
+    "Less time in seated bouts lasting at least 30 minutes under matched prompt counts."
+  ],
+  [
+    "Risk",
+    "A meeting may prevent a break even when a prompt arrives."
+  ]
+]

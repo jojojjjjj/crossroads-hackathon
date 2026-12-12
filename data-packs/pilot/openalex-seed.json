@@ -1,0 +1,483 @@
+{
+  "format": "crossroads.openalex.v1",
+  "source": "OpenAlex",
+  "retrieved_at": "2026-11-21T18:48:26.910974+00:00",
+  "selection": {
+    "identifiers": [
+      "W4387294617",
+      "W4403571350",
+      "W4407831517"
+    ]
+  },
+  "queries": [
+    {
+      "purpose": "build_id_by_id",
+      "url": "https://api.openalex.org/works/W4387294617?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_year%2Cpublication_date%2Cupdated_date%2Ctopics%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+      "http_status": 200
+    },
+    {
+      "purpose": "build_id_by_id",
+      "url": "https://api.openalex.org/works/W4403571350?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_year%2Cpublication_date%2Cupdated_date%2Ctopics%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+      "http_status": 200
+    },
+    {
+      "purpose": "build_id_by_id",
+      "url": "https://api.openalex.org/works/W4407831517?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_year%2Cpublication_date%2Cupdated_date%2Ctopics%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+      "http_status": 200
+    }
+  ],
+  "works": [
+    {
+      "id": "https://openalex.org/W4387294617",
+      "doi": "https://doi.org/10.48550/arxiv.2309.17453",
+      "ids": {
+        "openalex": "https://openalex.org/W4387294617",
+        "doi": "https://doi.org/10.48550/arxiv.2309.17453"
+      },
+      "title": "Efficient Streaming Language Models with Attention Sinks",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5009724487",
+          "display_name": "Guangxuan Xiao",
+          "orcid": "https://orcid.org/0000-0002-7182-9284"
+        },
+        {
+          "id": null,
+          "display_name": "Tian, Yuandong",
+          "orcid": null
+        },
+        {
+          "id": "https://openalex.org/A5031842648",
+          "display_name": "Beidi Chen",
+          "orcid": "https://orcid.org/0009-0009-9166-6476"
+        },
+        {
+          "id": "https://openalex.org/A5070926896",
+          "display_name": "Song Han",
+          "orcid": "https://orcid.org/0000-0002-4186-7618"
+        },
+        {
+          "id": "https://openalex.org/A5004412943",
+          "display_name": "Mike Lewis",
+          "orcid": "https://orcid.org/0000-0003-0679-6612"
+        }
+      ],
+      "type": "conference-paper",
+      "publication_year": 2024,
+      "topics": [
+        {
+          "id": "https://openalex.org/T10028",
+          "display_name": "Topic Modeling",
+          "score": 0.551800012588501
+        },
+        {
+          "id": "https://openalex.org/T10181",
+          "display_name": "Natural Language Processing Techniques",
+          "score": 0.37400001287460327
+        },
+        {
+          "id": "https://openalex.org/T10036",
+          "display_name": "Advanced Neural Network Applications",
+          "score": 0.019500000402331352
+        }
+      ],
+      "publication_date": "2024-05-31",
+      "updated_date": "2026-11-21T10:27:49.728292",
+      "cited_by_count": 1652,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/5e5fd18f863cbe6d8ae392a93fd271c9-Abstract-Conference.html",
+        "any_repository_has_fulltext": true
+      },
+      "locations": [
+        {
+          "id": "pmh:oai:proceedings.iclr.cc:2024/5e5fd18f863cbe6d8ae392a93fd271c9",
+          "landing_page_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/5e5fd18f863cbe6d8ae392a93fd271c9-Abstract-Conference.html",
+          "pdf_url": null,
+          "version": "publishedVersion",
+          "license": null,
+          "is_oa": true
+        },
+        {
+          "id": "pmh:oai:arXiv.org:2309.17453",
+          "landing_page_url": "http://arxiv.org/abs/2309.17453",
+          "pdf_url": "https://arxiv.org/pdf/2309.17453",
+          "version": "submittedVersion",
+          "license": "cc-by",
+          "is_oa": true
+        },
+        {
+          "id": "doi:10.48550/arxiv.2309.17453",
+          "landing_page_url": "https://doi.org/10.48550/arxiv.2309.17453",
+          "pdf_url": null,
+          "version": null,
+          "license": "cc-by",
+          "is_oa": true
+        }
+      ],
+      "has_fulltext": true,
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W4387294617.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W4387294617.grobid-xml"
+      },
+      "referenced_works": [
+        "https://openalex.org/W2473344385",
+        "https://openalex.org/W2794325560",
+        "https://openalex.org/W2889787757",
+        "https://openalex.org/W2890894339",
+        "https://openalex.org/W2940744433",
+        "https://openalex.org/W2948120406",
+        "https://openalex.org/W2950700477",
+        "https://openalex.org/W2963341956",
+        "https://openalex.org/W2996908057",
+        "https://openalex.org/W3015468748",
+        "https://openalex.org/W3045733172",
+        "https://openalex.org/W3085139254",
+        "https://openalex.org/W3092958231",
+        "https://openalex.org/W3105238007",
+        "https://openalex.org/W3115947671",
+        "https://openalex.org/W3118781290",
+        "https://openalex.org/W3119786062",
+        "https://openalex.org/W3159727696",
+        "https://openalex.org/W3165895465",
+        "https://openalex.org/W3177813494",
+        "https://openalex.org/W4229005866",
+        "https://openalex.org/W4308760184",
+        "https://openalex.org/W4322718191",
+        "https://openalex.org/W4362655426",
+        "https://openalex.org/W4382603041",
+        "https://openalex.org/W4384648639",
+        "https://openalex.org/W4384918448",
+        "https://openalex.org/W4385569780",
+        "https://openalex.org/W4386185625",
+        "https://openalex.org/W4386435778",
+        "https://openalex.org/W4387225729",
+        "https://openalex.org/W4388979610",
+        "https://openalex.org/W4391876619",
+        "https://openalex.org/W4402671766",
+        "https://openalex.org/W7133191579",
+        "https://openalex.org/W7133224090",
+        "https://openalex.org/W7133227460",
+        "https://openalex.org/W7133267101"
+      ],
+      "references_available": true
+    },
+    {
+      "id": "https://openalex.org/W4403571350",
+      "doi": "https://doi.org/10.48550/arxiv.2410.10819",
+      "ids": {
+        "openalex": "https://openalex.org/W4403571350",
+        "doi": "https://doi.org/10.48550/arxiv.2410.10819"
+      },
+      "title": "DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5009724487",
+          "display_name": "Guangxuan Xiao",
+          "orcid": "https://orcid.org/0000-0002-7182-9284"
+        },
+        {
+          "id": "https://openalex.org/A5101184080",
+          "display_name": "Jiaming Tang",
+          "orcid": null
+        },
+        {
+          "id": "https://openalex.org/A5029177503",
+          "display_name": "Jingwei Zuo",
+          "orcid": "https://orcid.org/0000-0002-3251-6939"
+        },
+        {
+          "id": "https://openalex.org/A5056134380",
+          "display_name": "Junxian Guo",
+          "orcid": "https://orcid.org/0009-0000-9524-091X"
+        },
+        {
+          "id": "https://openalex.org/A5113493507",
+          "display_name": "Shang Tian Yang",
+          "orcid": null
+        },
+        {
+          "id": "https://openalex.org/A5101819029",
+          "display_name": "Haotian Tang",
+          "orcid": "https://orcid.org/0000-0002-6567-6170"
+        },
+        {
+          "id": "https://openalex.org/A5101802365",
+          "display_name": "Yao Fu",
+          "orcid": "https://orcid.org/0009-0000-5242-5682"
+        },
+        {
+          "id": "https://openalex.org/A5070926896",
+          "display_name": "Song Han",
+          "orcid": "https://orcid.org/0000-0002-4186-7618"
+        }
+      ],
+      "type": "conference-paper",
+      "publication_year": 2025,
+      "topics": [
+        {
+          "id": "https://openalex.org/T10028",
+          "display_name": "Topic Modeling",
+          "score": 0.5009999871253967
+        },
+        {
+          "id": "https://openalex.org/T10181",
+          "display_name": "Natural Language Processing Techniques",
+          "score": 0.274399995803833
+        },
+        {
+          "id": "https://openalex.org/T10036",
+          "display_name": "Advanced Neural Network Applications",
+          "score": 0.1177000030875206
+        }
+      ],
+      "publication_date": "2025-05-01",
+      "updated_date": "2026-11-21T10:27:49.728292",
+      "cited_by_count": 251,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/5c1ddd2e59df46fd2aa85c833b1b36ed-Paper-Conference.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "locations": [
+        {
+          "id": "pmh:oai:proceedings.iclr.cc:2025/5c1ddd2e59df46fd2aa85c833b1b36ed",
+          "landing_page_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/5c1ddd2e59df46fd2aa85c833b1b36ed-Abstract-Conference.html",
+          "pdf_url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/5c1ddd2e59df46fd2aa85c833b1b36ed-Paper-Conference.pdf",
+          "version": "publishedVersion",
+          "license": null,
+          "is_oa": true
+        },
+        {
+          "id": "pmh:oai:arXiv.org:2410.10819",
+          "landing_page_url": "http://arxiv.org/abs/2410.10819",
+          "pdf_url": "https://arxiv.org/pdf/2410.10819",
+          "version": "submittedVersion",
+          "license": null,
+          "is_oa": true
+        },
+        {
+          "id": "doi:10.48550/arxiv.2410.10819",
+          "landing_page_url": "https://doi.org/10.48550/arxiv.2410.10819",
+          "pdf_url": null,
+          "version": null,
+          "license": null,
+          "is_oa": true
+        }
+      ],
+      "has_fulltext": true,
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W4403571350.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W4403571350.grobid-xml"
+      },
+      "referenced_works": [
+        "https://openalex.org/W2135046866",
+        "https://openalex.org/W2940744433",
+        "https://openalex.org/W2953337107",
+        "https://openalex.org/W2962851801",
+        "https://openalex.org/W2964121744",
+        "https://openalex.org/W2970971581",
+        "https://openalex.org/W3015468748",
+        "https://openalex.org/W3045733172",
+        "https://openalex.org/W3092958231",
+        "https://openalex.org/W3195140297",
+        "https://openalex.org/W4224051134",
+        "https://openalex.org/W4321593177",
+        "https://openalex.org/W4322718191",
+        "https://openalex.org/W4327810158",
+        "https://openalex.org/W4379260375",
+        "https://openalex.org/W4384648639",
+        "https://openalex.org/W4384918448",
+        "https://openalex.org/W4386395487",
+        "https://openalex.org/W4387294617",
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4387356039",
+        "https://openalex.org/W4388327470",
+        "https://openalex.org/W4388979610",
+        "https://openalex.org/W4389326242",
+        "https://openalex.org/W4389518760",
+        "https://openalex.org/W4394778349",
+        "https://openalex.org/W4396815596",
+        "https://openalex.org/W4399414358",
+        "https://openalex.org/W4399794499",
+        "https://openalex.org/W4402671766",
+        "https://openalex.org/W4415797534",
+        "https://openalex.org/W4415798413",
+        "https://openalex.org/W6929593401",
+        "https://openalex.org/W6966825443",
+        "https://openalex.org/W7133224090",
+        "https://openalex.org/W7133227460"
+      ],
+      "references_available": true
+    },
+    {
+      "id": "https://openalex.org/W4407831517",
+      "doi": "https://doi.org/10.48550/arxiv.2502.14866",
+      "ids": {
+        "openalex": "https://openalex.org/W4407831517",
+        "doi": "https://doi.org/10.48550/arxiv.2502.14866"
+      },
+      "title": "LServe: Efficient Long-sequence LLM Serving with Unified Sparse Attention",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5101467057",
+          "display_name": "Yang Shang",
+          "orcid": "https://orcid.org/0000-0002-5836-5016"
+        },
+        {
+          "id": "https://openalex.org/A5107749807",
+          "display_name": "J.Z. Li D.B. Guo",
+          "orcid": null
+        },
+        {
+          "id": "https://openalex.org/A5101819029",
+          "display_name": "Haotian Tang",
+          "orcid": "https://orcid.org/0000-0002-6567-6170"
+        },
+        {
+          "id": "https://openalex.org/A5035921543",
+          "display_name": "Qinghao Hu",
+          "orcid": "https://orcid.org/0000-0003-1034-7502"
+        },
+        {
+          "id": "https://openalex.org/A5009724487",
+          "display_name": "Guangxuan Xiao",
+          "orcid": "https://orcid.org/0000-0002-7182-9284"
+        },
+        {
+          "id": null,
+          "display_name": "Tang, Jiaming",
+          "orcid": null
+        },
+        {
+          "id": "https://openalex.org/A5021398655",
+          "display_name": "Yujun Lin",
+          "orcid": "https://orcid.org/0000-0001-6314-1722"
+        },
+        {
+          "id": "https://openalex.org/A5100750264",
+          "display_name": "Zhijian Liu",
+          "orcid": "https://orcid.org/0000-0003-3632-9986"
+        },
+        {
+          "id": "https://openalex.org/A5102001223",
+          "display_name": "Yao Lu",
+          "orcid": "https://orcid.org/0000-0002-1587-0135"
+        },
+        {
+          "id": "https://openalex.org/A5070926896",
+          "display_name": "Song Han",
+          "orcid": "https://orcid.org/0000-0002-4186-7618"
+        }
+      ],
+      "type": "preprint",
+      "publication_year": 2025,
+      "topics": [
+        {
+          "id": "https://openalex.org/T10028",
+          "display_name": "Topic Modeling",
+          "score": 0.38670000433921814
+        },
+        {
+          "id": "https://openalex.org/T10036",
+          "display_name": "Advanced Neural Network Applications",
+          "score": 0.23749999701976776
+        },
+        {
+          "id": "https://openalex.org/T10181",
+          "display_name": "Natural Language Processing Techniques",
+          "score": 0.22709999978542328
+        }
+      ],
+      "publication_date": "2025-02-20",
+      "updated_date": "2026-11-21T10:27:49.728292",
+      "cited_by_count": 42,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2502.14866",
+        "any_repository_has_fulltext": true
+      },
+      "locations": [
+        {
+          "id": "pmh:oai:arXiv.org:2502.14866",
+          "landing_page_url": "http://arxiv.org/abs/2502.14866",
+          "pdf_url": "https://arxiv.org/pdf/2502.14866",
+          "version": "submittedVersion",
+          "license": null,
+          "is_oa": true
+        },
+        {
+          "id": "doi:10.48550/arxiv.2502.14866",
+          "landing_page_url": "https://doi.org/10.48550/arxiv.2502.14866",
+          "pdf_url": null,
+          "version": null,
+          "license": null,
+          "is_oa": true
+        }
+      ],
+      "has_fulltext": true,
+      "has_content": {
+        "pdf": true,
+        "grobid_xml": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W4407831517.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W4407831517.grobid-xml"
+      },
+      "referenced_works": [
+        "https://openalex.org/W3045733172",
+        "https://openalex.org/W3092958231",
+        "https://openalex.org/W3170490008",
+        "https://openalex.org/W4376167329",
+        "https://openalex.org/W4384918448",
+        "https://openalex.org/W4386978016",
+        "https://openalex.org/W4387294617",
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4387355950",
+        "https://openalex.org/W4387561528",
+        "https://openalex.org/W4389518760",
+        "https://openalex.org/W4390723197",
+        "https://openalex.org/W4391494845",
+        "https://openalex.org/W4392679398",
+        "https://openalex.org/W4394778349",
+        "https://openalex.org/W4395482887",
+        "https://openalex.org/W4396815596",
+        "https://openalex.org/W4399554253",
+        "https://openalex.org/W4399794499",
+        "https://openalex.org/W4401306886",
+        "https://openalex.org/W4402671766",
+        "https://openalex.org/W4402698921",
+        "https://openalex.org/W4402727885",
+        "https://openalex.org/W4403571350",
+        "https://openalex.org/W4403579453",
+        "https://openalex.org/W4403709537",
+        "https://openalex.org/W4404310884",
+        "https://openalex.org/W4404340748",
+        "https://openalex.org/W4404401018",
+        "https://openalex.org/W4404782921",
+        "https://openalex.org/W4405425349",
+        "https://openalex.org/W4411403450",
+        "https://openalex.org/W4415796681",
+        "https://openalex.org/W4415797534",
+        "https://openalex.org/W4415799217",
+        "https://openalex.org/W6966825443",
+        "https://openalex.org/W6967084484",
+        "https://openalex.org/W7103754027",
+        "https://openalex.org/W7133224090",
+        "https://openalex.org/W7133224126"
+      ],
+      "references_available": true
+    }
+  ]
+}

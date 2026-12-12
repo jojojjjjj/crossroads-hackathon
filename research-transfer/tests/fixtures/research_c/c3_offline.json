@@ -1,0 +1,186 @@
+{
+  "fixture": "controlled-c3-offline",
+  "target": {
+    "question": "在封存的振动波形上，稳健幅值归一化能否降低标注事件的漏检？",
+    "bottleneck": "不同底噪使固定阈值在边界事件上失效。",
+    "outcome": "在背景误警没有增加的情况下减少漏检。",
+    "input": "只读波形和评测标注的固定快照。",
+    "output": "按原事件定义给出的记录内事件时间戳。",
+    "success": "按同一评测匹配规则减少漏检，且背景误警不增加。"
+  },
+  "hard_constraints": [
+    {
+      "id": "cpu",
+      "text": "单个 CPU 线程可完成验证，不使用加速器。"
+    },
+    {
+      "id": "offline",
+      "text": "仅使用本地封存输入，标注只用于评分，波形和标注只读。"
+    }
+  ],
+  "hypothesis": {
+    "id": "h-normalization",
+    "statement": "在阈值前做稳健幅值归一化能减少底噪变化引起的漏检。",
+    "expected_effect": "高底噪记录漏检减少，背景误警不增加。",
+    "failure_condition": "归一化压低真实事件峰值或提高背景误警。",
+    "priority": "critical",
+    "status": "untested"
+  },
+  "resources": [
+    {
+      "id": "recordings",
+      "description": "封存波形与独立人工标注的本地快照 bench-vibration-r3。",
+      "availability": "available",
+      "basis": "受控用户输入列出可读快照 ID、背景与事件标注字段。"
+    },
+    {
+      "id": "cpu",
+      "description": "共享工作站的一条 CPU 线程以及可用的本地 Python 解释器。",
+      "availability": "available",
+      "basis": "受控用户输入确认现有 CPU 账额和解释器。"
+    },
+    {
+      "id": "baseline-config",
+      "description": "既有固定阈值与事件合并参数的本地配置 vibration-v1。",
+      "availability": "available",
+      "basis": "受控用户输入给定配置版本及阈值逻辑。"
+    }
+  ],
+  "draft": {
+    "hypothesis_id": "h-normalization",
+    "requirements": [
+      {
+        "resource_id": "recordings",
+        "use": "配对比较同一记录并独立评分。"
+      },
+      {
+        "resource_id": "cpu",
+        "use": "执行两臂并检查单线程边界。"
+      },
+      {
+        "resource_id": "baseline-config",
+        "use": "重建用户正在使用的阈值对照。"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "held-out-records",
+        "resource_id": "recordings",
+        "selection": "锁定已标注测试分区的全部自然记录，按用户已有标注区分高底噪和静稳记录。",
+        "mechanism": "高底噪组检验归一化能否找回弱事件，静稳组揭示误警代价。"
+      }
+    ],
+    "components": [
+      {
+        "id": "normalize",
+        "change": "在既有窗口判定前加固定公式的稳健幅值归一化。"
+      }
+    ],
+    "arms": [
+      {
+        "id": "baseline",
+        "component_ids": [],
+        "procedure": "重建 vibration-v1 中的窗口阈值与事件合并。"
+      },
+      {
+        "id": "normalized",
+        "component_ids": [
+          "normalize"
+        ],
+        "procedure": "在相同的窗口判定前插入归一化，保留事件合并与输出定义。"
+      }
+    ],
+    "comparison": {
+      "baseline_arm_id": "baseline",
+      "treatment_arm_id": "normalized",
+      "controls": "两臂读取同一批记录、使用同一窗口切分和事件匹配规则；配置先冻结，再评分。",
+      "available_information": "检测器读本地原始记录，归一化参数只用冻结的校准分区；人工标注仅由评分器读取。",
+      "sampling": "在封存测试分区按记录配对，报告高底噪组和静稳组。两个算法确定性运行，每条记录每臂一遍，逐记录保留原始配对。"
+    },
+    "metrics": [
+      {
+        "id": "miss-rate",
+        "field": "missed_event_rate",
+        "unit": "fraction",
+        "scope": "高底噪测试分区已标注事件",
+        "calculation": "漏匹配事件数除以该组全部参考事件数；按记录保留分子分母。",
+        "start": "冻结清单中的记录进入检测器。",
+        "end": "按原匹配容差完成全记录评分。"
+      },
+      {
+        "id": "background-alarms",
+        "field": "background_false_alarms",
+        "unit": "count",
+        "scope": "两臂相同的无事件时窗",
+        "calculation": "汇总相同背景时窗内的未匹配告警并记录有效背景时长。",
+        "start": "读入冻结的背景时窗。",
+        "end": "评分器处理完该时窗的所有输出。"
+      }
+    ],
+    "failure_protocol": {
+      "log": "每条清单记录两臂均写状态和原因，保留解码失败、时间戳失配、崩溃及缺失结果。",
+      "accounting": "漏检分母按冻结清单统计，失败运行的已标注事件计入漏检；任一臂背景记录失效则保留无效对并判证据不足。"
+    },
+    "constraint_checks": [
+      {
+        "constraint_id": "cpu",
+        "guard": "实现单线程版本，启动前核对只用 CPU，超出线程约定则标记违例并停止。"
+      },
+      {
+        "constraint_id": "offline",
+        "guard": "以只读方式挂载快照，检测和评分入口分工，评测时关闭网络。"
+      }
+    ],
+    "steps": [
+      {
+        "id": "prepare",
+        "action": "读取清单和基线配置，冻结记录配对与标注访问边界。",
+        "resource_ids": [
+          "recordings",
+          "baseline-config"
+        ],
+        "outputs": [
+          "快照和配置指纹",
+          "评测记录清单"
+        ]
+      },
+      {
+        "id": "implement",
+        "action": "本次实现归一化、双臂驱动和统一评分器，检查它们都可按单线程离线运行。",
+        "resource_ids": [
+          "cpu",
+          "baseline-config"
+        ],
+        "outputs": [
+          "待实现的双臂执行入口",
+          "评分器校验记录"
+        ]
+      },
+      {
+        "id": "compare",
+        "action": "按冻结清单生成每条记录的双臂日志，汇总配对漏检、背景误警和失败。",
+        "resource_ids": [
+          "recordings",
+          "cpu"
+        ],
+        "outputs": [
+          "逐记录日志",
+          "配对决策表"
+        ]
+      }
+    ],
+    "decision": {
+      "primary_metric_id": "miss-rate",
+      "basis": "用户把少漏检且背景误警不增加作为进入下一轮的条件；该样例以同一批记录的原始配对作为初筛依据。",
+      "continue": "全部记录有效，高底噪组漏检严格减少且背景误警总数不增加。",
+      "adjust": "仅一小类记录改善且背景误警集中在可诊断的归一化边界，改规则后使用另一封存验证分区。",
+      "stop": "发生硬限制违例，或有效配对显示漏检增加且背景误警没有改善。",
+      "insufficient_evidence": "背景记录失效、缺参考事件、评分对齐失败或配对差异无法区分。"
+    },
+    "scope": {
+      "reduced": "以现有封存记录为范围，只比较预测和评分环节，不扩展采集。",
+      "retained": "保留真实窗口内的底噪变化、校准隔离、原事件含义和单线程约束。",
+      "limits": "结论只覆盖该快照记录及配对组，长期设备漂移和不同采集设置仍待测。"
+    }
+  }
+}

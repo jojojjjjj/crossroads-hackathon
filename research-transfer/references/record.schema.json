@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Paper evidence record",
+  "type": "object",
+  "required": ["schema_version", "paper_id", "document", "methods", "findings", "evidence", "relationships", "unknowns"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "paper_id": {"$ref": "#/$defs/text"},
+    "document": {
+      "type": "object",
+      "required": ["version", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "version": {"$ref": "#/$defs/text"},
+        "url": {"type": "string", "pattern": "^https://[^#]+$"}
+      }
+    },
+    "methods": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/method"}},
+    "findings": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/finding"}},
+    "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+    "relationships": {"type": "array", "items": {"$ref": "#/$defs/relation"}},
+    "unknowns": {"type": "array", "items": {"$ref": "#/$defs/unknown"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "texts": {"type": "array", "items": {"$ref": "#/$defs/text"}, "uniqueItems": true},
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "method": {
+      "type": "object",
+      "required": ["id", "name", "phase", "bottleneck", "operation", "conditions", "costs", "quality", "evidence_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"$ref": "#/$defs/text"},
+        "phase": {"$ref": "#/$defs/text"},
+        "bottleneck": {"$ref": "#/$defs/text"},
+        "operation": {"$ref": "#/$defs/text"},
+        "conditions": {"$ref": "#/$defs/texts"},
+        "costs": {"$ref": "#/$defs/texts"},
+        "quality": {
+          "type": "object", "required": ["kind", "reference"], "additionalProperties": false,
+          "properties": {
+            "kind": {"enum": ["same_distribution", "same_greedy_sequence", "task_metric", "unknown"]},
+            "reference": {"$ref": "#/$defs/text"}
+          }
+        },
+        "evidence_ids": {"$ref": "#/$defs/refs"}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["id", "claim", "kind", "conditions", "costs", "evidence_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "claim": {"$ref": "#/$defs/text"},
+        "kind": {"enum": ["measurement", "simulation", "theory", "limitation"]},
+        "conditions": {"$ref": "#/$defs/texts"},
+        "costs": {"$ref": "#/$defs/texts"},
+        "evidence_ids": {"$ref": "#/$defs/refs"},
+        "metrics": {"type": "array", "items": {"$ref": "#/$defs/metric"}}
+      }
+    },
+    "metric": {
+      "type": "object", "required": ["name", "unit", "value"], "additionalProperties": false,
+      "properties": {
+        "name": {"$ref": "#/$defs/text"}, "unit": {"$ref": "#/$defs/text"},
+        "value": {"type": ["number", "string"]}, "baseline": {"type": ["number", "string"]}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["id", "locator", "needle", "paraphrase"],
+      "additionalProperties": false,
+      "oneOf": [{"required": ["anchor"]}, {"required": ["page"]}],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "locator": {"$ref": "#/$defs/text"},
+        "anchor": {"type": "string", "pattern": "^[^#\\s]+$"}, "page": {"type": "integer", "minimum": 1},
+        "needle": {"type": "string", "minLength": 4, "maxLength": 150}, "paraphrase": {"$ref": "#/$defs/text"}
+      }
+    },
+    "relation": {
+      "type": "object", "required": ["kind", "subject", "object", "scope", "evidence"],
+      "additionalProperties": false,
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "MODIFIES"}}}, "then": {"required": ["kept", "changed"]}},
+        {"if": {"properties": {"kind": {"const": "USES_MECHANISM"}}}, "then": {"required": ["label"]}}
+      ],
+      "properties": {
+        "kind": {"enum": ["CITES", "BUILDS_ON", "MODIFIES", "USES_MECHANISM"]},
+        "subject": {"$ref": "#/$defs/text"}, "object": {"$ref": "#/$defs/text"},
+        "label": {"$ref": "#/$defs/text"}, "scope": {"$ref": "#/$defs/text"},
+        "reported_conditions": {"$ref": "#/$defs/texts"}, "open_conditions": {"$ref": "#/$defs/texts"},
+        "costs": {"$ref": "#/$defs/texts"},
+        "kept": {"$ref": "#/$defs/text"}, "changed": {"$ref": "#/$defs/text"},
+        "evidence": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {
+            "type": "object", "required": ["paper_id", "id", "role"], "additionalProperties": false,
+            "properties": {"paper_id": {"$ref": "#/$defs/text"}, "id": {"$ref": "#/$defs/id"}, "role": {"$ref": "#/$defs/text"}}
+          }
+        }
+      }
+    },
+    "unknown": {
+      "type": "object", "required": ["field", "reason"], "additionalProperties": false,
+      "properties": {"field": {"$ref": "#/$defs/text"}, "reason": {"$ref": "#/$defs/text"}}
+    }
+  }
+}

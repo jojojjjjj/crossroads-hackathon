@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e8">
+  <title>Research Atlas · Crossroads</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/city/base.css">
+  <link rel="stylesheet" href="/city/map.css">
+  <link rel="stylesheet" href="/city/district-locator.css">
+  <link rel="stylesheet" href="/city/world-atlas.css">
+  <link rel="stylesheet" href="/city/paper.css">
+  <link rel="stylesheet" href="/city/concept.css">
+  <link rel="stylesheet" href="/city/library.css">
+  <link rel="stylesheet" href="/city/evidence.css">
+  <link rel="stylesheet" href="/city/results.css">
+  <link rel="stylesheet" href="/city/states.css">
+  <script type="module" src="/city/app.js"></script>
+</head>
+<body>
+  <a class="city-skip" href="#city-main">Skip to content</a>
+  <header class="city-header">
+    <a class="city-brand" href="#/map">
+      <span class="city-zi" lang="zh-CN">借径</span>
+      <span class="city-wordmark" lang="en">CROSSROADS</span>
+    </a>
+    <nav class="city-primary"></nav>
+    <form class="city-search" role="search">
+      <button type="submit" class="city-search-icon"></button>
+      <input type="search" name="q" autocomplete="off" spellcheck="false">
+      <div class="city-search-matches" id="city-search-matches" hidden></div>
+    </form>
+    <div class="city-lang" role="group">
+      <button type="button" lang="en" data-lang="en">EN</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" lang="zh-CN" data-lang="zh">中文</button>
+    </div>
+    <a class="city-help" href="#/states"></a>
+  </header>
+  <div class="city-subnav" hidden></div>
+  <main id="city-main" tabindex="-1"></main>
+  <div class="city-notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

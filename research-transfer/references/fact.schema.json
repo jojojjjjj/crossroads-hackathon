@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Locked authoring fact draft",
+  "type": "object",
+  "required": ["schema_version", "paper_id", "document", "items", "dependencies"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "0.2"},
+    "paper_id": {"type": "string", "minLength": 1},
+    "document": {
+      "description": "Exact URL, version, source and core index from the S0 assignment.",
+      "type": "object",
+      "required": ["url", "version", "sha256", "index_sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "url": {"type": "string", "pattern": "^https://[^#]+$"},
+        "version": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha"},
+        "index_sha256": {"$ref": "#/$defs/sha"}
+      }
+    },
+    "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/item"}},
+    "dependencies": {"type": "array", "items": {"$ref": "#/$defs/dependency"}}
+  },
+  "$defs": {
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "binding": {
+      "type": "object", "required": ["experiment_id", "arm", "setting_ids", "evidence_id", "span"],
+      "properties": {
+        "experiment_id": {"$ref": "#/$defs/id"},
+        "arm": {"$ref": "#/$defs/id"},
+        "setting_ids": {"$ref": "#/$defs/ids"},
+        "evidence_id": {"$ref": "#/$defs/id"},
+        "span": {"type": "string", "minLength": 1}
+      }
+    },
+    "source_span": {
+      "type": "object", "required": ["evidence_id", "span"], "additionalProperties": false,
+      "properties": {"evidence_id": {"$ref": "#/$defs/id"}, "span": {"type": "string", "minLength": 1}}
+    },
+    "table_context": {
+      "description": "Context for a JATS table cell or a PDF table cell read from a page image. Include row and column headings and any needed caption, label or table note.",
+      "type": "object", "required": ["row_evidence", "column_evidence"], "additionalProperties": false,
+      "properties": {
+        "row_evidence": {"$ref": "#/$defs/source_span"},
+        "column_evidence": {"$ref": "#/$defs/source_span"},
+        "table_evidence": {"type": "array", "items": {"$ref": "#/$defs/source_span"}}
+      }
+    },
+    "pdf_visual": {
+      "description": "Author transcription of a region on a locked rendering of one physical PDF page. Pixel bounds are left, top, right and bottom, with an exclusive right and bottom edge.",
+      "type": "object", "required": ["page", "image_sha256", "bbox", "transcription"],
+      "additionalProperties": false,
+      "properties": {
+        "page": {"type": "integer", "minimum": 1},
+        "image_sha256": {"$ref": "#/$defs/sha"},
+        "bbox": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 0}},
+        "transcription": {"type": "string", "minLength": 1}
+      }
+    },
+    "observation": {
+      "allOf": [{"$ref": "#/$defs/binding"}],
+      "type": "object",
+      "required": ["metric", "units", "stat_scope", "denominator", "value", "printed_value"],
+      "properties": {
+        "metric": {"type": "string"},
+        "units": {"type": "string"},
+        "stat_scope": {"type": "string"},
+        "denominator": {"type": "string"},
+        "value": {"type": ["number", "string"]},
+        "printed_value": {"type": "string"},
+        "against_arm": {"$ref": "#/$defs/id"},
+        "table_context": {"$ref": "#/$defs/table_context"},
+        "unit_evidence": {
+          "type": "object", "required": ["evidence_id", "span"],
+          "properties": {"evidence_id": {"$ref": "#/$defs/id"}, "span": {"type": "string"}}
+        }
+      }
+    },
+    "comparison": {
+      "type": "object", "required": ["dispute_id", "formula", "prose", "table_arms"],
+      "properties": {
+        "dispute_id": {"$ref": "#/$defs/id"},
+        "formula": {"enum": ["difference", "relative_percent", "ratio"]},
+        "prose": {"allOf": [{"$ref": "#/$defs/observation"}, {"required": ["against_arm"]}]},
+        "table_arms": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/observation"}}
+      }
+    },
+    "item": {
+      "type": "object", "required": ["id", "kind"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["method", "experiment", "setting", "finding", "within_paper_mechanism", "unknown",
+                          "evidence", "citation_leads", "relation", "baseline_characterization"]},
+        "v1": {"description": "Exact intended v1 wording and fields, validated against record.schema.json.",
+               "type": "object"},
+        "method_uid": {"type": "string"},
+        "quality_evidence_ids": {"$ref": "#/$defs/ids"},
+        "method_refs": {"$ref": "#/$defs/ids"},
+        "evidence_ids": {"$ref": "#/$defs/ids"},
+        "scope_ref": {"$ref": "#/$defs/id"},
+        "required_for_scope": {"type": "boolean"},
+        "original_excerpt": {"type": "string"},
+        "v1_projection_needle": {"type": "string"},
+        "matcher_version": {"type": "string"},
+        "pdf_visual": {"$ref": "#/$defs/pdf_visual"},
+        "source_kind": {"enum": ["prose", "table", "figure", "footnote", "appendix"]},
+        "source_group": {"type": "string"},
+        "support": {"enum": ["substantive", "locator_only"]},
+        "experiment_bindings": {"type": "array", "items": {"$ref": "#/$defs/binding"}},
+        "measurements": {"type": "array", "items": {"$ref": "#/$defs/observation"}},
+        "comparisons": {"type": "array", "items": {"$ref": "#/$defs/comparison"}},
+        "blind_required": {"type": "boolean"},
+        "label": {"type": "string"},
+        "arms": {"type": "object", "additionalProperties": {"type": "string"}},
+        "stat_scopes": {"type": "array", "items": {"type": "string"}},
+        "printed": {"type": "string"},
+        "applies_to": {
+          "type": "array", "items": {
+            "type": "object", "required": ["experiment_id", "arm", "evidence_id", "span"],
+            "properties": {
+              "experiment_id": {"$ref": "#/$defs/id"}, "arm": {"$ref": "#/$defs/id"},
+              "evidence_id": {"$ref": "#/$defs/id"}, "span": {"type": "string"}
+            }
+          }
+        }
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"enum": ["method", "finding", "relation", "unknown"]}}},
+         "then": {"required": ["v1"]}},
+        {"if": {"properties": {"kind": {"const": "method"}}}, "then": {"required": ["method_uid"]}},
+        {"if": {"properties": {"kind": {"const": "unknown"}}}, "then": {"required": ["scope_ref", "evidence_ids"]}},
+        {"if": {"properties": {"kind": {"const": "experiment"}}},
+         "then": {"required": ["label", "arms", "stat_scopes", "evidence_ids"]}},
+        {"if": {"properties": {"kind": {"const": "setting"}}}, "then": {"required": ["printed", "applies_to"]}},
+        {"if": {"required": ["pdf_visual"]},
+         "then": {"properties": {"kind": {"const": "evidence"}},
+                  "not": {"anyOf": [{"required": ["v1"]}, {"required": ["original_excerpt"]},
+                                    {"required": ["v1_projection_needle"]}, {"required": ["matcher_version"]}]}}},
+        {"if": {"properties": {"kind": {"const": "evidence"}}},
+         "then": {"required": ["source_kind", "support"],
+                  "if": {"not": {"required": ["pdf_visual"]}},
+                  "then": {"required": ["v1", "original_excerpt", "v1_projection_needle", "matcher_version"]}}},
+        {"if": {"properties": {"kind": {"const": "citation_leads"}}},
+         "then": {"required": ["evidence_id", "span", "ref_marker"]}}
+      ]
+    },
+    "dependency": {
+      "type": "object", "required": ["item_id", "target", "role"],
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {"$ref": "#/$defs/id"},
+        "target": {
+          "type": "object", "required": ["item_id"],
+          "dependentRequired": {"paper_id": ["revision_id"], "revision_id": ["paper_id"]},
+          "additionalProperties": false,
+          "properties": {
+            "item_id": {"$ref": "#/$defs/id"},
+            "paper_id": {"type": "string"},
+            "revision_id": {"$ref": "#/$defs/sha"}
+          }
+        },
+        "role": {"enum": ["backing", "optional", "scope", "binding", "endpoint", "evidence"]},
+        "backing_group": {"type": "string", "minLength": 1},
+        "affects_claim": {"type": "boolean"}
+      },
+      "allOf": [{"if": {"properties": {"role": {"const": "backing"}}}, "then": {"required": ["backing_group"]}}]
+    }
+  }
+}

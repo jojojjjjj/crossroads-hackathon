@@ -1,0 +1,188 @@
+{
+  "target_method_id": "arxiv:2312.05516#multi-token-paged-attention",
+  "candidate_method_id": "arxiv:2309.06180#paged-block-attention",
+  "reviewed_documents": {
+    "arxiv:2312.05516": "6dd60a612bf1f09dae404a0bc0a919bc7675515bf2ad95289c0b0e914df01589",
+    "arxiv:2309.06180": "6f042828c832fdfde3f36a0ef8ffb48988a99a4766234338fff0f14b91abb50f"
+  },
+  "search": {
+    "terms": [
+      "non-contiguous",
+      "pagedattention",
+      "block table",
+      "attention kernel",
+      "paged",
+      "virtual memory",
+      "KV cache"
+    ],
+    "focus": [
+      "arxiv:2312.05516",
+      "arxiv:2309.06180"
+    ],
+    "date_to": "2026-11-21"
+  },
+  "question_id": "paged-decode",
+  "question": "On a batch with unequal history lengths and non-contiguous physical KV, does routing single-query decode rows to PagedAttention reduce attention latency compared with using Pensieve for every row, at the same full-context attention result?",
+  "dimensions": [
+    {
+      "id": "layout",
+      "requirement": "Read historical KV directly across non-contiguous physical blocks.",
+      "required": true,
+      "checks": [
+        {
+          "id": "scattered_blocks",
+          "field": "reads_noncontiguous_physical_kv",
+          "op": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "scope": {
+            "implementation": "vLLM PagedAttention v1",
+            "stage": "single-query generation",
+            "object": "a request's historical KV blocks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "length_mix",
+      "requirement": "Verify the timed batch contains unequal history lengths at one new token per request.",
+      "required": true,
+      "checks": [
+        {
+          "id": "mixed_history",
+          "field": "unequal_histories_in_timed_batch",
+          "op": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "scope": {
+            "evaluation": "one batch with unequal historical context lengths",
+            "implementation": "Pensieve v3",
+            "query_tokens_per_request": 1
+          },
+          "method_id": "arxiv:2312.05516#multi-token-paged-attention"
+        }
+      ]
+    },
+    {
+      "id": "attention",
+      "requirement": "Keep the mathematical full-context attention operation for a query.",
+      "required": true,
+      "checks": [
+        {
+          "id": "same_attention",
+          "field": "computes_full_causal_attention_mathematically",
+          "op": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "scope": {
+            "implementation": "vLLM PagedAttention v1",
+            "comparison": "blockwise attention vs one query over the same full keys and values"
+          }
+        }
+      ]
+    },
+    {
+      "id": "decode_latency",
+      "requirement": "Measure the two kernel choices on an identical batch of single-query decode rows.",
+      "required": true,
+      "checks": [
+        {
+          "id": "single_token_comparison",
+          "field": "matched_single_query_kernel_latencies_reported",
+          "op": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "scope": {
+            "evaluation": "matched kernel comparison on the same model, device, blocks and batch",
+            "implementations": "Pensieve fused vs vLLM single-query",
+            "query_tokens_per_request": 1
+          },
+          "method_id": "arxiv:2312.05516#multi-token-paged-attention"
+        }
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "candidate_method_id": "arxiv:2309.06180#paged-block-attention",
+      "check_id": "scattered_blocks",
+      "field": "reads_noncontiguous_physical_kv",
+      "unit": "boolean",
+      "value": true,
+      "scope": {
+        "implementation": "vLLM PagedAttention v1",
+        "stage": "single-query generation",
+        "object": "a request's historical KV blocks"
+      },
+      "evidence_ids": [
+        "arxiv:2309.06180#evidence:block-layout"
+      ],
+      "rationale": "Section 4.1 and Figure 5 partition one sequence into blocks and fetch each block independently at its physical location.",
+      "experiment_id": null
+    },
+    {
+      "candidate_method_id": "arxiv:2309.06180#paged-block-attention",
+      "check_id": "mixed_history",
+      "field": "unequal_histories_in_timed_batch",
+      "unit": "boolean",
+      "value": null,
+      "scope": {
+        "evaluation": "attention operator microbenchmark sweeping the size of historical KV",
+        "implementations": "Pensieve fused, copy plus attention, repeated single-query PagedAttention, ideal contiguous",
+        "batch_size": 32,
+        "query_tokens_per_request": 8
+      },
+      "evidence_ids": [
+        "arxiv:2312.05516#evidence:kernel-eval"
+      ],
+      "rationale": "Figure 12 varies previous context size at eight new tokens per request; it does not establish the specified heterogeneous, one-new-token timed batch.",
+      "experiment_id": "pensieve-v3-figure-12",
+      "evidence_scope": "method_paper_experiment"
+    },
+    {
+      "candidate_method_id": "arxiv:2309.06180#paged-block-attention",
+      "check_id": "same_attention",
+      "field": "computes_full_causal_attention_mathematically",
+      "unit": "boolean",
+      "value": true,
+      "scope": {
+        "implementation": "vLLM PagedAttention v1",
+        "comparison": "blockwise attention vs one query over the same full keys and values"
+      },
+      "evidence_ids": [
+        "arxiv:2309.06180#evidence:block-layout"
+      ],
+      "rationale": "Equation 4 sums all history blocks and normalizes over all keys. This is algebraic equivalence; floating-point bitwise identity is untested.",
+      "experiment_id": null
+    },
+    {
+      "candidate_method_id": "arxiv:2309.06180#paged-block-attention",
+      "check_id": "single_token_comparison",
+      "field": "multi_query_operator_latency_comparison_reported",
+      "unit": "boolean",
+      "value": true,
+      "scope": {
+        "evaluation": "attention operator microbenchmark sweeping the size of historical KV",
+        "implementations": "Pensieve fused, copy plus attention, repeated single-query PagedAttention, ideal contiguous",
+        "batch_size": 32,
+        "query_tokens_per_request": 8
+      },
+      "evidence_ids": [
+        "arxiv:2312.05516#evidence:kernel-eval"
+      ],
+      "rationale": "Pensieve times a 32-request batch with eight new tokens per row. Its comparator calls PagedAttention repeatedly. That timing cannot determine which implementation is faster on one-new-token rows.",
+      "experiment_id": "pensieve-v3-figure-12",
+      "evidence_scope": "method_paper_experiment"
+    }
+  ],
+  "domain_constraints": {
+    "Serve requests of unequal context length with a KV cache stored in non-contiguous physical pages.": [
+      "layout",
+      "length_mix"
+    ],
+    "Investigate decode latency while preserving the attention computation.": [
+      "attention",
+      "decode_latency"
+    ]
+  }
+}

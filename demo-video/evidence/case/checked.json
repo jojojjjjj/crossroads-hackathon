@@ -1,0 +1,371 @@
+[
+  {
+    "id": "archive:SOCIAL-0001#evidence:framework",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6410796&retmode=xml",
+    "anchor": "jats:/article[1]/body[1]/p[4]",
+    "locator": "Introduction",
+    "sha256": "8ede1d9bd264c903d505677e72801adcb7a9d2d36608d8bbbd613036db7d8e2d",
+    "verification": "verified",
+    "paraphrase": "The framework models review events and memory dynamics before solving a jump-SDE control problem."
+  },
+  {
+    "id": "archive:SOCIAL-0001#evidence:derivation",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6410796&retmode=xml",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/p[1]",
+    "locator": "The MEMORIZE Algorithm",
+    "sha256": "8ede1d9bd264c903d505677e72801adcb7a9d2d36608d8bbbd613036db7d8e2d",
+    "verification": "verified",
+    "paraphrase": "The paper derives the single-item solution, implements it, and extends it to multiple items."
+  },
+  {
+    "id": "archive:SOCIAL-0001#evidence:theorem",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6410796&retmode=xml",
+    "anchor": "jats:/article[1]/body[1]/sec[5]/sec[1]/p[1]",
+    "locator": "Theorem 3 and equation 9",
+    "sha256": "8ede1d9bd264c903d505677e72801adcb7a9d2d36608d8bbbd613036db7d8e2d",
+    "verification": "verified",
+    "paraphrase": "The theorem gives the optimal intensity under the quadratic loss and describes sampling review times."
+  },
+  {
+    "id": "archive:SOCIAL-0001#evidence:design",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6410796&retmode=xml",
+    "anchor": "jats:/article[1]/body[1]/sec[5]/sec[3]/p[3]",
+    "locator": "Experimental Design",
+    "sha256": "8ede1d9bd264c903d505677e72801adcb7a9d2d36608d8bbbd613036db7d8e2d",
+    "verification": "verified",
+    "paraphrase": "The natural experiment assigns observed user-item schedules to groups based on likelihood and evaluates the final review."
+  },
+  {
+    "id": "archive:SOCIAL-0001#evidence:results",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6410796&retmode=xml",
+    "anchor": "jats:/article[1]/body[1]/sec[6]/p[1]",
+    "locator": "Results",
+    "sha256": "8ede1d9bd264c903d505677e72801adcb7a9d2d36608d8bbbd613036db7d8e2d",
+    "verification": "verified",
+    "paraphrase": "The authors report an advantage in empirical forgetting rate across the observed comparison groups."
+  },
+  {
+    "id": "archive:SOCIAL-0001#evidence:limits",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6410796&retmode=xml",
+    "anchor": "jats:/article[1]/body[1]/sec[6]/p[4]",
+    "locator": "Results, future work",
+    "sha256": "8ede1d9bd264c903d505677e72801adcb7a9d2d36608d8bbbd613036db7d8e2d",
+    "verification": "verified",
+    "paraphrase": "The authors identify the short observation window, independent items, soft constraints and need for interventional experiments as limitations."
+  },
+  {
+    "id": "archive:SOCIAL-0001#evidence:cost",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6410796&retmode=xml",
+    "anchor": "jats:/article[1]/body[1]/sec[4]/sec[1]/p[2]",
+    "locator": "Quadratic loss, equation 8",
+    "sha256": "8ede1d9bd264c903d505677e72801adcb7a9d2d36608d8bbbd613036db7d8e2d",
+    "verification": "verified",
+    "paraphrase": "The quadratic loss penalizes intensity rather than imposing a hard review limit."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:daily-valid",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[2]/sec[4]/sec[2]/p[1]",
+    "locator": "Methods, Secondary outcomes, activPAL validity criteria",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Daily valid wear required ten or more waking hours, more than 500 steps, and less than 95% in any one behaviour. Prolonged sitting was defined as at least 30 minutes."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:posture",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[3]/sec[1]/p[2]",
+    "locator": "Results, activPAL and ActiGraph outcomes, prolonged sitting",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Prolonged sitting showed favourable results both during work and across the waking day at the later visits."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:standing",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[3]/sec[1]/p[3]",
+    "locator": "Results, activPAL and ActiGraph outcomes, standing and physical activity",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Standing rose while the authors report no detectable between-group change in stepping or moderate to vigorous activity."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:secondary-analysis",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[2]/sec[7]/sec[2]/p[5]",
+    "locator": "Methods, Data analysis, secondary outcomes",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Secondary outcomes were examined as a pattern because testing was unadjusted for multiplicity."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:abstract-results",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/front[1]/article-meta[1]/abstract[1]/sec[7]/p[1]",
+    "locator": "Abstract, Results",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The abstract reports the signed workday and daily sitting contrasts and their intervals."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:device",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[2]/sec[4]/sec[1]/p[1]",
+    "locator": "Methods, Primary outcome, instrumentation",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The primary endpoint was measured with a thigh-worn posture monitor. The same paragraph specifies the seven-day wear and work/sleep logs."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:forest-caption",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[2]/fig[1]/caption[1]/p[1]",
+    "locator": "Figure 2 caption",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The caption identifies the subgroup forest plot."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:primary-result",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[2]/p[1]",
+    "locator": "Results, Change in occupational sitting time at 12 months",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The Results text reports the adjusted complete-case contrast and confidence interval."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:engagement",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[3]/sec[3]/p[1]",
+    "locator": "Results, Work related outcomes, work engagement",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Vigour and overall engagement favoured the intervention at six and twelve months."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:performance",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[3]/sec[3]/p[2]",
+    "locator": "Results, Work related outcomes, job and fatigue",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Performance and fatigue recovery favoured the intervention at six and twelve months, with no reported job-satisfaction difference."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:presenteeism",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[3]/sec[3]/p[3]",
+    "locator": "Results, Work related outcomes, sickness presenteeism",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The text reports favourable differences in presenteeism domains and in overall presenteeism at different follow-ups."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:absence",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[3]/sec[3]/p[4]",
+    "locator": "Results, Work related outcomes, sickness absence",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Neither data source detected a sickness-absence difference."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:mood",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[3]/sec[5]/p[1]",
+    "locator": "Results, Mood, mental health, and quality of life, current mood",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Selected current-mood outcomes favoured intervention. Most mood outcomes showed no group difference."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:mood-control",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[3]/sec[5]/p[2]",
+    "locator": "Results, Mood, mental health, and quality of life, general mood",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Some dispositional mood comparisons favoured the control group."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:life-quality",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[3]/sec[5]/p[3]",
+    "locator": "Results, Mood, mental health, and quality of life, quality of life",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Psychological, environmental and overall quality-of-life scores favoured intervention at six and twelve months."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:pain",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[3]/sec[2]/p[1]",
+    "locator": "Results, Musculoskeletal problems",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Selected short-recall symptoms and activity-limiting lower-back problems favoured the intervention. Broad twelve-month symptom and pain measures showed no detected difference."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:cognition",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[3]/sec[4]/p[1]",
+    "locator": "Results, Cognitive function outcomes",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Selected Stroop reaction-time and accuracy outcomes favoured intervention."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:discussion",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[4]/p[1]",
+    "locator": "Discussion, summary",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The discussion makes a broad sitting-time claim and reports no notable overall cognitive change."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:sensitivity-text",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[2]/p[2]",
+    "locator": "Results, Primary outcome sensitivity analyses",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Normalisation reduced the estimated contrast. Restricting analyses to more valid workdays preserved the finding."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:itt-result",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[2]/table-wrap[1]/table[1]/tbody[1]/tr[4]/td[8]",
+    "locator": "Table 2, intention to treat, adjusted coefficient",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The imputed intention-to-treat contrast remains favourable to intervention."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:impute-note",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[2]/table-wrap[1]/table-wrap-foot[1]/fn[3]/p[1]",
+    "locator": "Table 2, intention-to-treat footnote",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The intention-to-treat analysis imputed missing outcomes."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:convergence-note",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[2]/table-wrap[1]/table-wrap-foot[1]/fn[4]/p[1]",
+    "locator": "Table 2, convergence footnote",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The imputed coefficient used independent correlation after lack of convergence."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:normalise-note",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[3]/sec[2]/table-wrap[1]/table-wrap-foot[1]/fn[5]/p[1]",
+    "locator": "Table 2, standardisation footnote",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The standardised contrast accounts for wear duration before scaling to eight hours."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:abstract-design",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/front[1]/article-meta[1]/abstract[1]/sec[2]/p[1]",
+    "locator": "Abstract, Design",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The study was a two-arm cluster randomised trial."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:eligibility",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[2]/sec[2]/p[3]",
+    "locator": "Methods, Setting and participants",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The trial enrolled adults with sufficiently sedentary, desk-based work and capacity to stand."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:design",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[2]/sec[1]/p[1]",
+    "locator": "Methods, Study design",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "A statistician used blocked, stratified office-level allocation after baseline. Outcome assessors were blinded."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:management",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[2]/sec[5]/p[2]",
+    "locator": "Methods, Intervention group, Organisational strategies",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Leaders were asked to endorse the intervention and allow staff time for it."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:desk",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[2]/sec[5]/p[3]",
+    "locator": "Methods, Intervention group, Environmental strategies",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Participants chose a full electric desk or an add-on platform and received setup and ergonomic training."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:coaching",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[2]/sec[5]/p[4]",
+    "locator": "Methods, Intervention group, Individual and group strategies",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Brief coaching and successive posture feedback supported goal and action-plan reviews."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:control-practice",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[2]/sec[6]/p[1]",
+    "locator": "Methods, Control group",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Control participants received their health measurements and continued usual practice."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:device-process",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[2]/sec[4]/sec[1]/p[2]",
+    "locator": "Methods, Primary outcome, device processing",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The algorithm identified waking wear and the team used heatmaps and logs to resolve discrepancies."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:one-day-rule",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[2]/sec[4]/sec[1]/p[2]",
+    "locator": "Methods, Primary outcome, workday criteria",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The paragraph specifies minimum workplace wear, a minimum of one valid workday and removal of the first day."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:primary-analysis",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[2]/sec[7]/sec[2]/p[2]",
+    "locator": "Methods, Data analysis, primary outcome",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "The complete-case, cluster-aware model adjusted for baseline sitting, cluster size and work-hour wear."
+  },
+  {
+    "id": "archive:BIOMED-0011#evidence:economic",
+    "source_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6174726/fullTextXML",
+    "anchor": "jats:/article[1]/body[1]/sec[4]/sec[1]/p[7]",
+    "locator": "Discussion, Comparison with other studies",
+    "sha256": "9a998fb95f0ea6fc402cc72b09bf987cbba401699e1ca055d51bedc6bdd89ab1",
+    "verification": "verified",
+    "paraphrase": "Formal cost-effectiveness analysis falls outside this article."
+  }
+]

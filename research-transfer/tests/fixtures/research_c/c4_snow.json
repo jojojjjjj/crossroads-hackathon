@@ -1,0 +1,125 @@
+{
+  "targeted_question": "现有雪深再分析是否在当前时刻用稀疏站点残差和地形正则更新网格？",
+  "protocol": {
+    "terms": ["snow depth reconstruction from station residual gradients", "terrain regularized causal snow depth field"],
+    "focus": ["archive:EARTH-0158"]
+  },
+  "adaptation": {
+    "source_facts": [
+      {
+        "id": "ct-gradient-update",
+        "kind": "operation",
+        "statement": "用近似逆构造初值，把数据失配梯度和正则项梯度连同当前估计与记忆交给学习更新器。",
+        "scope": "原 CT 逆问题的 Algorithm 3。",
+        "evidence_ids": ["archive:MATH-0151#evidence:algorithm"]
+      }
+    ],
+    "mappings": [
+      {
+        "id": "stations-to-grid",
+        "source_fact_ids": ["ct-gradient-update"],
+        "target_object": "到达时间已知的稀疏站点观测及当时的网格雪深。",
+        "action": "adapt",
+        "implementation": "用站点抽样和伴随散射替代 CT 投影，在固定的地形正则项下校正插值初值。",
+        "reason": "研究假设是站点空间的失配经伴随算子可提供网格更新方向。",
+        "constraint_ids": ["arrival", "deadline"],
+        "target_evidence_ids": ["archive:EARTH-0158#evidence:ev-stations", "archive:EARTH-0158#evidence:ev-design"],
+        "hypothesis_ids": ["h-snow-station-gradient"],
+        "failure_condition": "站点留出误差未下降，或任一场景丢掉所需的时限和输入口径。"
+      }
+    ],
+    "steps": [
+      "冻结当前时刻的可见站点与留出站点掩膜，在相同网格生成插值初值。",
+      "对估计场作站点抽样，把残差经伴随算子散射回网格，加上固定的地形正则梯度。",
+      "在预留计时边界内做限定次数的更新，截取非负雪深，记录最后一次完整输出或超时。"
+    ],
+    "condition_checks": [
+      {
+        "constraint_id": "arrival",
+        "original": {"status": "unknown", "reason": "原 CT 示例使用已采集测量，站点读数的抵达时序不在其设定中。"},
+        "adapted": {"status": "supported", "basis": "by_design", "reason": "按到达时间冻结输入，留出站点只由评分器读取。"}
+      },
+      {
+        "constraint_id": "deadline",
+        "original": {"status": "unknown", "reason": "原 CT 设置不能给出目标设备上的时间界。"},
+        "adapted": {"status": "unknown", "basis": "untested", "reason": "需以实际目标设备和同一端到端起止口径测量。"}
+      }
+    ],
+    "hypotheses": [
+      {
+        "id": "h-snow-station-gradient",
+        "priority": "critical",
+        "statement": "站点失配的伴随传播产生超出同观测插值的可用网格更新方向。",
+        "expected_effect": "留出站点的同一时刻雪深平均绝对误差下降。",
+        "failure_condition": "未见配对改善、违反输入口径或超时。"
+      }
+    ]
+  },
+  "prior_reading": {
+    "status": "original_read",
+    "reason": "核对 §2.1 站点资料与 §3 再分析评估流程所用的时间尺度和站点用途。",
+    "comparison": {
+      "relation": "close_work",
+      "operation": "在站点坐标比较雪深，按站点统计再分析场偏差。",
+      "target": "藏高原雪深资料和再分析结果的评估。",
+      "conditions": "站点资料为日尺度；论文的比较还讨论有无卫星积雪覆盖同化的不同再分析产品。",
+      "difference": "当前方案是在到达时限内用站点残差直接改网格估计，且以同一时刻留出站点和端到端时间评估。"
+    }
+  },
+  "plan": {
+    "hypothesis_id": "h-snow-station-gradient",
+    "requirements": [
+      {
+        "resource_id": "station-times",
+        "use": "按取得时间建立和复核两臂输入，保留留出站点。",
+        "question": "能否读取带到达时间和点位坐标的站点记录及可独立留出的参考测量？"
+      },
+      {
+        "resource_id": "target-host",
+        "use": "在目标部署边界记录两臂的端到端时间。",
+        "question": "哪台设备和哪种运行配置定义本例的 250 ms 时间界？"
+      }
+    ],
+    "components": [{"id": "grid-update", "change": "显式站点失配梯度加地形正则。"}],
+    "arms": [
+      {"id": "baseline", "component_ids": [], "procedure": "用冻结的站点输入进行空间插值。"},
+      {"id": "adapted", "component_ids": ["grid-update"], "procedure": "从相同插值初值做有限次网格校正。"}
+    ],
+    "comparison": {
+      "baseline_arm_id": "baseline",
+      "treatment_arm_id": "adapted",
+      "controls": "两臂在同一网格使用同到达截止和同一组参考留出，同一设备交替运行。",
+      "available_information": "仅当时可取得的数据进入估计器，参考留出仅进入评分。",
+      "sampling": "冻结可用样本清单后在相同站点和时刻配对，保留所有超时和无效对。"
+    },
+    "metrics": [
+      {"id": "mae", "field": "held out MAE", "unit": "m", "scope": "frozen station-time pairs",
+       "calculation": "对成功配对的同一留出集合求雪深绝对误差均值，另记录无效和超时分母。",
+       "start": "冻结评估清单。", "end": "评分器汇总匹配的留出站点。"},
+      {"id": "latency", "field": "estimate latency", "unit": "ms", "scope": "target host, station input to grid output",
+       "calculation": "逐次登记墙钟耗时和是否超过上限。",
+       "start": "取得本次允许输入的站点数据。", "end": "完整网格对调用方可用。"}
+    ],
+    "failure_protocol": {
+      "log": "逐次记录有效、超时、缺失输入和无法成对评分的状态。",
+      "accounting": "保留尝试数和失败数；任一硬限制违例需单独记录并停止当前适用性判断。"
+    },
+    "constraint_checks": [
+      {"constraint_id": "arrival", "guard": "两臂共用按到达时间冻结的输入清单。"},
+      {"constraint_id": "deadline", "guard": "从取得站点到网格可用逐次计时并记录超时。", "metric_id": "latency"}
+    ],
+    "decision": {
+      "primary_metric_id": "mae",
+      "basis": "在同一配对与硬限制下先验证是否有可观察的误差改善。",
+      "continue": "满足硬限制且同一完整配对上的误差改善，进入独立时间窗复验。",
+      "adjust": "误差改善局限于可解释的站点几何条件时，冻结修订并重新对照。",
+      "stop": "任一硬限制违例或完整配对误差变差。",
+      "insufficient_evidence": "可用资源无法定义可比的输入、时间界或足够有效配对。"
+    },
+    "scope": {
+      "reduced": "先用一组可审计的冻结样本做配对回放。",
+      "retained": "保留可见信息边界、稀疏站点到网格的机制和端到端计时。",
+      "limits": "单次回放无法验证其他季节、站点分布及部署负载。"
+    }
+  }
+}

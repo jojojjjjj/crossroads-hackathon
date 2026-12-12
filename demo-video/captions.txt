@@ -1,0 +1,25 @@
+00:00.000  Crossroads
+00:00.500  What if the answer is in another field?
+00:08.000  Explore 10,080 papers across eight research areas.
+00:13.667  Open a building to see a paper’s methods and findings.
+00:20.000  Relate by Neo4j | Query the local graph behind this paper.
+00:25.250  MEMORIZE | theory | Theorem 3 and equation 9
+00:30.000  Two paths to the same passage. | Review more as recall falls.
+00:35.100  These links stay within a paper. | A link across fields is a hypothesis to test.
+00:40.000  Could flashcards teach us when to stand up?
+00:42.000  $research-transfer Can flashcard scheduling help time standing | reminders? Compare with fixed timing at the same prompt budget.
+00:48.000  SMArT Work used a vibrating cushion to prompt breaks.
+00:53.000  A posture monitor tracked time spent sitting.
+00:57.000  Now look at the flashcard scheduling rule.
+01:01.000  As predicted recall falls, the model calls for more reviews.
+01:05.000  Same number of reminders. New timing.
+01:08.400  Use past breaks to target times when standing seems least likely.
+01:15.000  The next test | Less time in seated bouts lasting at least 30 minutes under matched prompt counts.
+01:20.000  A meeting may prevent a break even when a prompt arrives.
+01:25.000  Formal benchmark stopped before scoring. | 25 of 72 conversations sealed.
+01:31.000  6 interrupted, 41 never started, 0 graded.
+01:35.500  33 successful Relate queries across the 6 sealed Crossroads runs.
+01:40.000  How can we remove spikes without erasing real steps?
+01:45.000  All three workflows sealed two runs each. | No grades. No ranking.
+01:50.000  Crossroads | Trace the evidence. Design the next test.
+01:55.000  END

@@ -1,0 +1,250 @@
+{
+  "W3194881980": {
+    "title": "A Large-scale Analysis of Hundreds of In-memory Key-value Cache Clusters at Twitter",
+    "reason": "Generic data-store cache rather than transformer inference"
+  },
+  "W7128714544": {
+    "title": "Learning to Evict from Key-Value Cache",
+    "reason": "Generic data-store cache rather than transformer inference"
+  },
+  "W2899042051": {
+    "title": "DIDACache: An Integration of Device and Application for Flash-based Key-value Caching",
+    "reason": "Generic data-store cache rather than transformer inference"
+  },
+  "W2592776595": {
+    "title": "Flashield: a Key-value Cache that Minimizes Writes to Flash",
+    "reason": "Generic data-store cache rather than transformer inference"
+  },
+  "W2902022038": {
+    "title": "Lightweight and Accurate Memory Allocation in Key-Value Cache",
+    "reason": "Generic data-store cache rather than transformer inference"
+  },
+  "W3035208061": {
+    "title": "SlimCache: An Efficient Data Compression Scheme for Flash-based Key-value Caching",
+    "reason": "Generic data-store cache rather than transformer inference"
+  },
+  "W7114894386": {
+    "title": "SEMU: Concurrency-Optimized High-Performance Cache Management for Key-Value Caches",
+    "reason": "Generic data-store cache rather than transformer inference"
+  },
+  "W7126232991": {
+    "title": "SONIC: Segmented Optimized Nexus for Information Compression in Key-Value Caching",
+    "reason": "Generic data-store cache rather than transformer inference"
+  },
+  "W2570405194": {
+    "title": "MemSC: A Scan-Resistant and Compact Cache Replacement Framework for Memory-Based Key-Value Cache Systems",
+    "reason": "Generic data-store cache rather than transformer inference"
+  },
+  "W4410393986": {
+    "title": "Genie: A Lightweight Serverless Infrastructure for In-Memory Key-Value Caching With Fine-Grained and Prompt Elasticity",
+    "reason": "Generic data-store cache rather than transformer inference"
+  },
+  "W4385486166": {
+    "title": "Multi-Tenant In-Memory Key-Value Cache Partitioning Using Efficient Random Sampling-Based LRU Model",
+    "reason": "Generic data-store cache rather than transformer inference"
+  },
+  "W4391250471": {
+    "title": "Improving Key-Value Cache Performance With Heterogeneous Memory Tiering: A Case Study of Compute-Express-Link-Based Memory Expansion",
+    "reason": "Generic data-store cache rather than transformer inference"
+  },
+  "W4416713987": {
+    "title": "On 10x Better Scalability: KV Stores Scale Up KV Cache",
+    "reason": "Generic data-store cache rather than transformer inference"
+  },
+  "W4391801124": {
+    "title": "Benchmarking and Building Long-Context Retrieval Models with LoCo and M2-BERT",
+    "reason": "Application, encoder retrieval or language coverage without an LLM inference systems result"
+  },
+  "W7129034308": {
+    "title": "Characterize LSM-tree Compaction Performance via On-Device LLM Inference",
+    "reason": "Application, encoder retrieval or language coverage without an LLM inference systems result"
+  },
+  "W4415083533": {
+    "title": "Babel: Open Multilingual Large Language Models Serving Over 90% of Global Speakers",
+    "reason": "Application, encoder retrieval or language coverage without an LLM inference systems result"
+  },
+  "W7204601595": {
+    "title": "LLMs for Academic Workflows: An Evaluation of Literature Reviews Generated with Short and Long Context Windows of LLMs",
+    "reason": "Application, encoder retrieval or language coverage without an LLM inference systems result"
+  },
+  "W7161188972": {
+    "title": "What Happens Before Decoding? Prefill Determines GUI Grounding in VLMs",
+    "reason": "Application, encoder retrieval or language coverage without an LLM inference systems result"
+  },
+  "W4392871810": {
+    "title": "SAM-Lightening: A Lightweight Segment Anything Model with Dilated Flash Attention to Achieve 30 times Acceleration",
+    "reason": "Application, encoder retrieval or language coverage without an LLM inference systems result"
+  },
+  "W7225695068": {
+    "title": "Inference Validation for Regulated AI: A Governed Decision Pipeline for LLM Serving",
+    "reason": "Application, encoder retrieval or language coverage without an LLM inference systems result"
+  },
+  "W7162626604": {
+    "title": "A Paired Testing Protocol for Batch-Conditioned Refusal Robustness in LLM Serving",
+    "reason": "Application, encoder retrieval or language coverage without an LLM inference systems result"
+  },
+  "W4387432095": {
+    "title": "DISTFLASHATTN: Distributed Memory-efficient Attention for Long-context LLMs Training",
+    "reason": "Training-only workload"
+  },
+  "W4416055065": {
+    "title": "Efficient Long-context Language Model Training by Core Attention Disaggregation",
+    "reason": "Training-only workload"
+  },
+  "W4411799595": {
+    "title": "A Survey on the Scheduling of DL and LLM Training Jobs in GPU Clusters",
+    "reason": "Training-only workload"
+  },
+  "W7214781192": {
+    "title": "PEARL: Adaptive Prefill-Decode Execution with Elasticity for Agentic Reinforcement Learning",
+    "reason": "Training-only workload"
+  },
+  "W7221800858": {
+    "title": "Prorsa: Unleashing the Potential of Prefill-Decode Disaggregation in Agentic Reinforcement Learning",
+    "reason": "Training-only workload"
+  },
+  "W7206173911": {
+    "title": "AInfer-PD: Communication-Safe In-Place Prefill-Decode Multiplexing for Distributed MoE Rollouts",
+    "reason": "Training-only workload"
+  },
+  "W4400447476": {
+    "title": "Exploring Attention Sparsity to Accelerate Transformer Training on GPUs",
+    "reason": "Training-only workload"
+  },
+  "W4400667936": {
+    "title": "Enhancing Training Efficiency Using Packing with Flash Attention",
+    "reason": "Training-only workload"
+  },
+  "W4403364417": {
+    "title": "Reducing the Cost of Dropout in Flash-Attention by Hiding RNG with GEMM",
+    "reason": "Training-only workload"
+  },
+  "W7212406370": {
+    "title": "OmniKVQuant: KV Cache Quantization for Omni-LLMs",
+    "reason": "Excluded modality or security topic"
+  },
+  "W7170979871": {
+    "title": "SimiCache: Rethinking KV Cache Compression via Token Similarity for MLLMs",
+    "reason": "Excluded modality or security topic"
+  },
+  "W4405904691": {
+    "title": "TimelyLLM: Segmented LLM Serving System for Time-sensitive Robotic Applications",
+    "reason": "Excluded modality or security topic"
+  },
+  "W7225336987": {
+    "title": "KVGuard: A KV Cache Safety Checker for LLM Serving Systems",
+    "reason": "Excluded modality or security topic"
+  },
+  "W7170171180": {
+    "title": "HijackKV: New Threat in Position-Independent KV Cache Reuse",
+    "reason": "Excluded modality or security topic"
+  },
+  "W7164986735": {
+    "title": "AnchorKV: Safety-Aware KV Cache Compression via Soft Penalty with a Refusal Anchor",
+    "reason": "Excluded modality or security topic"
+  },
+  "W7214768306": {
+    "title": "When Keywords Drop but Classifiers Hold: Soft Refusals under KV Cache Compression",
+    "reason": "Excluded modality or security topic"
+  },
+  "W7221758626": {
+    "title": "To Cache or Not to Cache: Understanding and Mitigating Safety Incompatibility in Cross-Model KV Cache Reuse",
+    "reason": "Excluded modality or security topic"
+  },
+  "W4415082070": {
+    "title": "Tutorial Proposal: Speculative Decoding for Efficient LLM Inference",
+    "reason": "Tutorial proposal rather than a research study"
+  },
+  "W4414695225": {
+    "title": "A Random Matrix Theory Perspective on the Learning Dynamics of Multi-head Latent Attention",
+    "reason": "Pure training dynamics; no inference method or deployment context."
+  },
+  "W7214085101": {
+    "title": "Graph Masked Autoencoder With Multi-Head Latent Attention Mechanism for Gene Regulatory Link Prediction",
+    "reason": "Gene-regulatory graph prediction outside LLM inference."
+  },
+  "W4414955998": {
+    "title": "MMLAEE A Multi-Scale Multi-Head Latent Attention Model With Sliding Window BERT for Long-Text Event Extraction",
+    "reason": "Encoder-based event extraction application."
+  },
+  "W7126417630": {
+    "title": "A dual-branch boiler water-cooled wall three-dimensional combustion parameter prediction method based on Multi-Head Latent Attention mechanism and Fourier's heat flux density law (M-F dual NET)",
+    "reason": "Industrial combustion parameter prediction."
+  },
+  "W4412807001": {
+    "title": "Advancing code completion through rotary position embedding",
+    "reason": "Code-completion application without an inference systems criterion."
+  },
+  "W4414902621": {
+    "title": "DRoPE: Directional Rotary Position Embedding for Efficient Agent Interaction Modeling",
+    "reason": "Agent interaction modeling without an inference systems criterion."
+  },
+  "W7166879553": {
+    "title": "2D Rotary Position Embedding for Scene Text Recognition with Transformers",
+    "reason": "Scene text recognition application."
+  },
+  "W4417168901": {
+    "title": "Rotary Position Embedding-Based Transformer Hawkes Process for Event-Type Big Data",
+    "reason": "Temporal event prediction application."
+  },
+  "W4416822473": {
+    "title": "P-RoPE: A polar-based rotary position embedding for polar transformed images in rotation-invariant tasks",
+    "reason": "Rotation-invariant image modeling."
+  },
+  "W7138126211": {
+    "title": "Outcome-Aware Tool Selection for Semantic Routers: Latency-Constrained Learning Without LLM Inference",
+    "reason": "Explicitly studies routing without LLM inference."
+  },
+  "W7165542760": {
+    "title": "LLM-guided sequence reconstruction for degraded OCR output: Closing the latency gap with parallel inference",
+    "reason": "OCR correction application."
+  },
+  "W4415935342": {
+    "title": "FLoRA: Fused forward-backward adapters for parameter efficient fine-tuning and reducing inference-time latencies of LLMs",
+    "reason": "Fine-tuning adapters; no deployment mechanism identified."
+  },
+  "W7225302837": {
+    "title": "Scheduling Data to Compute: Hierarchical Data Pipelining for LLM Training on AMD GPUs",
+    "reason": "LLM training data pipeline."
+  },
+  "W7160077719": {
+    "title": "Make Your LVLM KV Cache More Lightweight",
+    "reason": "Vision-language modality."
+  },
+  "W7106156639": {
+    "title": "Beat the long tail: Distribution-Aware Speculative Decoding for RL Training",
+    "reason": "RL training workload rather than text serving."
+  },
+  "W7171504446": {
+    "title": "Self-Attention Dynamics with Rotary Position Embeddings: Twisted States and Explicit Consensus Rates on the Sphere",
+    "reason": "Non-text modality, RL training workload or attention dynamics without deployment context."
+  },
+  "W7165179774": {
+    "title": "EfficientRollout: System-Aware Self-Speculative Decoding for RL Rollouts",
+    "reason": "Non-text modality, RL training workload or attention dynamics without deployment context."
+  },
+  "W7221535635": {
+    "title": "Lossless Inference Acceleration for ASR via EAGLE-Style Speculative Decoding",
+    "reason": "Non-text modality, RL training workload or attention dynamics without deployment context."
+  },
+  "W7158591890": {
+    "title": "Accelerating RL Post-Training Rollouts via System-Integrated Speculative Decoding",
+    "reason": "Non-text modality, RL training workload or attention dynamics without deployment context."
+  },
+  "W7165644115": {
+    "title": "OmniCast: Interaction-Aware Serving for Real-Time Omni-Modal LLMs",
+    "reason": "Non-text modality, RL training workload or attention dynamics without deployment context."
+  },
+  "W7126106137": {
+    "title": "TABED: Test-Time Adaptive Ensemble Drafting for Robust Speculative Decoding in LVLMs",
+    "reason": "Non-text modality, RL training workload or attention dynamics without deployment context."
+  },
+  "W7203483839": {
+    "title": "Alignment Drift in Single-Model Speculative Decoding for ASR: Mechanism, Correction, and Cost",
+    "reason": "Non-text modality, RL training workload or attention dynamics without deployment context."
+  },
+  "W7208714546": {
+    "title": "Jina-OCR-v1: Efficient Document Parsing with Speculative Decoding and Dense Verifiable Rewards",
+    "reason": "Non-text modality, RL training workload or attention dynamics without deployment context."
+  }
+}

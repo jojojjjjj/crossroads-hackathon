@@ -1,0 +1,103 @@
+{
+  "paper_id": "arxiv:2502.14866",
+  "work_id": "W4407831517",
+  "title": "LServe: Efficient Long-sequence LLM Serving with Unified Sparse Attention",
+  "version": "v2",
+  "url": "https://arxiv.org/html/2502.14866v2",
+  "sha256": "aa9a61a89970f46a0633fb9b6ccfa8a7b90b35d8181bf41c2beb57b94d8d70f9",
+  "review": {"decision": "verified", "reviewer": "Crossroads agent source review", "date": "2026-11-21", "content_sha256": "bf449d827c0b5353170451f9b6a043f449d9490651b1e5a962ba8108ec445894"},
+  "topic": "Long-context model serving with block-sparse attention kernels",
+  "publication": {
+    "branch": "注意力内核",
+    "name": "Hybrid block-sparse attention",
+    "phase": "Prefill and decode, with query-dependent page selection in decode",
+    "bottleneck": "Dense full-history attention reads many KV pages during long-context decoding.",
+    "quality_reference": "The paper assesses long-context task accuracy on LongBench, Needle-in-a-Haystack, and RULER. Its usual settings allocate half of the heads to streaming attention and budget 4096 tokens for dynamic selection.",
+    "finding_evidence_id": "selector-overhead",
+    "version_date": "2025-04-21"
+  },
+  "method_id": "arxiv:2502.14866#hybrid-block-sparse-attention",
+  "method": "Reuse DuoAttention's head classification for static streaming masks, then select query-dependent KV pages for the other heads during decoding.",
+  "evidence": [
+    {
+      "id": "head-gating",
+      "anchor": "S3.SS3.p1",
+      "locator": "Section 3.3, head classification",
+      "needle": "sparsity quantile",
+      "paraphrase": "LServe explicitly adopts DuoAttention's optimized head gates and partitions heads by thresholding the gate values at the chosen sparsity quantile."
+    },
+    {
+      "id": "separate-caches",
+      "anchor": "S3.SS2.p2",
+      "locator": "Section 3.2, KV cache layout",
+      "needle": "separate KV caches",
+      "paraphrase": "Dense and streaming heads use separate caches. The dense cache also stores key statistics used to select pages during decoding."
+    },
+    {
+      "id": "static-streaming",
+      "anchor": "S3.SS1.p3",
+      "locator": "Section 3.1, description of Figure 4(c)",
+      "needle": "immediate neighbors",
+      "paraphrase": "Offline assignment gives streaming heads a fixed block mask over the initial tokens and the local window for both prefill and decoding."
+    },
+    {
+      "id": "decode-index",
+      "anchor": "S3.SS6.p2",
+      "locator": "Section 3.6, decoding index tables",
+      "needle": "sink and local pages",
+      "paraphrase": "During decoding, dense heads access pages through the selector's index table. A streaming head's table contains just sink and local pages."
+    },
+    {
+      "id": "hierarchical-pages",
+      "anchor": "S3.SS5.SSS2.p4",
+      "locator": "Section 3.5.2, physical page selection",
+      "needle": "top-K physical pages",
+      "paraphrase": "The maximum logical-page importance score inside a physical page determines its rank. The decode kernel receives the top physical pages that fit the token budget."
+    },
+    {
+      "id": "model-scope",
+      "anchor": "S4.SS1.p3",
+      "locator": "Section 4.1, models",
+      "needle": "GQA-based model",
+      "paraphrase": "The system evaluation covers Llama-3-8B with grouped-query attention, Llama-2-7B with multi-head attention, and Minitron-4B. The authors specify the context-extended Gradient variant for long-context Llama-3-8B inference."
+    },
+    {
+      "id": "accuracy-settings",
+      "anchor": "S4.SS2.p1",
+      "locator": "Section 4.2, accuracy evaluation settings",
+      "needle": "4096 for the benchmarks",
+      "paraphrase": "The paper assesses long-context task accuracy on LongBench, Needle-in-a-Haystack, and RULER. Its usual settings allocate half of the heads to streaming attention and budget 4096 tokens for dynamic selection."
+    },
+    {
+      "id": "selector-overhead",
+      "anchor": "S5.SS3.SSS0.Px1.p1",
+      "locator": "Section 5.3, reusable page selection",
+      "needle": "reuse interval",
+      "paraphrase": "The page selector still scales with sequence length. At 128K context and a 4K sparse token budget, the authors report 0.24 ms for page selection and 0.12 ms for the sparse attention kernel. They reuse selections across decoding steps."
+    }
+  ],
+  "links": [
+    {
+      "prior_method_id": "arxiv:2410.10819#head-selective-cache",
+      "kind": "BUILDS_ON",
+      "scope": "Adoption of DuoAttention's gate-based head classification and separate cache policies in LServe's static policy.",
+      "kept": "Classify retrieval and streaming heads with a gate threshold and use a bounded sink-plus-local context for the streaming group.",
+      "changed": "LServe expresses the static pattern in block-sparse kernels and adds hierarchical, query-dependent page selection for dense heads during decoding.",
+      "prior_evidence_ids": ["head-threshold", "split-cache"],
+      "evidence_ids": ["head-gating", "separate-caches", "static-streaming", "decode-index", "hierarchical-pages", "model-scope", "accuracy-settings", "selector-overhead"],
+      "open_conditions": [
+        "Does the target model have calibrated head gates for an appropriate sparsity fraction?",
+        "Do the target task and deployed context lengths retain the required accuracy at the chosen page budget and selection interval?",
+        "Does the target hardware and workload benefit after accounting for page ranking and sparse-kernel overhead?"
+      ],
+      "reported_conditions": [
+        "Static streaming masks apply during prefill and decoding. Dynamic page selection is a decoding policy for dense heads.",
+        "The long-context accuracy evaluation typically used 50% streaming heads and a 4096-token dynamic budget. The reported evidence concerns task scores."
+      ],
+      "costs": [
+        "Deployment requires a head assignment and separate cache layouts. The dense cache carries per-page key statistics.",
+        "Page ranking adds decoding work that grows with sequence length. Reusing a selection across steps amortizes this work."
+      ]
+    }
+  ]
+}

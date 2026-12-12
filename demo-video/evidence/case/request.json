@@ -1,0 +1,7 @@
+{
+"schema_version":1,
+"question":"Can flashcard scheduling help time standing reminders? Compare with fixed timing at the same prompt budget.",
+"entries":[{"kind":"ref","ref":{"kind":"Paper","id":"archive:SOCIAL-0001"}},{"kind":"ref","ref":{"kind":"Paper","id":"archive:BIOMED-0011"}}],
+"query_terms":["spaced repetition","occupational sitting","standing reminders","adaptive prompts"],
+"constraints":["Match prompt counts."],"limit":4
+}

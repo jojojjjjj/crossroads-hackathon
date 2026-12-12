@@ -1,0 +1,161 @@
+{
+  "frozen_at": "2026-12-12T00:52:46.468+00:00",
+  "model": "gpt-6.2-sol",
+  "effort": "high",
+  "versions": {
+    "product_commit": "a757b830741f1786bee648726ef8c7d2c5fb6b6b",
+    "product_skill_sha256": "daac7260d8badf5d0e5093e20dbba2d5031925c82326e89673e4c79aaa172e59",
+    "library_version": "0.3.2",
+    "library_archive_sha256": "4b35f3c3bf7cdf3b16706370b92911092538e4ddc822fac2bb1d1429000f2e47",
+    "library_manifest_sha256": "7ad2b2f2acb58b530100f6ae7f7286541723e51e88569d9d14a0ff3c565f0150",
+    "library_files": {
+      "papers.jsonl": {
+        "bytes": 14365215,
+        "sha256": "3d97b5b15cff40e9e3809e551e6d099493e22591fbe508906a79306a675203ed"
+      },
+      "pilot.rl": {
+        "bytes": 20930560,
+        "sha256": "6159ad7fd4a426073682a82c28ce13e8f96ed20ab98f6ea2167903036b649df3"
+      },
+      "progress.sqlite3": {
+        "bytes": 42868736,
+        "sha256": "e0e3365ad1a03f7ac8017988833b758c0c69f51a2b89748b875017b8647cd9d3"
+      },
+      "studies.json": {
+        "bytes": 56,
+        "sha256": "9787702c455e8cd6a356b643fe76848916920db94dbd7cfb1c9d2030de61f072"
+      }
+    },
+    "library_counts": {
+      "by_assertion_kind": {},
+      "citation_stubs": 0,
+      "deferred_assertions": [],
+      "documents": 268,
+      "edges": {
+        "CITES": 0,
+        "DESCRIBES": 441,
+        "HAS_DOCUMENT": 268,
+        "LOCATED_IN": 8105,
+        "OBJECT": 0,
+        "REPORTS": 1415,
+        "SUBJECT": 0,
+        "SUPPORTED_BY": 9315
+      },
+      "evidence": 8105,
+      "findings": 1415,
+      "lineage_assertions": 0,
+      "mechanisms": 0,
+      "methods": 441,
+      "openalex_citations": 0,
+      "papers": 10080,
+      "relations": 0,
+      "reviewed_method_relations": 0,
+      "reviewed_papers": 268
+    },
+    "reference_index_sha256": "cc4e1033c00f2d4ccb68f3f30232675dbae613e03962d99e619cdbf08b18cc99",
+    "reference_tool_sha256": "03a558f88f96bf1acb8cfde117423654e660f0bbfc523b347f91eb08a7c42e8f",
+    "reference_search_engine": "SQLite FTS5 BM25 (plain keyword search)",
+    "relate_version": "Relate v1.1.0\nLicense: Apache 2.0 (binary)",
+    "relate_sha256": "49b1b3dc3025e485205586a26103b3b1801403b8a7b53a7e8b8baec4cdb25087",
+    "source_tool_sha256": "99eb403ef07653ca95309fd157587640e0d37136342d8cec186863fb8e497a1c",
+    "application_wrapper_sha256": "97d8550aa99ca62accc4ee733bfa5f873d4034706c1e58d1d14376df758b534d",
+    "relate_audit_wrapper_sha256": "3e5001e58a18413a7d73bd9e2822a8d62fe7644e13338024a3fe8025b3baacaf",
+    "python_version": "3.12.16",
+    "codex_version": "codex-cli 0.176.0-alpha.10",
+    "runtime_builder_sha256": "533651c9771529cdcc6ab340dcb05ee11c1f6509161582476c6036ca2e43bd7f",
+    "original_cache_manifest_sha256": "d7ee2473e6cde0c38e59923acf71ef81bed1670eeda691f70c1e13511ef521fb"
+  },
+  "role_policy": "A live research, B same-library full text, C application. First B/C online access follows a recorded gap.",
+  "pilot_checks": {
+    "nine_distinct_pilot_cells": true,
+    "pilot_review_summary": true,
+    "completed_conversation_each_arm": true,
+    "multi_turn_each_arm": true,
+    "formal_task_types": true,
+    "formal_inputs_complete": true,
+    "no_native_web_before_gap": true,
+    "relate_query": true,
+    "same_corpus_text_retrieval": true,
+    "coordinator_acceptance": true
+  },
+  "most_research_seconds_of_completed_pilot": 602.286,
+  "research_seconds": 1260,
+  "simulator_seconds_per_turn": 80,
+  "max_feedback": 5,
+  "max_gap_rounds": 3,
+  "parallel_research_sessions": 6,
+  "review_limits": {
+    "parallel_sessions": 3,
+    "seconds_each": 300
+  },
+  "retry": "At most one retry after infrastructure failure; retain both attempts.",
+  "round_budget": "Independent fixed research wall time, plus simulator turns capped per turn.",
+  "order_seed": 4075525955307280858,
+  "review_seed": 6290560034053493536,
+  "formal_grid": {
+    "distinct_tasks": 12,
+    "arms": 3,
+    "repeats": 2,
+    "runs": 72,
+    "planned_per_arm": 24,
+    "random_review_sample": 14
+  },
+  "scoring": {
+    "scale": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "weights": {
+      "orientation": {
+        "evidence": 25,
+        "coverage": 15,
+        "analysis": 35,
+        "next_step": 15,
+        "boundaries": 10
+      },
+      "transfer": {
+        "evidence": 25,
+        "coverage": 15,
+        "analysis": 20,
+        "next_step": 30,
+        "boundaries": 10
+      }
+    },
+    "completion_rules": "PLAN.md §10: evidence, useful delivery, user constraints and scenario steps",
+    "evidence_rules": "PLAN.md §11: primary-source support labels and task-equal weighting",
+    "pairs": "PLAN.md §12: C/A and C/B in both orders, blind readjudication and unresolved status",
+    "group_quality_and_support": "Average valid repeats within each task, then weight all valid tasks equally."
+  },
+  "case_rule": "Choose a transfer case nearest the median paired quality difference, an orientation case nearest the category's median difference, and one boundary or failed case. Break exact ties by task ID.",
+  "input_sha256": {
+    "tasks": "222b0e049166beafdd1ab0a850d2f284b379018bb3dd92e6eedf943ca7e7a22a",
+    "scenarios": "058a9bfeafc5200cf5024d9bad6dc2efb2e10cba031062946921873c982ef4da",
+    "references": "ff546674ff19138b0bc50acea48f74f9c977235f3b944493f2f33ac122919c30",
+    "acceptance": "ebc60b1ddf1ec9c9931480e05198b23a41150930e87e36bd30ba91d5ed67559d",
+    "pilot_audit": "e3dd4899d98cb3c4983302a195529aada36f6c3c3b973c5eadc3c92eb670112a",
+    "pilot_summary": "15d8c15fd358dbc173d6037bdeb984668d29ffe713f16df3841ef30b85b9c66e",
+    "config": "02a48698fbff66312f77437d86f2d9166b213a54d0a7c43a953fbe0227ee38c7",
+    "order": "17aaf6f2273b509e8ea4c949289d91adfd4f38fce87ea95edd1d3c2cf3e2f465",
+    "review_sample": "04d8ad57c65aa9d8d59d450c62541757ab2753783b072a300f30917d04b1bfff"
+  },
+  "source_sha256": {
+    "README.md": "6e6d43c320f9fe10c25430d83d6eb9f444d1e35fe41073bff01b0e481f096db0",
+    "audit_runs.py": "26248cddfaa2e247411c7deaaf7d25ac43ac5b03b5b999c5c51d31178848dd87",
+    "blind_runner.py": "0b8668fb6efbafc63b57a3dd9c190f2a5a6621578a4d95e0e69794ede7ff5d58",
+    "codex_session.py": "657b498b358170497e5515d6600de8e2673480414aca356476265d2b82f9cdc1",
+    "compile_review.py": "1ad1db427579c98f77211a3afb00f55a85a28dc5e6c918b31945f7e41fa5de76",
+    "freeze_protocol.py": "a00bddb9e6a0f1a03b5e9fa569a9a16e323b378d1af7715ad3f5e248cf67a709",
+    "pilot-tasks.json": "27934a8363a59b805badb9633843272dc01be5d2c1d711918e677d161d63e4a7",
+    "prepare_runtime.py": "533651c9771529cdcc6ab340dcb05ee11c1f6509161582476c6036ca2e43bd7f",
+    "publish_results.py": "1e7b53db1e47b38e6ac031d99860d5be8d29d6e306da9a274ca95308ced076dc",
+    "review_batch.py": "40c9b7bec15adff609d603c2147afa25710a0d4d48002766d4822abfa5cfcaa2",
+    "review_support.py": "41129d87d40c578c73dfb6199c02c6e4382a4e39e8e3701e6b02ffbf808f0630",
+    "run_tasks.py": "602100d0f3254a6864384361dc5945f96ab91c8b769bdaac45db8349da6a8491",
+    "source_fetch.py": "99eb403ef07653ca95309fd157587640e0d37136342d8cec186863fb8e497a1c",
+    "tasks.json": "222b0e049166beafdd1ab0a850d2f284b379018bb3dd92e6eedf943ca7e7a22a",
+    "text_library.py": "03a558f88f96bf1acb8cfde117423654e660f0bbfc523b347f91eb08a7c42e8f"
+  }
+}

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#faf9f6"/>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="112" y="124" font-size="29" font-weight="600" fill="#14685c" text-anchor="start">FORMAL STUDY     /     EXECUTION STATUS</text>
+<text x="1808" y="124" font-size="29" font-weight="500" fill="#46565b" text-anchor="end">STOPPED BEFORE REVIEW</text>
+<text x="112" y="256" font-size="87" font-weight="600" fill="#172426" text-anchor="start">25 of 72 conversations sealed</text>
+<text x="112" y="336" font-size="42" font-weight="400" fill="#46565b" text-anchor="start">12 questions  ×  3 workflows  ×  2 runs</text>
+<path d="M112 390H1808" stroke="#bcc8c7" stroke-width="2"/>
+<text x="112" y="459" font-size="29" font-weight="500" fill="#46565b" text-anchor="start">WORKFLOW</text>
+<text x="748" y="459" font-size="29" font-weight="500" fill="#46565b" text-anchor="start">SEALED CONVERSATIONS</text>
+<text x="1808" y="459" font-size="29" font-weight="500" fill="#46565b" text-anchor="end">SEALED / PLANNED</text>
+<text x="112" y="551" font-size="39" font-weight="600" fill="#14685c" text-anchor="start">A</text>
+<text x="197" y="551" font-size="42" font-weight="400" fill="#172426" text-anchor="start">Codex + web</text>
+<rect x="748" y="516" width="26" height="40" fill="#14685c"/>
+<rect x="780" y="516" width="26" height="40" fill="#14685c"/>
+<rect x="812" y="516" width="26" height="40" fill="#14685c"/>
+<rect x="844" y="516" width="26" height="40" fill="#14685c"/>
+<rect x="876" y="516" width="26" height="40" fill="#14685c"/>
+<rect x="908" y="516" width="26" height="40" fill="#14685c"/>
+<rect x="940" y="516" width="26" height="40" fill="#14685c"/>
+<rect x="972" y="516" width="26" height="40" fill="#14685c"/>
+<rect x="1004" y="516" width="26" height="40" fill="#14685c"/>
+<rect x="1036" y="516" width="26" height="40" fill="#14685c"/>
+<rect x="1068" y="516" width="26" height="40" fill="#dce2e0"/>
+<rect x="1100" y="516" width="26" height="40" fill="#dce2e0"/>
+<rect x="1132" y="516" width="26" height="40" fill="#dce2e0"/>
+<rect x="1164" y="516" width="26" height="40" fill="#dce2e0"/>
+<rect x="1196" y="516" width="26" height="40" fill="#dce2e0"/>
+<rect x="1228" y="516" width="26" height="40" fill="#dce2e0"/>
+<rect x="1260" y="516" width="26" height="40" fill="#dce2e0"/>
+<rect x="1292" y="516" width="26" height="40" fill="#dce2e0"/>
+<rect x="1324" y="516" width="26" height="40" fill="#dce2e0"/>
+<rect x="1356" y="516" width="26" height="40" fill="#dce2e0"/>
+<rect x="1388" y="516" width="26" height="40" fill="#dce2e0"/>
+<rect x="1420" y="516" width="26" height="40" fill="#dce2e0"/>
+<rect x="1452" y="516" width="26" height="40" fill="#dce2e0"/>
+<rect x="1484" y="516" width="26" height="40" fill="#dce2e0"/>
+<text x="1808" y="551" font-size="43" font-weight="500" fill="#172426" text-anchor="end">10 / 24</text>
+<text x="112" y="660" font-size="39" font-weight="600" fill="#14685c" text-anchor="start">B</text>
+<text x="197" y="660" font-size="42" font-weight="400" fill="#172426" text-anchor="start">Same-library text search</text>
+<rect x="748" y="625" width="26" height="40" fill="#14685c"/>
+<rect x="780" y="625" width="26" height="40" fill="#14685c"/>
+<rect x="812" y="625" width="26" height="40" fill="#14685c"/>
+<rect x="844" y="625" width="26" height="40" fill="#14685c"/>
+<rect x="876" y="625" width="26" height="40" fill="#14685c"/>
+<rect x="908" y="625" width="26" height="40" fill="#14685c"/>
+<rect x="940" y="625" width="26" height="40" fill="#14685c"/>
+<rect x="972" y="625" width="26" height="40" fill="#14685c"/>
+<rect x="1004" y="625" width="26" height="40" fill="#14685c"/>
+<rect x="1036" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1068" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1100" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1132" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1164" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1196" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1228" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1260" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1292" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1324" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1356" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1388" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1420" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1452" y="625" width="26" height="40" fill="#dce2e0"/>
+<rect x="1484" y="625" width="26" height="40" fill="#dce2e0"/>
+<text x="1808" y="660" font-size="43" font-weight="500" fill="#172426" text-anchor="end">9 / 24</text>
+<text x="112" y="769" font-size="39" font-weight="600" fill="#14685c" text-anchor="start">C</text>
+<text x="197" y="769" font-size="42" font-weight="400" fill="#172426" text-anchor="start">Crossroads</text>
+<rect x="748" y="734" width="26" height="40" fill="#14685c"/>
+<rect x="780" y="734" width="26" height="40" fill="#14685c"/>
+<rect x="812" y="734" width="26" height="40" fill="#14685c"/>
+<rect x="844" y="734" width="26" height="40" fill="#14685c"/>
+<rect x="876" y="734" width="26" height="40" fill="#14685c"/>
+<rect x="908" y="734" width="26" height="40" fill="#14685c"/>
+<rect x="940" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="972" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1004" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1036" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1068" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1100" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1132" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1164" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1196" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1228" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1260" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1292" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1324" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1356" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1388" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1420" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1452" y="734" width="26" height="40" fill="#dce2e0"/>
+<rect x="1484" y="734" width="26" height="40" fill="#dce2e0"/>
+<text x="1808" y="769" font-size="43" font-weight="500" fill="#172426" text-anchor="end">6 / 24</text>
+<path d="M112 830H1808" stroke="#bcc8c7" stroke-width="2"/>
+<text x="112" y="906" font-size="40" font-weight="500" fill="#172426" text-anchor="start">6 interrupted      ·      41 never started      ·      0 graded</text>
+<text x="112" y="982" font-size="26" font-weight="400" fill="#46565b" text-anchor="start">Application benchmark · formal-v1 · run-status.json</text>
+<text x="1808" y="982" font-size="26" font-weight="400" fill="#46565b" text-anchor="end">B and C share library 0.3.2</text>
+</g></svg>

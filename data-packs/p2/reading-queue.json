@@ -1,0 +1,778 @@
+{
+  "base_version": "0.1.0",
+  "pack_version": "0.2.0-rc.1",
+  "pack_cutoff": "2026-11-21",
+  "base_manifest_sha256": "b2db7da75536b99932539875238609f60713e92c481e62d788b85e65588a09b0",
+  "pack_manifest_sha256": "1a931eeeb1cc8e4c4b5077d66ec5d3a7593da495c91012eb47108bc5d8db9ef1",
+  "catalog_sha256": "b1f25967883ea2302fff9c093e553abd0a6c706042a8797d683f6876a9030b6f",
+  "scope": "Candidates are new catalog-only entries. Each selection is a question for original reading. A cited seed passage supports only the seed method.",
+  "ordering": "Round-robin by reviewed branch coverage, then direct paper citation, an existing reviewed seed assertion, longest matching title phrase, inference before training-only focus, operation named in the main title, an inference or resource signal in the title, number of matches and stable paper ID. Each branch uses distinct candidates and seed methods.",
+  "branch_counts": {
+    "KV缓存与复用": {
+      "base": 27,
+      "pack": 219,
+      "reviewed": 27,
+      "queued": 3
+    },
+    "共同基础": {
+      "base": 8,
+      "pack": 132,
+      "reviewed": 8,
+      "queued": 3
+    },
+    "在线服务调度": {
+      "base": 25,
+      "pack": 212,
+      "reviewed": 25,
+      "queued": 3
+    },
+    "投机解码": {
+      "base": 26,
+      "pack": 215,
+      "reviewed": 26,
+      "queued": 3
+    },
+    "注意力内核": {
+      "base": 11,
+      "pack": 100,
+      "reviewed": 11,
+      "queued": 3
+    },
+    "评估与负载": {
+      "base": 5,
+      "pack": 122,
+      "reviewed": 5,
+      "queued": 3
+    }
+  },
+  "unavailable_seed_method_ids": [],
+  "queue": [
+    {
+      "rank": 1,
+      "why_read_next": "The candidate title names 'characterizing coding agent workloads'. Compare it with the operation documented in 'BurstGPT: A Real-world Workload Dataset to Optimize LLM Serving Systems'. This branch has 5 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2606.30560",
+      "title": "TraceLab: Characterizing Coding Agent Workloads for LLM Serving",
+      "branch": "评估与负载",
+      "paper_url": "https://arxiv.org/abs/2606.30560",
+      "metadata_url": "https://openalex.org/W7166707533",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2401.17644#burst-trace",
+        "name": "突发流量轨迹分析",
+        "paper_title": "BurstGPT: A Real-world Workload Dataset to Optimize LLM Serving Systems",
+        "witness_id": "arxiv:2401.17644#evidence:method",
+        "source_url": "https://arxiv.org/html/2401.17644v5#S3.SS1",
+        "locator": "HTML S3.SS1",
+        "version": "v5",
+        "document_sha256": "f453787957d24e9c88913f0b1f94071241dccefc63010bb0e1a2be4cfaf497ac",
+        "existing_reviewed_assertion": null
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "characterizing coding agent workloads"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2606.30560",
+          "cited_id": "arxiv:2401.17644",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W7166707533",
+          "retrieved_at": "2026-11-21T22:29:03+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Locate the origin of the arrival trace and the joint input/output length distribution. Is end-to-end tail latency measured under the replayed load?"
+    },
+    {
+      "rank": 2,
+      "why_read_next": "The candidate title names 'grouped query attention'. Compare it with the operation documented in 'GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints'. This branch has 8 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "openalex:W7122573510",
+      "title": "Grouped query attention supported with graph-based query clustering",
+      "branch": "共同基础",
+      "paper_url": "https://doi.org/10.1016/j.knosys.2026.115311",
+      "metadata_url": "https://openalex.org/W7122573510",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2305.13245#grouped-query-attention",
+        "name": "分组查询注意力",
+        "paper_title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+        "witness_id": "arxiv:2305.13245#evidence:gqa-method",
+        "source_url": "https://arxiv.org/html/2305.13245v3#S2.SS2",
+        "locator": "§2.2 分组查询注意力",
+        "version": "v3",
+        "document_sha256": "e8421c39a72d3c7446a62b1b18606461a49a1ecb59b375941f9af8a5a71e503e",
+        "existing_reviewed_assertion": {
+          "subject": "arxiv:2305.13245#grouped-query-attention",
+          "kind": "MODIFIES",
+          "object": "arxiv:1911.02150#multi-query-attention",
+          "scope": "针对共享粒度的结构扩展，续训属于论文的检查点转换方案。",
+          "paper_sources": [
+            {
+              "witness_id": "arxiv:2305.13245#evidence:gqa-method",
+              "source_url": "https://arxiv.org/html/2305.13245v3#S2.SS2"
+            },
+            {
+              "witness_id": "arxiv:1911.02150#evidence:mqa-method",
+              "source_url": "https://arxiv.org/html/1911.02150v1#S3"
+            }
+          ]
+        }
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "grouped query attention",
+          "grouped query"
+        ],
+        "published_paper_citation": {
+          "citing_id": "openalex:W7122573510",
+          "cited_id": "arxiv:2305.13245",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W7122573510",
+          "retrieved_at": "2026-11-21T22:29:06+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Record the numbers of query heads and KV heads, the checkpoint conversion or training budget, and whether quality was compared at matched inference cost."
+    },
+    {
+      "rank": 3,
+      "why_read_next": "The candidate title names 'flash attention'. Compare it with the operation documented in 'FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness'. This branch has 11 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2409.16997",
+      "title": "INT-FlashAttention: Enabling Flash Attention for INT8 Quantization",
+      "branch": "注意力内核",
+      "paper_url": "https://arxiv.org/abs/2409.16997",
+      "metadata_url": "https://openalex.org/W4403800317",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2205.14135#tiled-exact-attention",
+        "name": "分块 FlashAttention",
+        "paper_title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+        "witness_id": "arxiv:2205.14135#evidence:fa-method",
+        "source_url": "https://arxiv.org/html/2205.14135v2#S3.SS1",
+        "locator": "§3.1 算法1",
+        "version": "v2",
+        "document_sha256": "18d958372e98ad7697417ab42f0cc9faf8e54350154fb616636f75c8c8668045",
+        "existing_reviewed_assertion": {
+          "subject": "arxiv:2307.08691#partitioned-tiled-attention",
+          "kind": "BUILDS_ON",
+          "object": "arxiv:2205.14135#tiled-exact-attention",
+          "scope": "后作保留上一版精确分块注意力的工作目标及结构。",
+          "paper_sources": [
+            {
+              "witness_id": "arxiv:2307.08691#evidence:fa2-method",
+              "source_url": "https://arxiv.org/html/2307.08691v1#S3"
+            },
+            {
+              "witness_id": "arxiv:2205.14135#evidence:fa-method",
+              "source_url": "https://arxiv.org/html/2205.14135v2#S3.SS1"
+            }
+          ]
+        }
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "flashattention",
+          "flash attention"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2409.16997",
+          "cited_id": "arxiv:2205.14135",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W4403800317",
+          "retrieved_at": "2026-11-21T22:29:03+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Find the tiling or memory-access change. Are outputs checked against dense attention, and which GPU, sequence length, precision and phase generated the speedup?"
+    },
+    {
+      "rank": 4,
+      "why_read_next": "The candidate title names 'prefill decode'. Compare it with the operation documented in 'DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving'. This branch has 25 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2512.02281",
+      "title": "Trinity: Disaggregating Vector Search from Prefill-Decode Disaggregation in LLM Serving",
+      "branch": "在线服务调度",
+      "paper_url": "https://arxiv.org/abs/2512.02281",
+      "metadata_url": "https://openalex.org/W4417004215",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2401.09670#dist-pd",
+        "name": "DistServe 独立阶段资源与放置",
+        "paper_title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
+        "witness_id": "arxiv:2401.09670#evidence:dist-phase",
+        "source_url": "https://arxiv.org/html/2401.09670v3#S2.SS3",
+        "locator": "§2.3 图2 附近，阶段分离请求路径",
+        "version": "v3",
+        "document_sha256": "181652d360165e987ca049f6c7c00df735bc2deb51fb3e8425e7c34992155bf8",
+        "existing_reviewed_assertion": {
+          "subject": "arxiv:2401.09670#dist-pd",
+          "kind": "USES_MECHANISM",
+          "object": "mechanism:pd-kv-transfer",
+          "scope": "仅对应跨阶段把请求 KV 交给解码实例。",
+          "paper_sources": [
+            {
+              "witness_id": "arxiv:2401.09670#evidence:dist-phase",
+              "source_url": "https://arxiv.org/html/2401.09670v3#S2.SS3"
+            }
+          ]
+        }
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "disaggregation",
+          "disaggregating",
+          "prefill decode"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2512.02281",
+          "cited_id": "arxiv:2401.09670",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W4417004215",
+          "retrieved_at": "2026-11-21T22:29:08+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Locate the prefill/decode placement and KV-transfer path. Does reported goodput include transfer under stated bandwidth and per-phase latency limits?"
+    },
+    {
+      "rank": 5,
+      "why_read_next": "The candidate title names 'retrieval based speculative'. Compare it with the operation documented in 'REST: Retrieval-Based Speculative Decoding'. This branch has 26 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2408.04678",
+      "title": "CREST: Effectively Compacting a Datastore For Retrieval-Based Speculative Decoding",
+      "branch": "投机解码",
+      "paper_url": "https://arxiv.org/abs/2408.04678",
+      "metadata_url": "https://openalex.org/W4402385986",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2311.08252#rest",
+        "name": "REST 检索式草稿与树验证",
+        "paper_title": "REST: Retrieval-Based Speculative Decoding",
+        "witness_id": "arxiv:2311.08252#evidence:retrieve",
+        "source_url": "https://arxiv.org/html/2311.08252v2#S3.SS2.SSS0.Px2",
+        "locator": "§3.2 / 算法1，最长后缀检索",
+        "version": "v2",
+        "document_sha256": "cd69838b8bc2c3f9ced8d508e6028ffdac4894d38cf7643d312b10ea5cb76be7",
+        "existing_reviewed_assertion": {
+          "subject": "arxiv:2311.08252#rest",
+          "kind": "USES_MECHANISM",
+          "object": "mechanism:tree-verification",
+          "scope": "合并候选前缀并由目标在树掩码下一次验证。",
+          "paper_sources": [
+            {
+              "witness_id": "arxiv:2311.08252#evidence:tree",
+              "source_url": "https://arxiv.org/html/2311.08252v2#S3.SS2.SSS0.Px4"
+            }
+          ]
+        }
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "retrieval based speculative"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2408.04678",
+          "cited_id": "arxiv:2311.08252",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W4402385986",
+          "retrieved_at": "2026-11-21T22:31:25+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Identify the draft retrieval corpus and lookup cost. Does end-to-end speed include retrieval and target verification, and how does acceptance change across domains?"
+    },
+    {
+      "rank": 6,
+      "why_read_next": "The candidate title names 'kv cache pruning'. Compare it with the operation documented in 'H₂O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models'. This branch has 27 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2601.07891",
+      "title": "KVzap: Fast, Adaptive, and Faithful KV Cache Pruning",
+      "branch": "KV缓存与复用",
+      "paper_url": "https://arxiv.org/abs/2601.07891",
+      "metadata_url": "https://openalex.org/W7124151267",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2306.14048#heavy-hitter-eviction",
+        "name": "H₂O 重频 token 与近期缓存",
+        "paper_title": "H₂O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
+        "witness_id": "arxiv:2306.14048#evidence:greedy",
+        "source_url": "https://arxiv.org/html/2306.14048v3#S4.SS1",
+        "locator": "§4.1 算法1与图3",
+        "version": "v3",
+        "document_sha256": "6367f46fe34a4df6cc8f563f1f0cbf7f0241f63c206ddb891a20efa51918b87e",
+        "existing_reviewed_assertion": {
+          "subject": "arxiv:2306.14048#heavy-hitter-eviction",
+          "kind": "USES_MECHANISM",
+          "object": "mechanism:cumulative-attention-token-retention",
+          "scope": "以历史累计注意力作 token 级保留排序；本方法还保护近期 token。",
+          "paper_sources": [
+            {
+              "witness_id": "arxiv:2306.14048#evidence:greedy",
+              "source_url": "https://arxiv.org/html/2306.14048v3#S4.SS1"
+            }
+          ]
+        }
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "kv cache pruning"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2601.07891",
+          "cited_id": "arxiv:2306.14048",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W7124151267",
+          "retrieved_at": "2026-11-21T22:29:03+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Check which tokens are evicted, when the importance score is computed and whether retrieval depth and prompt length are independently varied at a fixed budget."
+    },
+    {
+      "rank": 7,
+      "why_read_next": "The candidate title names 'simulator for llm inference'. Compare it with the operation documented in 'Vidur: A Large-Scale Simulation Framework For LLM Inference'. This branch has 5 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2610.37989",
+      "title": "GAUSS: A Workload-Aware Analytical and Monte-Carlo Simulator for LLM Inference Serving",
+      "branch": "评估与负载",
+      "paper_url": "https://arxiv.org/abs/2610.37989",
+      "metadata_url": "https://openalex.org/W7224935868",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2405.05465#profile-driven-simulation",
+        "name": "Vidur 基于剖析的仿真",
+        "paper_title": "Vidur: A Large-Scale Simulation Framework For LLM Inference",
+        "witness_id": "arxiv:2405.05465#evidence:method",
+        "source_url": "https://arxiv.org/html/2405.05465v2#S4.SS2",
+        "locator": "HTML S4.SS2",
+        "version": "v2",
+        "document_sha256": "bcaa577289a40b4b5e04d4e9275c49fbff9b047f4f2536396a2de200af9c9713",
+        "existing_reviewed_assertion": null
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "simulator for llm inference"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2610.37989",
+          "cited_id": "arxiv:2405.05465",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W7224935868",
+          "retrieved_at": "2026-11-21T22:29:04+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Identify the measured hardware and model used for calibration. Was latency prediction validated on held-out request shapes or arrival rates?"
+    },
+    {
+      "rank": 8,
+      "why_read_next": "The candidate title names 'multi head latent attention'. Compare it with the operation documented in 'DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model'. This branch has 8 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2610.33625",
+      "title": "RAQ-MLA: Role-Aware Quantization for Multi-Head Latent Attention Caches",
+      "branch": "共同基础",
+      "paper_url": "https://arxiv.org/abs/2610.33625",
+      "metadata_url": "https://openalex.org/W7223948876",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2405.04434#latent-kv",
+        "name": "多头潜在注意力",
+        "paper_title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+        "witness_id": "arxiv:2405.04434#evidence:method",
+        "source_url": "https://arxiv.org/html/2405.04434v5#S2.SS1",
+        "locator": "HTML S2.SS1",
+        "version": "v5",
+        "document_sha256": "417cdf715857f424a37f3345efbc0f07d4137ca70628f24bdd487084f060e870",
+        "existing_reviewed_assertion": null
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "multi head latent attention",
+          "latent attention caches",
+          "latent attention",
+          "mla"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2610.33625",
+          "cited_id": "arxiv:2405.04434",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W7223948876",
+          "retrieved_at": "2026-11-21T22:33:11+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Identify the cached representation and ranks. At matched model size, do reported memory figures include all resident attention state and do speed measurements include decoding?"
+    },
+    {
+      "rank": 9,
+      "why_read_next": "The candidate title names 'hierarchical kv cache management'. Compare it with the operation documented in 'InfiniGen: Efficient Generative Inference of Large Language Models with Dynamic KV Cache Management'. This branch has 11 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2608.07009",
+      "title": "HiSparse: Scaling Sparse-Attention Decoding with Hierarchical KV Cache Management",
+      "branch": "注意力内核",
+      "paper_url": "https://arxiv.org/abs/2608.07009",
+      "metadata_url": "https://openalex.org/W7202122961",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2406.19707#predicted-kv-prefetch",
+        "name": "InfiniGen 注意力预估与卸载回载",
+        "paper_title": "InfiniGen: Efficient Generative Inference of Large Language Models with Dynamic KV Cache Management",
+        "witness_id": "arxiv:2406.19707#evidence:prefetch",
+        "source_url": "https://arxiv.org/html/2406.19707v1#S4.SS3",
+        "locator": "§4.3 图8–10 预计算与取回",
+        "version": "v1",
+        "document_sha256": "d44740e006ac670e11174572887cdf0c5d4e2de137980d292380e932c4906db2",
+        "existing_reviewed_assertion": null
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "hierarchical kv cache management"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2608.07009",
+          "cited_id": "arxiv:2406.19707",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W7202122961",
+          "retrieved_at": "2026-11-21T22:31:25+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Identify which cache entries move between memory tiers and how they are selected. Did timed decoding include transfers and scheduling, and was quality measured at the same resident budget?"
+    },
+    {
+      "rank": 10,
+      "why_read_next": "The candidate title names 'hybrid batching'. Compare it with the operation documented in 'Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve'. This branch has 25 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "openalex:W7125712293",
+      "title": "SmartBatchLLM: An efficient adaptive hybrid batching strategy for large language model serving",
+      "branch": "在线服务调度",
+      "paper_url": "https://doi.org/10.1016/j.parco.2026.103216",
+      "metadata_url": "https://openalex.org/W7125712293",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2403.02310#sarathi-stallfree",
+        "name": "Sarathi-Serve 无解码停顿的分块调度",
+        "paper_title": "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve",
+        "witness_id": "arxiv:2403.02310#evidence:batch",
+        "source_url": "https://arxiv.org/html/2403.02310v3#S4.SS2",
+        "locator": "§4.2／算法3，stall-free batching",
+        "version": "v3",
+        "document_sha256": "8d8f3f50455cdacab8a7c2afdfb034b984203251944fa0200dcd0b88c3aa10e4",
+        "existing_reviewed_assertion": {
+          "subject": "arxiv:2403.02310#sarathi-stallfree",
+          "kind": "BUILDS_ON",
+          "object": "proceedings:conference:osdi22:presentation:yu#orca-iteration",
+          "scope": "限在迭代之间更新组批的调度粒度。后作按 token 预算约束预填充分块，不能推断沿用整个 Orca 实现。",
+          "paper_sources": [
+            {
+              "witness_id": "arxiv:2403.02310#evidence:batch",
+              "source_url": "https://arxiv.org/html/2403.02310v3#S4.SS2"
+            },
+            {
+              "witness_id": "proceedings:conference:osdi22:presentation:yu#evidence:iteration",
+              "source_url": "https://www.usenix.org/system/files/osdi22-yu.pdf#page=6"
+            }
+          ]
+        }
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "hybrid batching"
+        ],
+        "published_paper_citation": {
+          "citing_id": "openalex:W7125712293",
+          "cited_id": "arxiv:2403.02310",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W7125712293",
+          "retrieved_at": "2026-11-21T22:29:05+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Check chunk size, arriving request lengths and how the scheduler accounts for decode stalls. Are TTFT and time per output token reported together under load?"
+    },
+    {
+      "rank": 11,
+      "why_read_next": "The candidate title names 'tree based speculative'. Compare it with the operation documented in 'EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees'. This branch has 26 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2608.26112",
+      "title": "TreeGraft: Adaptive Multi-Drafter Grafting for Tree-Based Speculative Decoding",
+      "branch": "投机解码",
+      "paper_url": "https://arxiv.org/abs/2608.26112",
+      "metadata_url": "https://openalex.org/W7204578379",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2406.16858#eagle2-tree",
+        "name": "EAGLE-2 上下文相关草稿树",
+        "paper_title": "EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees",
+        "witness_id": "arxiv:2406.16858#evidence:eagle2-method",
+        "source_url": "https://arxiv.org/html/2406.16858v2#S4",
+        "locator": "§4，动态树总述",
+        "version": "v2",
+        "document_sha256": "4bd84f1fdc65db245a37f9e891d551247d5453a38c75c9a1c5cc786236e0a3d3",
+        "existing_reviewed_assertion": {
+          "subject": "arxiv:2406.16858#eagle2-tree",
+          "kind": "BUILDS_ON",
+          "object": "arxiv:2401.15077#eagle-tree",
+          "scope": "继承证据限于已有草稿模型与原验证阶段。",
+          "paper_sources": [
+            {
+              "witness_id": "arxiv:2406.16858#evidence:eagle2-method",
+              "source_url": "https://arxiv.org/html/2406.16858v2#S4"
+            },
+            {
+              "witness_id": "arxiv:2401.15077#evidence:eagle-draft",
+              "source_url": "https://arxiv.org/html/2401.15077v3#S3.SS1"
+            }
+          ]
+        }
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "tree based speculative"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2608.26112",
+          "cited_id": "arxiv:2406.16858",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W7204578379",
+          "retrieved_at": "2026-11-21T22:31:29+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Identify how the draft tree is constructed and bounded. Does the verification cost include rejected branches at the reported batch size?"
+    },
+    {
+      "rank": 12,
+      "why_read_next": "The candidate title names 'prefix caching'. Compare it with the operation documented in 'SGLang: Efficient Execution of Structured Language Model Programs'. This branch has 27 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2605.05219",
+      "title": "Sparse Prefix Caching for Hybrid and Recurrent LLM Serving",
+      "branch": "KV缓存与复用",
+      "paper_url": "https://arxiv.org/abs/2605.05219",
+      "metadata_url": "https://openalex.org/W7160657682",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2312.07104#radix-prefix-reuse",
+        "name": "SGLang RadixAttention",
+        "paper_title": "SGLang: Efficient Execution of Structured Language Model Programs",
+        "witness_id": "arxiv:2312.07104#evidence:radix-tree",
+        "source_url": "https://arxiv.org/html/2312.07104v2#S3",
+        "locator": "§3 方法及图3",
+        "version": "v2",
+        "document_sha256": "1353c29a04c8e6933b2b1062f1273dfe8ffafbdefc623261036000b50093ef7a",
+        "existing_reviewed_assertion": {
+          "subject": "arxiv:2407.00023#local-prefix-queue",
+          "kind": "BUILDS_ON",
+          "object": "arxiv:2312.07104#radix-prefix-reuse",
+          "scope": "限 SGLang 后端配置中的实例级 RadixAttention；全局 E² 与 SGLang v2 元树的实现继承未证实。",
+          "paper_sources": [
+            {
+              "witness_id": "arxiv:2407.00023#evidence:backend",
+              "source_url": "https://arxiv.org/html/2407.00023v2#S4.SS1"
+            },
+            {
+              "witness_id": "arxiv:2312.07104#evidence:radix-tree",
+              "source_url": "https://arxiv.org/html/2312.07104v2#S3"
+            }
+          ]
+        }
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "prefix caching"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2605.05219",
+          "cited_id": "arxiv:2312.07104",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W7160657682",
+          "retrieved_at": "2026-11-21T22:29:03+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Locate the cache reuse and invalidation rule. What prefix-hit rate, shared-token lengths, arrival pattern and memory cap were held fixed?"
+    },
+    {
+      "rank": 13,
+      "why_read_next": "The candidate title names 'needle in a haystack'. Compare it with the operation documented in 'RULER: What's the Real Context Size of Your Long-Context Language Models?'. This branch has 5 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2503.00353",
+      "title": "U-NIAH: Unified RAG and LLM Evaluation for Long Context Needle-in-a-Haystack",
+      "branch": "评估与负载",
+      "paper_url": "https://arxiv.org/abs/2503.00353",
+      "metadata_url": "https://openalex.org/W7117144337",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2404.06654#ruler-long-context",
+        "name": "RULER 长上下文能力评测",
+        "paper_title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+        "witness_id": "arxiv:2404.06654#evidence:method",
+        "source_url": "https://arxiv.org/html/2404.06654v3#S3",
+        "locator": "HTML S3",
+        "version": "v3",
+        "document_sha256": "4ff8d19d34195f2f1c8973eca0e99b5124da7f00a58ab70efa5efd76ee0d0bd7",
+        "existing_reviewed_assertion": null
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "needle in a haystack"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2503.00353",
+          "cited_id": "arxiv:2404.06654",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W7117144337",
+          "retrieved_at": "2026-11-21T22:29:05+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Record the retrieval task, context length, target depth, distractors and score. Does the experiment vary depth separately from length?"
+    },
+    {
+      "rank": 14,
+      "why_read_next": "The candidate title names 'rope aware quantization'. Compare it with the operation documented in 'KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization'. This branch has 8 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2505.20839",
+      "title": "FireQ: Fast INT4-FP8 Kernel and RoPE-aware Quantization for LLM Inference Acceleration",
+      "branch": "共同基础",
+      "paper_url": "https://arxiv.org/abs/2505.20839",
+      "metadata_url": "https://openalex.org/W4416046019",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2401.18079#pre-rope-key-quantization",
+        "name": "KVQuant 旋转前键量化",
+        "paper_title": "KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization",
+        "witness_id": "arxiv:2401.18079#evidence:before-rope",
+        "source_url": "https://arxiv.org/html/2401.18079v6#S3.SS2",
+        "locator": "§3.2 旋转前键",
+        "version": "v6",
+        "document_sha256": "3978ee1c597a59b3d2e16576319e396dee82f14a9040c716e3232f83df2ae045",
+        "existing_reviewed_assertion": null
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "rope aware quantization"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2505.20839",
+          "cited_id": "arxiv:2401.18079",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W4416046019",
+          "retrieved_at": "2026-11-21T22:29:02+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Locate the tensor being quantized and whether quantization occurs before or after the rotary transform. Is the reported speed for weights, KV state or both?"
+    },
+    {
+      "rank": 15,
+      "why_read_next": "The candidate title names 'sparse attention'. Compare it with the operation documented in 'FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving'. This branch has 11 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2602.03216",
+      "title": "Token Sparse Attention: Efficient Long-Context Inference with Interleaved Token Selection",
+      "branch": "注意力内核",
+      "paper_url": "https://arxiv.org/abs/2602.03216",
+      "metadata_url": "https://openalex.org/W7127637749",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2501.01005#blocksparse-kv-layout",
+        "name": "FlashInfer KV 布局抽象",
+        "paper_title": "FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving",
+        "witness_id": "arxiv:2501.01005#evidence:method",
+        "source_url": "https://arxiv.org/html/2501.01005v2#S3.SS1",
+        "locator": "HTML S3.SS1",
+        "version": "v2",
+        "document_sha256": "0a3896f502277e33ed49e499cd4e1cc733e5538aa667a27707fd1f414c996fbd",
+        "existing_reviewed_assertion": null
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "sparse attention"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2602.03216",
+          "cited_id": "arxiv:2501.01005",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W7127637749",
+          "retrieved_at": "2026-11-21T22:29:03+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Identify the granularity of stored and read KV blocks. Check preprocessing, index construction and whether decoding time includes indirection."
+    },
+    {
+      "rank": 16,
+      "why_read_next": "The candidate title names 'length prediction'. Compare it with the operation documented in 'S³: Increasing GPU Utilization during Generative Inference for Higher Throughput'. This branch has 25 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2404.08509",
+      "title": "Efficient Interactive LLM Serving with Proxy Model-based Sequence Length Prediction",
+      "branch": "在线服务调度",
+      "paper_url": "https://arxiv.org/abs/2404.08509",
+      "metadata_url": "https://openalex.org/W4394839034",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2306.06000#s3-length-admission",
+        "name": "S³ 输出长度预测与显存准入",
+        "paper_title": "S³: Increasing GPU Utilization during Generative Inference for Higher Throughput",
+        "witness_id": "arxiv:2306.06000#evidence:overview",
+        "source_url": "https://arxiv.org/html/2306.06000v1#S3.p1.1",
+        "locator": "§3，框架图3及调度",
+        "version": "v1",
+        "document_sha256": "9b0a48610f929b5cac7642b233d97a4b22422d445cae291b3bcf1ecd4214f294",
+        "existing_reviewed_assertion": null
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "length prediction"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2404.08509",
+          "cited_id": "arxiv:2306.06000",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W4394839034",
+          "retrieved_at": "2026-11-21T22:29:03+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Identify what is known about output length at admission. Check the length-error distribution and whether overestimation and underestimation alter tail latency."
+    },
+    {
+      "rank": 17,
+      "why_read_next": "The candidate title names 'speculative decoding'. Compare it with the operation documented in 'Fast Inference from Transformers via Speculative Decoding'. This branch has 26 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2308.04623",
+      "title": "Accelerating LLM Inference with Staged Speculative Decoding",
+      "branch": "投机解码",
+      "paper_url": "https://arxiv.org/abs/2308.04623",
+      "metadata_url": "https://openalex.org/W4385749968",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2211.17192#leviathan-sampling",
+        "name": "Leviathan 等的精确投机采样",
+        "paper_title": "Fast Inference from Transformers via Speculative Decoding",
+        "witness_id": "arxiv:2211.17192#evidence:sampler",
+        "source_url": "https://arxiv.org/html/2211.17192v2#S2.SS3",
+        "locator": "§2.3 / 算法1，拒绝和残差校正",
+        "version": "v2",
+        "document_sha256": "c6e0bbd22a7b067685346964abea2ca83ff46482bd5a20b85c4ac2f5b72871d7",
+        "existing_reviewed_assertion": null
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "speculative decoding"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2308.04623",
+          "cited_id": "arxiv:2211.17192",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W4385749968",
+          "retrieved_at": "2026-11-21T22:29:03+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Read the acceptance and correction rules. Is the target sampling distribution preserved, and are end-to-end timings reported at matched temperature and batch size?"
+    },
+    {
+      "rank": 18,
+      "why_read_next": "The candidate title names 'kv cache quantization'. Compare it with the operation documented in 'KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache'. This branch has 27 reviewed papers. The local citation record also provides a paper-level link for the comparison.",
+      "paper_id": "arxiv:2608.02691",
+      "title": "Output-Aware Rotation for INT2 KV-Cache Quantization",
+      "branch": "KV缓存与复用",
+      "paper_url": "https://arxiv.org/abs/2608.02691",
+      "metadata_url": "https://openalex.org/W7172487307",
+      "review_status": "catalog_only",
+      "seed": {
+        "method_id": "arxiv:2402.02750#asymmetric-quantization",
+        "name": "KIVI 低比特 KV 与高精度残差",
+        "paper_title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+        "witness_id": "arxiv:2402.02750#evidence:quant-method",
+        "source_url": "https://arxiv.org/html/2402.02750v2#S3.SS3",
+        "locator": "§3.3 算法1与硬件支持",
+        "version": "v2",
+        "document_sha256": "c40dd174f05a1a52202a6043411d4a7a8e3d0ea052cc5e8b3b11f2cfdbe51214",
+        "existing_reviewed_assertion": null
+      },
+      "selection_basis": {
+        "matched_title_phrases": [
+          "kv cache quantization"
+        ],
+        "published_paper_citation": {
+          "citing_id": "arxiv:2608.02691",
+          "cited_id": "arxiv:2402.02750",
+          "source": "OpenAlex",
+          "source_url": "https://openalex.org/W7172487307",
+          "retrieved_at": "2026-11-21T22:29:03+00:00"
+        }
+      },
+      "condition_to_check_in_original": "Check whether keys, values, scales and high-precision residuals all count toward memory. Are quality and timed decode measured on the same model and lengths?"
+    }
+  ]
+}

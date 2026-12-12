@@ -1,0 +1,43 @@
+.rp-heading .chart-section-name { font: 600 18px var(--serif); }
+.rp-heading-count, .rp-label {
+  fill: #605e54;
+  font: 11px var(--sans);
+}
+.rp-label { font-weight: 600; }
+.rp-family[data-kind="SHARED"] .rp-label { fill: #386356; }
+.rp-family[data-kind="CITES"] .rp-label { fill: #795d30; }
+.rp-rule, .rp-spine {
+  fill: none;
+  stroke: #b2ac9a;
+  stroke-width: .8;
+  pointer-events: none;
+}
+.rp-spine { stroke: var(--family-ink); stroke-width: 1.35; stroke-linecap: round; }
+.rp-mechanism { fill: #343c32; font: 500 16px var(--serif); }
+.rp-name { fill: #2b302b; font: 600 16px var(--serif); }
+.rp-owner-name { font-size: 19px; }
+.rp-byline { fill: #605f55; font: 11px var(--sans); }
+.rp-book-title { fill: #55564b; font: italic 12px var(--serif); }
+html:lang(zh) .rp-book-title { font-style: normal; }
+.rp-scope { fill: #505449; font: 12px var(--sans); }
+.rp-node-hit, .rp-edge-hit, .rp-note-hit { fill: transparent; pointer-events: all; }
+.rp-paper[data-focus="true"] .rp-name { fill: #823e2c; }
+.rp-paper:is(:hover,:focus-visible,.is-endpoint,[data-selected-end="true"]) .rp-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rp-paper:focus-visible .rp-name { text-decoration-thickness: 2px; }
+.rp-verb { text-anchor: end; fill: #616257; font: 11px var(--sans); }
+.rp-edge.chart-edge { --trace-width: 1.08; --trace-opacity: .95; }
+.rp-edge.chart-edge[data-kind="SHARED"] .chart-trace { stroke-dasharray: none; }
+.rp-edge.chart-edge[data-kind="CITES"] .chart-trace { stroke-dasharray: .35 3.45; }
+.rp-branch .chart-terminal:first-of-type { opacity: 0; }
+.rp-branch:is(:focus-visible,.is-preview,[aria-pressed="true"]) .chart-terminal:first-of-type { opacity: 1; }
+.rp-edge.chart-edge:is([aria-pressed="true"],.is-preview,:focus-visible) { --trace-width: 2; }
+.rp-edge:is([aria-pressed="true"],.is-preview,:focus-visible) .rp-verb {
+  fill: #283225;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.relation-plate .rp-paper:focus-visible .rp-node-hit,
+.relation-plate .rp-edge:focus-visible .rp-note-hit { stroke: #5e6255; stroke-width: 1; }

@@ -1,0 +1,92 @@
+{
+  "base_version": "0.1.0",
+  "base_papers": 102,
+  "batches": [
+    {
+      "batch": 1,
+      "status": "imported",
+      "retrieved_at": "2026-11-21T22:29:03+00:00",
+      "snapshot_sha256": "80269b7ed93336a828901ab19ced9b0eab284a6765786c588d8af3ae1448bcb4",
+      "catalog_sha256": "de275f72fa288ec2821d9d3dd8dccbcb47df4ea8d8d5b84bb86f2aca308c99d8",
+      "selected_rows": 150,
+      "net_new": 145,
+      "rows_consolidated": 5,
+      "catalog_total": 247
+    },
+    {
+      "batch": 2,
+      "status": "imported",
+      "retrieved_at": "2026-11-21T22:29:05+00:00",
+      "snapshot_sha256": "9619bc8c01dbb6019aa100d879293ee8cf308f783def8c487c4b16941b78c807",
+      "catalog_sha256": "de275f72fa288ec2821d9d3dd8dccbcb47df4ea8d8d5b84bb86f2aca308c99d8",
+      "selected_rows": 150,
+      "net_new": 139,
+      "rows_consolidated": 11,
+      "catalog_total": 386
+    },
+    {
+      "batch": 3,
+      "status": "imported",
+      "retrieved_at": "2026-11-21T22:29:07+00:00",
+      "snapshot_sha256": "43d111cdc49aca0b3fd214ffaee0474ca4a6b616b59f393659676b76235c7b56",
+      "catalog_sha256": "de275f72fa288ec2821d9d3dd8dccbcb47df4ea8d8d5b84bb86f2aca308c99d8",
+      "selected_rows": 150,
+      "net_new": 142,
+      "rows_consolidated": 8,
+      "catalog_total": 528
+    },
+    {
+      "batch": 4,
+      "status": "imported",
+      "retrieved_at": "2026-11-21T22:33:12+00:00",
+      "snapshot_sha256": "477c01827724d52b28eb8fa50fed157ee8f19b1f265af450391c5450de1e0f3f",
+      "catalog_sha256": "de275f72fa288ec2821d9d3dd8dccbcb47df4ea8d8d5b84bb86f2aca308c99d8",
+      "selected_rows": 150,
+      "net_new": 146,
+      "rows_consolidated": 4,
+      "catalog_total": 674
+    },
+    {
+      "batch": 5,
+      "status": "imported",
+      "retrieved_at": "2026-11-21T22:33:12+00:00",
+      "snapshot_sha256": "81fd5c164e3a856880f1fb651534cb211e0289d187508d6f04f53cdeb6d043d4",
+      "catalog_sha256": "de275f72fa288ec2821d9d3dd8dccbcb47df4ea8d8d5b84bb86f2aca308c99d8",
+      "selected_rows": 150,
+      "net_new": 148,
+      "rows_consolidated": 2,
+      "catalog_total": 822
+    },
+    {
+      "batch": 6,
+      "status": "imported",
+      "retrieved_at": "2026-11-21T22:31:32+00:00",
+      "snapshot_sha256": "66bed05649f0031f2d200ccaf16d7eb9cec7e5c52d3020203bbd97d7758eb0fe",
+      "catalog_sha256": "de275f72fa288ec2821d9d3dd8dccbcb47df4ea8d8d5b84bb86f2aca308c99d8",
+      "selected_rows": 150,
+      "net_new": 149,
+      "rows_consolidated": 1,
+      "catalog_total": 971
+    },
+    {
+      "batch": 7,
+      "status": "imported",
+      "retrieved_at": "2026-11-21T22:31:32+00:00",
+      "snapshot_sha256": "b85fdd2dfa60e72ecc251335f6eedf3b50ca94f80a1a7e32aef2a02d1e3331ef",
+      "catalog_sha256": "de275f72fa288ec2821d9d3dd8dccbcb47df4ea8d8d5b84bb86f2aca308c99d8",
+      "selected_rows": 29,
+      "net_new": 29,
+      "rows_consolidated": 0,
+      "catalog_total": 1000
+    }
+  ],
+  "selected_rows": 929,
+  "unique_work_ids": 929,
+  "unique_selected_papers": 927,
+  "same_work_id_repeats": 0,
+  "additional_edition_ids": 2,
+  "selected_papers_already_in_base": 29,
+  "rows_consolidated": 31,
+  "net_new": 898,
+  "catalog_total": 1000
+}

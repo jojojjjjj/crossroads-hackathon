@@ -1,0 +1,43 @@
+.mp-heading, .mp-component-rule { pointer-events: none; }
+.mp-heading .chart-section-name { font: 600 18px var(--serif); }
+.mp-guidance { fill: #625f54; font: 12px var(--serif); }
+.mp-component-rule { stroke: #c8c1b2; stroke-width: .65; }
+.mp-node { --mp-ink: #292c27; color: var(--mp-ink); }
+.mp-node[data-focus="true"] { --mp-ink: #843d2d; }
+.mp-name, .mp-node .mp-name {
+  fill: var(--mp-ink, #292c27);
+  font: 600 19px var(--serif);
+  letter-spacing: -.025em;
+  text-anchor: start;
+}
+.mp-method, .mp-node .mp-method {
+  fill: #484b43;
+  font: 13px var(--serif);
+  text-anchor: start;
+}
+.mp-year { fill: #625f54; font: 10px var(--mono); letter-spacing: .045em; white-space: pre; }
+.mp-node .mp-name, .mp-node .mp-method { stroke: none; }
+.mp-fork-hair { fill: none; stroke: var(--mp-ink); stroke-width: .58; opacity: .46; pointer-events: none; }
+.mp-point { fill: var(--selected-ink,var(--mp-ink)); pointer-events: none; }
+.mp-node:is([data-selected-end=true],.is-endpoint) .mp-fork-hair { stroke: var(--selected-ink,var(--mp-ink)); opacity: .72; }
+.mp-node:is(:focus-visible,:hover,.is-endpoint) .mp-name {
+  text-decoration: underline; text-decoration-thickness: .75px; text-underline-offset: 3px;
+}
+.mp-node:focus-visible .mp-name { text-decoration-thickness: 1.5px; }
+.mp-node-hit, .mp-note-hit { fill: transparent; }
+.mp-edge.chart-edge { --trace-width: 1.4; --trace-opacity: .96; }
+.mp-edge.chart-edge[data-kind="BUILDS_ON"] .chart-trace { stroke-dasharray: 4.5 2.7; }
+.mp-edge.chart-edge[aria-pressed="true"], .mp-edge.chart-edge.is-preview, .mp-edge.chart-edge:focus-visible { --trace-width: 2.4; }
+.mp-tie-label, .mp-mobile-note {
+  fill: var(--edge-tone);
+  font: 12px var(--serif);
+  paint-order: stroke fill;
+  stroke: var(--chart-ground);
+  stroke-width: 3.2;
+  stroke-linejoin: round;
+}
+.mp-tie-label { text-anchor: middle; }
+.mp-note-ink { fill: var(--edge-tone); stroke: none; }
+.mp-edge:is(:hover,:focus-visible,[aria-pressed="true"]) :is(.mp-tie-label,.mp-mobile-note) {
+  text-decoration: underline; text-decoration-thickness: .8px; text-underline-offset: 2px;
+}

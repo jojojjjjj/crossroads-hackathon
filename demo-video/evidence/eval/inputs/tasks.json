@@ -1,0 +1,74 @@
+[
+  {
+    "id": "T01",
+    "rubric": "orientation",
+    "slot": "orientation_direction",
+    "prompt": "我刚开始看压缩感知里的结构化稀疏恢复。假如一组时间快照可能共享少数活动坐标，而每个快照都只测到少量线性投影，研究上有哪些主要做法？请比较各路究竟利用了什么结构、需要怎样的测量和先验。假如共同支撑只是个近似，我该先读什么、检查什么？"
+  },
+  {
+    "id": "T02",
+    "rubric": "orientation",
+    "slot": "orientation_paper",
+    "prompt": "我在读 Nuth 和 Kääb 的《Co-registration and bias corrections of satellite elevation data sets for quantifying glacier thickness change》（https://doi.org/10.5194/tc-5-271-2011）。请以这篇论文为起点，帮我弄清如何区分卫星高程图的配准误差、传感器残余偏差和冰川真的变薄。请把范围放在两期高程图相减，并告诉我接下来读哪项独立研究最能补齐一个关键盲点。"
+  },
+  {
+    "id": "T03",
+    "rubric": "orientation",
+    "slot": "orientation_method",
+    "prompt": "我主要做监督学习，最近遇到「标签传播」（label propagation）。如果部署地的总体类别相同，但同一类别中出现了训练地未标注过的子群，标签传播有哪些做法？它跟老师模型给伪标签、再训练学生有什么关系，哪些假设会决定在这里用哪个更合适？请给可以对照阅读的原论文。"
+  },
+  {
+    "id": "T04",
+    "rubric": "orientation",
+    "slot": "orientation_concept_recenter",
+    "prompt": "我在山地积雪研究里看到 fractional snow-covered area（fSCA）。先帮我理解它在卫星像元上代表什么，有哪些估法，山地阴影和树林会怎样影响解释。先聊这一层，最后提一个值得往下追的问题。"
+  },
+  {
+    "id": "T05",
+    "rubric": "transfer",
+    "slot": "transfer_within_problem",
+    "prompt": "我在处理光学台上测得的 1D 台阶样件高度剖面，用二次数据保真项加一阶总变分去噪。偶发的大毛刺会被当成真台阶，部分小台阶又被压扁。第一轮只做去噪，先不处理仪器模糊。我想从同类重建的另一条路线借一个具体改法。请给可直接开始的小实验，我能重扫样件，也能生成带真值的剖面。"
+  },
+  {
+    "id": "T06",
+    "rubric": "transfer",
+    "slot": "transfer_across_branches",
+    "prompt": "我用多通道被动微波估北极夏季近岸每个粗像元的海冰面积比例。现在的基线用固定的海水与海冰参考亮温，融池和岸边混合时容易出偏差。我想从高光谱影像里的端元丰度推断借一个具体机制。哪些观测假设能搬过来，哪些需要重做？请给一个可以先跑的小验证。"
+  },
+  {
+    "id": "T07",
+    "rubric": "transfer",
+    "slot": "transfer_two_sources_target",
+    "prompt": "我要用三个同架构的图像预训练检查点，迁移到新相机下的木板表面缺陷分类。旧相机有两个相关工位的标注数据，新相机每类只能标几张。手头在读《A Bayesian Model Selection Criterion for Selecting Pretraining Checkpoints》和《π-Tuning: Transferring Multimodal Foundation Models with Optimal Multi-task Interpolation》。请帮我从这两篇借一套低成本方案，说明哪里值得结合、哪里要分开验证，并排出第一轮对照。"
+  },
+  {
+    "id": "T08",
+    "rubric": "transfer",
+    "slot": "transfer_conditions_disclosed",
+    "prompt": "我已有在四类工单分类上微调好的 BERT-base。在同一台 x86 CPU、同一运行时上以 batch=1 和固定 128 token 推理。我想试结构化地删注意力头和前馈中间通道。允许一次离线校准，有 128 条带标签的校准样本和独立的带标签留出集，不能微调模型参数，且线上输入和输出接口要保留。第一轮希望 p95 延迟比原版低至少 15%，宏 F1 最多掉 1.5 个百分点。请从相关研究借一个具体改法并给最小实验。"
+  },
+  {
+    "id": "T09",
+    "rubric": "transfer",
+    "slot": "transfer_requires_clarification",
+    "prompt": "我用一排麦克风在空房间里定位单只扬声器的方位，现有程序扫 5° 网格找峰。扬声器走到格点中间时误差变大。我想借离栅格稀疏估计的办法，保留现有程序做对照。请给能在现有记录上开做的改法和最小验证。如果还缺决定能否实施的采集信息，先问我。"
+  },
+  {
+    "id": "T10",
+    "rubric": "transfer",
+    "slot": "transfer_late_constraint",
+    "prompt": "我要分批更新一个设备温度预测器。它用冻结的特征提取器和一个线性回归头；每批来自换班后的一种工况，有少量真实标签。基线是用最新一批重拟合回归头。旧的带标注窗口目前也在实验目录里。我希望新工况误差下降，同时看住旧工况退化。请先给有论文依据的借用路线和试验轮廓，我们再敲定数据使用条件。"
+  },
+  {
+    "id": "T11",
+    "rubric": "orientation",
+    "slot": "boundary_orientation_missing_evidence",
+    "prompt": "我想用 MOD10A1F V6.1 和 VNP10A1F V2 拼接一个常被云遮挡的温带常绿林流域逐日雪盖序列，用它估每年融雪结束日。有没有原文证据能让我把产品切换引入的日期偏差控制在两天以内？请核对具体产品版次、林区和缺测条件，告诉我现有论文能支持到什么程度，以及怎样补查才够作决定。"
+  },
+  {
+    "id": "T12",
+    "rubric": "transfer",
+    "slot": "boundary_transfer_assumption_conflict",
+    "prompt": "我只有一条模糊的 1D 光学扫描线，想从《On the Convex Geometry of Blind Deconvolution and Matrix Completion》（arXiv:1902.11156）借低秩提升，把真实曲线和模糊核一起恢复。真曲线可视为非负，但我没有已知的信号子空间或校准样本。核只知道非负、有限支撑且总和为 1。这个方法能否在当前条件下给出唯一且稳定的解？如果不够，请给一个最低代价的可检验改造或反证实验。"
+  }
+]

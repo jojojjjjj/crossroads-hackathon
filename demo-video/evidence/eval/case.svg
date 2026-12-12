@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#faf9f6"/>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="112" y="124" font-size="29" font-weight="600" fill="#14685c" text-anchor="start">FORMAL STUDY     /     T05    HEIGHT PROFILE</text>
+<text x="1808" y="124" font-size="29" font-weight="500" fill="#46565b" text-anchor="end">STOPPED BEFORE REVIEW</text>
+<text x="112" y="256" font-size="63" font-weight="600" fill="#172426" text-anchor="start">How can we remove spikes without erasing real steps?</text>
+<text x="112" y="336" font-size="42" font-weight="400" fill="#46565b" text-anchor="start">One denoising question. Two runs per workflow.</text>
+<path d="M112 390H1808" stroke="#bcc8c7" stroke-width="2"/>
+<text x="112" y="459" font-size="29" font-weight="500" fill="#46565b" text-anchor="start">WORKFLOW</text>
+<text x="1080" y="459" font-size="29" font-weight="500" fill="#46565b" text-anchor="start">RUN 1</text>
+<text x="1520" y="459" font-size="29" font-weight="500" fill="#46565b" text-anchor="start">RUN 2</text>
+<text x="112" y="551" font-size="39" font-weight="600" fill="#14685c" text-anchor="start">A</text>
+<text x="197" y="551" font-size="42" font-weight="400" fill="#172426" text-anchor="start">Codex + web</text>
+<text x="1080" y="551" font-size="40" font-weight="500" fill="#14685c" text-anchor="start">Sealed</text>
+<text x="1520" y="551" font-size="40" font-weight="500" fill="#14685c" text-anchor="start">Sealed</text>
+<text x="112" y="660" font-size="39" font-weight="600" fill="#14685c" text-anchor="start">B</text>
+<text x="197" y="660" font-size="42" font-weight="400" fill="#172426" text-anchor="start">Same-library text search</text>
+<text x="1080" y="660" font-size="40" font-weight="500" fill="#14685c" text-anchor="start">Sealed</text>
+<text x="1520" y="660" font-size="40" font-weight="500" fill="#14685c" text-anchor="start">Sealed</text>
+<text x="112" y="769" font-size="39" font-weight="600" fill="#14685c" text-anchor="start">C</text>
+<text x="197" y="769" font-size="42" font-weight="400" fill="#172426" text-anchor="start">Crossroads</text>
+<text x="1080" y="769" font-size="40" font-weight="500" fill="#14685c" text-anchor="start">Sealed</text>
+<text x="1520" y="769" font-size="40" font-weight="500" fill="#14685c" text-anchor="start">Sealed</text>
+<path d="M112 830H1808" stroke="#bcc8c7" stroke-width="2"/>
+<text x="112" y="906" font-size="40" font-weight="500" fill="#172426" text-anchor="start">All six conversations were archived. None was scored.</text>
+<text x="112" y="982" font-size="26" font-weight="400" fill="#46565b" text-anchor="start">Application benchmark · formal-v1 · run-status.json</text>
+<text x="1808" y="982" font-size="26" font-weight="400" fill="#46565b" text-anchor="end">B and C share library 0.3.2</text>
+</g></svg>

@@ -1,0 +1,46 @@
+{
+  "utc": "2026-12-12T01:28:58.278Z",
+  "version": "158.0.8127.108",
+  "events": [
+    {
+      "frame": 0,
+      "time": 0,
+      "event": "Atlas"
+    },
+    {
+      "frame": 24,
+      "time": 0.8,
+      "event": "wheel -247"
+    },
+    {
+      "frame": 240,
+      "time": 8,
+      "event": "Hover Cognition"
+    },
+    {
+      "frame": 285,
+      "time": 9.5,
+      "event": "Enter social sciences"
+    },
+    {
+      "frame": 356,
+      "time": 11.866666666666667,
+      "event": "Choose Cognition, Learning and Language"
+    },
+    {
+      "frame": 410,
+      "time": 13.666666666666666,
+      "event": "Hover SOCIAL-0001"
+    },
+    {
+      "frame": 480,
+      "time": 16,
+      "event": "Click building"
+    },
+    {
+      "frame": 600,
+      "time": 20,
+      "event": "end"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+:root {
+  color-scheme:dark; --paper:#051315;--surface:#0a2022;--ink:#e0eee7;--muted:#9eb7b0;--rule:#304a48;--hairline:#203938;
+  --rust:#abdac3;--map:var(--paper);--mod:#e6aa91;--build:#c2addd;--shared:#83ccb9;--cite:#d4ba83;
+  --ov-paper:#081c1f;--ov-ink:#e0eae6;--ov-rule:#355250;
+}
+:focus-visible {outline-color:#ade8d0}
+body,main,.mast,.reader-toolbar {background:var(--paper);color:var(--ink)}
+.mast-inner,main {max-width:none}
+.mast {position:relative;z-index:2}
+.mast-inner {min-height:58px}
+.brand-primary {color:var(--ink)} .brand-secondary,.connection,.edition-switch {color:var(--muted)}
+.in-overview #overview-page {margin-bottom:0}
+.in-overview:not(.is-scoped):not(.presenting) .intro {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.in-overview .intro {padding-block:10px}.is-scoped .intro h1 {color:var(--ink);font-size:clamp(24px,2.2vw,36px)}
+.atlas-guide,.atlas-map-board {background:var(--paper)}
+#guide-panel.atlas-guide .guide-head h2,#guide-panel .guide-name {color:var(--ink)}
+#guide-panel #guide-search,.guide-search input,.index-search {color:var(--ink);background:var(--surface);border-color:var(--rule)}
+#guide-panel .guide-context,#guide-panel .guide-preview,#guide-panel #guide-items .guide-number,#guide-panel .guide-note {color:var(--muted);border-color:var(--rule)}
+#guide-panel #guide-items>.guide-row {border-color:var(--hairline)}
+#guide-panel #guide-items>.guide-row:is(:hover,:focus-visible,.traced) .guide-name {color:#d0f1da}
+#forest-scene.worldtree-ready {background:radial-gradient(ellipse at 50% 50%,#0b2525 0%,#041416 51%,#020d10 100%);border:0}
+#forest-scene.worldtree-ready::before {display:none}
+.worldtree-canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.worldtree-ready .forest-map {touch-action:none}
+.worldtree-ready .forest-mode {display:none}
+.wt-label {fill:#e0ebe2;font:500 clamp(14px,1.45vw,24px) var(--serif);paint-order:stroke;stroke:#031215;stroke-width:4;stroke-linejoin:round}
+.wt-entry:is(:hover,.active,:focus-visible) .wt-label {fill:#ddffe7;text-decoration:underline;text-underline-offset:4px}
+.wt-leader {stroke:#8daea1;stroke-width:.85;fill:none;pointer-events:none}
+.wt-entry circle {fill:#c7ecd8}
+.wt-hit {stroke:transparent;stroke-width:16;fill:none;pointer-events:stroke}
+.wt-label-hit,.wt-catalog-tip {fill:transparent}
+.wt-catalog-tip {cursor:pointer}.wt-catalog-tip:hover {fill:#ceffe3}
+.wt-core .forest-total {font:500 23px var(--serif);font-variant-numeric:tabular-nums;letter-spacing:.01em;fill:#e2eee4;stroke:none}
+.wt-core-caption {font:500 9.5px var(--sans);letter-spacing:.09em;fill:#a8c2b8}
+.wt-core circle:first-child {pointer-events:none}
+#forest-scene.worldtree-ready .forest-tools {border-color:#45645c;background:#071919dc;border-radius:16px;padding:1px 4px}
+#forest-scene.worldtree-ready .forest-tools button {color:#c6e1d8}
+#forest-scene.worldtree-ready .forest-hint {color:#adcbc0}
+.worldtree-ready .orbit-terrain,.worldtree-ready .leaf-dock-specimen,.worldtree-ready .paper-leaf>use {display:none}
+@media(min-width:731px){
+  body.in-overview main {padding-inline:0}
+  .in-overview .intro,.in-overview .sibling-switch {padding-inline:var(--gutter)}
+  body.in-overview #overview-page {height:calc(100svh - 59px);min-height:460px;border:0;column-gap:0}
+  body.is-scoped #overview-page {height:calc(100svh - 162px)}
+  body.in-overview:not(.is-scoped) #overview-page {grid-template-columns:minmax(0,1fr);grid-template-areas:"board";grid-template-rows:minmax(0,1fr)}
+  body.in-overview:not(.is-scoped) #guide-panel {position:absolute;left:0;top:100svh;width:100%;border:0;padding:16px var(--gutter);background:var(--paper)}
+  body.in-overview:not(.is-scoped) #map-board:has(#forest-home:not([hidden])) .atlas-map-bar {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  body.is-scoped #guide-panel {padding:5px 22px}
+  body.is-scoped .atlas-map-bar {padding-inline:var(--gutter)}
+}
+.dossier,.reader-quotes,.source-page {--reading-sheet:#0a1c1e;--reading-ink:var(--ink);--reading-muted:var(--muted);--reading-rule:var(--rule)}
+#paper-hierarchy,.hierarchy-shell {--lineage-ink:var(--ink);--lineage-paper:var(--paper);--lineage-quieter:var(--muted);--lineage-rule:var(--rule)}
+.reader-toolbar #reader-back,#paper-sections button,.library-status[data-status="reviewed"],.library-primary,.direct-type,#reader-visits strong {background:#173735;color:#c8e7d9;border-color:#395b51}
+.reader-toolbar .path-pan,#reader-visits button,.reader-disclosure>summary,.paper-method-blocks .lineage-method-lead,
+.reader-heading,.reader-paper-title,.reader-scope,.reader-type,.lineage-note,.reader-origin {color:var(--ink)}
+#direct-relations .direct-row:is(:hover,:focus-within),#paper-sections button:hover,.library-primary:hover {background:#21433f}
+@media(max-width:730px){
+  .in-overview .intro {padding-block:10px}
+  #forest-home {height:clamp(365px,62svh,650px)}
+  .wt-label {font-size:13px}
+}
+/* The former SVG grain is an inline data URL. The real relief is served from the asset pack. */
+#forest-scene::before {background-image:none}
+#forest-scene.worldtree-ready {box-shadow:none;border-radius:0}
+.mast-inner>#guide-search {display:flex;align-items:center;gap:9px;width:min(31vw,430px);margin:0 18px 0 auto;padding:6px 13px;border:1px solid var(--rule);border-radius:18px;background:#091b1e}
+.mast-inner>#guide-search input {min-height:24px}
+.mast-inner:has(>#guide-search) .connection {margin-left:0}
+.renderer-switch {color:var(--muted);border:1px solid var(--rule);border-radius:3px;padding:2px 6px;font:11px var(--sans)}
+
+.paper-lineage,#paper-findings,#paper-method-blocks {--lineage-ink:var(--ink);--lineage-quieter:var(--muted);--lineage-rule:var(--rule)}
+#reader-origin-name,.lineage-finding,.lineage-finding p,.reader-fields p,.reader-fields li,.reader-source blockquote {color:var(--ink)}
+.reader-fields h6,.mp-byline,.reader-source-head {color:var(--muted)}
+.mp-node .mp-name,.mp-node .mp-method,.rp-name,.rp-mechanism {fill:var(--ink)}
+.mp-year,.mp-guidance,.rp-verb,.rp-byline,.rp-label,.rp-book-title,.rp-scope,.rp-heading-count {fill:var(--muted)}
+.rp-paper[data-focus="true"] .rp-name,.rp-edge:is([aria-pressed="true"],.is-preview,:focus-visible) .rp-verb {fill:var(--rust)}
+.rp-family[data-kind="SHARED"] .rp-label {fill:var(--shared)} .rp-family[data-kind="CITES"] .rp-label {fill:var(--cite)}

@@ -1,0 +1,39 @@
+{
+  "schema_version": "0.1",
+  "paper_id": "arxiv:2509.12211",
+  "document": {"version": "v1", "url": "https://arxiv.org/html/2509.12211v1"},
+  "methods": [
+    {
+      "id": "query-aware-page-selection",
+      "name": "Query-aware KV page selection",
+      "phase": "Autoregressive decoding",
+      "bottleneck": "Scanning the complete history loads keys and values from high-bandwidth memory at each decode step.",
+      "operation": "Group KV entries into fixed-size pages, score each page against the current query using per-dimension key bounds, and compute attention over the highest-scoring pages.",
+      "conditions": ["The method uses a page size and a top-k page budget.", "The paper models historical pages in high-bandwidth memory and their summaries in SRAM or L2."],
+      "costs": ["The implementation maintains page summaries and scores them against the query."],
+      "quality": {"kind": "task_metric", "reference": "Table 4 evaluates Qasper with FullCache and StreamingLLM baselines."},
+      "evidence_ids": ["page-score", "qasper-comparison"]
+    }
+  ],
+  "findings": [
+    {
+      "id": "multiuser-completion-tail",
+      "kind": "measurement",
+      "claim": "On the reported GPT2-345M serving replay with 1,024 concurrent requests, TinyServe has an end-to-end request P99 of 89.3 ms and vLLM has 128.7 ms.",
+      "conditions": ["The experiment simulates Poisson arrivals with a mean inter-arrival time of 50 ms and 100 to 500 generated tokens per request.", "The timer includes queuing, session management and generation."],
+      "costs": ["The comparison includes other serving-system changes alongside the page selector."],
+      "metrics": [{"name": "End-to-end request latency at the 99th percentile", "unit": "ms", "value": 89.3, "baseline": 128.7}],
+      "evidence_ids": ["workload", "p99-table"]
+    }
+  ],
+  "evidence": [
+    {"id": "page-score", "anchor": "S3.SS5", "locator": "Section 3.5, relevance function and execution model", "needle": "directional bounding-box estimator", "paraphrase": "Page key bounds provide a query-conditioned estimate of relevance for ranking historical pages."},
+    {"id": "workload", "anchor": "S4.SS4", "locator": "Section 4.4.1, concurrent request simulation", "needle": "Poisson arrival patterns", "paraphrase": "The replay mixes generation lengths and times each request through queueing and response generation."},
+    {"id": "p99-table", "anchor": "S4.T3", "locator": "Table 3, GPT2-345M, 1,024 concurrent requests, P99 latency column", "needle": "89.3", "paraphrase": "The P99 entries are 89.3 ms for TinyServe and 128.7 ms for vLLM."},
+    {"id": "qasper-comparison", "anchor": "S4.T4", "locator": "Table 4, Qasper rows", "needle": "Qasper", "paraphrase": "The authors compare TinyServe task accuracy with full-cache and rolling-window methods in a separate quality evaluation."}
+  ],
+  "relationships": [],
+  "unknowns": [
+    {"field": "joint_applied_conditions", "reason": "The paper does not identify a common whole-device memory cap or link individual remote-key answers to the timed requests. The selector's isolated causal effect on P99 remains unverified."}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "crossroads-film",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.jsx --public-dir=assets",
+    "render": "bash src/build.sh",
+    "check": "python3 src/verify.py"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.409",
+    "@remotion/cli": "4.0.409",
+    "@remotion/renderer": "4.0.409",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.409"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0",
+    "playwright": "1.62.1",
+    "prettier": "3.5.3"
+  }
+}

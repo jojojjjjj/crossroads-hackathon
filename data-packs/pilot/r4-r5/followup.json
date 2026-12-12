@@ -1,0 +1,26 @@
+{
+  "prior_r5_sha256": "fcada4988f835223da31d3bc7a938df51ce5f68d26d42998c8630e9c1f7d50e8",
+  "joint_requirements": {
+    "total_memory": "Common enforced total GPU-memory cap across the comparison.",
+    "mixed_requests": "Same mixed-length request identities and arrival trace for both outcomes.",
+    "distant_retrieval": "Scored recovery of distant evidence on those requests.",
+    "request_p99": "99th percentile from arrival to completion including queueing."
+  },
+  "reading_files": [
+    "followup-systems.json",
+    "followup-methods.json",
+    "followup-other.json"
+  ],
+  "prior_joint_status": {
+    "arxiv:2309.17453": "not_established",
+    "arxiv:2410.10819": "not_established",
+    "arxiv:2502.14866": "not_established",
+    "arxiv:2406.10774": "not_established",
+    "arxiv:2509.12211": "not_established",
+    "arxiv:2604.26837": "not_established",
+    "arxiv:2611.04671": "not_established",
+    "arxiv:2601.10729": "not_established",
+    "arxiv:2505.13109": "not_established",
+    "arxiv:2503.00392": "not_established"
+  }
+}

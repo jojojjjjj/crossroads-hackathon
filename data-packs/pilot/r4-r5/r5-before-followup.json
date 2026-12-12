@@ -1,0 +1,2503 @@
+{
+  "node_id": "R5",
+  "question_id": "streamingllm-lserve-fixed-memory",
+  "question": "On identical mixed-length arrivals at a fixed total GPU-memory cap, how does dynamic historical-page selection on retrieval heads affect distant-key recovery and end-to-end request P99?",
+  "target_method_id": "arxiv:2309.17453#rolling-cache",
+  "candidate_method_id": "arxiv:2502.14866#hybrid-block-sparse-attention",
+  "protocol_sha256": "0fc6daee10a5f0c3baa417434a999e8e8e24b07633069dcf7b88d6ccdc4a311f",
+  "assessment_sha256": "5342d1042d47b4412be286e2673ba89190295f5c08c1ce1597aa36813c95af78",
+  "publication": {
+    "stage": "remaining",
+    "published_at": "2026-11-20T06:56:19.990819+00:00",
+    "graph_sha256": "a447c95fbe798f38b4affdc88204c376ba3c0111801009346e711f0ab8b177ce",
+    "counts": {
+      "documents": 100,
+      "edges": {
+        "DESCRIBES": 112,
+        "HAS_DOCUMENT": 100,
+        "LOCATED_IN": 327,
+        "OBJECT": 61,
+        "REPORTS": 120,
+        "SUBJECT": 61,
+        "SUPPORTED_BY": 481
+      },
+      "evidence": 327,
+      "findings": 120,
+      "mechanisms": 6,
+      "methods": 112,
+      "papers": 100,
+      "relations": 61
+    }
+  },
+  "search": {
+    "retrieved_at": "2026-11-21T14:24:07.291718+00:00",
+    "status": "partial",
+    "candidates": [
+      {
+        "work_id": "https://doi.org/10.1145/3799682.3841041",
+        "paper_ids": [],
+        "identifiers": [
+          "https://doi.org/10.1145/3799682.3841041"
+        ],
+        "title": "LSH-KV: Efficient KV Cache Retrieval for Long-Context LLM Inference via Locality-Sensitive Hashing",
+        "authors": [
+          "Haohuan Feng",
+          "Shiyu Yang",
+          "Yuxuan Lu",
+          "Guojie Ma",
+          "Dian Ouyang",
+          "Yaping Liu"
+        ],
+        "publication_date": "2026-11-06",
+        "versions": [
+          {
+            "provider": "Crossref",
+            "type": "proceedings-article",
+            "version": null,
+            "doi": "10.1145/3799682.3841041",
+            "date": "2026-11-06",
+            "url": "https://doi.org/10.1145/3799682.3841041",
+            "publisher_url": "https://dl.acm.org/doi/10.1145/3799682.3841041",
+            "links": []
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 7,
+            "query": "query-aware KV page selection long context LLM serving retrieval accuracy latency"
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "KV cache",
+          "KV cache retrieval"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 2,
+          "term_matches": 2,
+          "keyword_channels": 1,
+          "best_metadata_search_rank": 7
+        }
+      },
+      {
+        "work_id": "https://doi.org/10.21203/rs.3.rs-10952127/v1",
+        "paper_ids": [],
+        "identifiers": [
+          "https://doi.org/10.21203/rs.3.rs-10952127/v1"
+        ],
+        "title": "Reasoning-Aware Error-Bounded KV-Cache Compression and Sparse Attention for Long-Context LLMs",
+        "authors": [
+          "Yue Ning",
+          "Zhenning Guo",
+          "Xiang Li",
+          "Wenjuan Guo"
+        ],
+        "publication_date": "2026-09-09",
+        "versions": [
+          {
+            "provider": "Crossref",
+            "type": "posted-content",
+            "version": null,
+            "doi": "10.21203/rs.3.rs-10952127/v1",
+            "date": "2026-09-09",
+            "url": "https://doi.org/10.21203/rs.3.rs-10952127/v1",
+            "publisher_url": "https://www.researchsquare.com/article/rs-10952127/v1",
+            "links": [
+              {
+                "URL": "https://www.researchsquare.com/article/rs-10952127/v1",
+                "content-type": "text/html",
+                "content-version": "vor",
+                "intended-application": "text-mining"
+              },
+              {
+                "URL": "https://www.researchsquare.com/article/rs-10952127/v1.html",
+                "content-type": "unspecified",
+                "content-version": "vor",
+                "intended-application": "similarity-checking"
+              }
+            ]
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 15,
+            "query": "sparse attention multi-user LLM serving request tail latency KV cache"
+          },
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 9,
+            "query": "sparse attention long context online serving hierarchical memory mixed length requests"
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "sparse attention",
+          "KV cache"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 2,
+          "term_matches": 2,
+          "keyword_channels": 1,
+          "best_metadata_search_rank": 9
+        }
+      },
+      {
+        "work_id": "arxiv:2505.13109",
+        "paper_ids": [
+          "arxiv:2505.13109"
+        ],
+        "identifiers": [
+          "arxiv:2505.13109",
+          "https://doi.org/10.48550/arxiv.2505.13109",
+          "https://openalex.org/W4417287129"
+        ],
+        "title": "FreeKV: Boosting KV Cache Retrieval for Efficient LLM Inference",
+        "authors": [
+          "Guangda Liu",
+          "Chengwei Li",
+          "Ning, Zhenyu",
+          "Lin, Jing",
+          "Yao, Yiwu",
+          "Ke, Danning",
+          "Guo, Minyi",
+          "Jieru Zhao"
+        ],
+        "publication_date": "2025-05-19",
+        "versions": [
+          {
+            "provider": "OpenAlex",
+            "version": "publishedVersion",
+            "work_id": "https://openalex.org/W4417287129",
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5137e40ee586c4f1fc3615cf8cee4f87-Abstract-Conference.html",
+            "pdf_url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/5137e40ee586c4f1fc3615cf8cee4f87-Paper-Conference.pdf",
+            "license": null
+          },
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W4417287129",
+            "url": "http://arxiv.org/abs/2505.13109",
+            "pdf_url": "https://arxiv.org/pdf/2505.13109",
+            "license": "cc-by"
+          },
+          {
+            "provider": "OpenAlex",
+            "version": null,
+            "work_id": "https://openalex.org/W4417287129",
+            "url": "https://doi.org/10.48550/arxiv.2505.13109",
+            "pdf_url": null,
+            "license": "cc-by"
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "named_focus",
+            "date_status": "in_range",
+            "source": "OpenAlex",
+            "input": "arxiv:2505.13109",
+            "id": "https://openalex.org/W4417287129",
+            "resolution": "identifier"
+          },
+          {
+            "channel": "openalex_keywords",
+            "date_status": "in_range",
+            "rank": 11,
+            "query": "query-aware KV page selection long context LLM serving retrieval accuracy latency"
+          }
+        ],
+        "named_focus": true,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "KV cache",
+          "KV cache retrieval"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 2,
+          "term_matches": 2,
+          "keyword_channels": 1,
+          "best_metadata_search_rank": 11
+        }
+      },
+      {
+        "work_id": "arxiv:2512.15550",
+        "paper_ids": [
+          "arxiv:2512.15550"
+        ],
+        "identifiers": [
+          "arxiv:2512.15550",
+          "https://doi.org/10.48550/arxiv.2512.15550",
+          "https://openalex.org/W7116049907"
+        ],
+        "title": "CTkvr: KV Cache Retrieval for Long-Context LLMs via Centroid then Token Indexing",
+        "authors": [
+          "Lu, Kuan",
+          "Lin, Shuhang",
+          "Wu, Sai",
+          "Yao, Yichen",
+          "Yang, Junhan",
+          "Li, Huan",
+          "Chu, Wei",
+          "Yinghui, Xu",
+          "Yuan Qi",
+          "Chen, Gang"
+        ],
+        "publication_date": "2025-12-17",
+        "versions": [
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W7116049907",
+            "url": "http://arxiv.org/abs/2512.15550",
+            "pdf_url": "https://arxiv.org/pdf/2512.15550",
+            "license": null
+          },
+          {
+            "provider": "OpenAlex",
+            "version": null,
+            "work_id": "https://openalex.org/W7116049907",
+            "url": "https://doi.org/10.48550/arxiv.2512.15550",
+            "pdf_url": null,
+            "license": null
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "openalex_keywords",
+            "date_status": "in_range",
+            "rank": 12,
+            "query": "query-aware KV page selection long context LLM serving retrieval accuracy latency"
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "KV cache",
+          "KV cache retrieval"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 2,
+          "term_matches": 2,
+          "keyword_channels": 1,
+          "best_metadata_search_rank": 12
+        }
+      },
+      {
+        "work_id": "https://doi.org/10.1145/3770743.3804140",
+        "paper_ids": [],
+        "identifiers": [
+          "https://doi.org/10.1145/3770743.3804140"
+        ],
+        "title": "Marlin: I/O-Efficient Prefix KV Cache Retrieval for Long-Prefix LLM Serving",
+        "authors": [
+          "Guifeng Wang",
+          "Shengan Zheng",
+          "Ji Fang",
+          "Yucheng Li",
+          "Shi Shu",
+          "Weihan Kong",
+          "Cong Zhou",
+          "Kaijiang Deng",
+          "Linpeng Huang"
+        ],
+        "publication_date": "2026-07-26",
+        "versions": [
+          {
+            "provider": "Crossref",
+            "type": "proceedings-article",
+            "version": null,
+            "doi": "10.1145/3770743.3804140",
+            "date": "2026-07-26",
+            "url": "https://doi.org/10.1145/3770743.3804140",
+            "publisher_url": "https://dl.acm.org/doi/10.1145/3770743.3804140",
+            "links": [
+              {
+                "URL": "https://dl.acm.org/doi/pdf/10.1145/3770743.3804140",
+                "content-type": "unspecified",
+                "content-version": "vor",
+                "intended-application": "similarity-checking"
+              }
+            ]
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 14,
+            "query": "query-aware KV page selection long context LLM serving retrieval accuracy latency"
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "KV cache",
+          "KV cache retrieval"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 2,
+          "term_matches": 2,
+          "keyword_channels": 1,
+          "best_metadata_search_rank": 14
+        }
+      },
+      {
+        "work_id": "arxiv:2602.03560",
+        "paper_ids": [
+          "arxiv:2602.03560"
+        ],
+        "identifiers": [
+          "arxiv:2602.03560",
+          "https://doi.org/10.48550/arxiv.2602.03560",
+          "https://openalex.org/W7127606931"
+        ],
+        "title": "HySparse: A Hybrid Sparse Attention Architecture with Oracle Token Selection and KV Cache Sharing",
+        "authors": [
+          "Yizhao Gao",
+          "Jianyu Wei",
+          "Qihao Zhang",
+          "Yu Cheng",
+          "Shimao Chen",
+          "Zhengju Tang",
+          "Zihan Jiang",
+          "Yifan Song",
+          "Hailin Zhang",
+          "Liang Zhao",
+          "Bo Yang",
+          "Gang Wang",
+          "Shijie Cao",
+          "Fuli Luo"
+        ],
+        "publication_date": "2026-02-03",
+        "versions": [
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W7127606931",
+            "url": "http://arxiv.org/abs/2602.03560",
+            "pdf_url": "https://arxiv.org/pdf/2602.03560",
+            "license": null
+          },
+          {
+            "provider": "OpenAlex",
+            "version": null,
+            "work_id": "https://openalex.org/W7127606931",
+            "url": "https://doi.org/10.48550/arxiv.2602.03560",
+            "pdf_url": null,
+            "license": null
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "incoming_citation",
+            "date_status": "in_range",
+            "pages": [
+              1
+            ],
+            "cites_target": true
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": false,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "sparse attention",
+          "KV cache"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 2,
+          "term_matches": 2,
+          "keyword_channels": 0,
+          "best_metadata_search_rank": null
+        }
+      },
+      {
+        "work_id": "arxiv:2601.10729",
+        "paper_ids": [
+          "arxiv:2601.10729"
+        ],
+        "identifiers": [
+          "arxiv:2601.10729",
+          "https://doi.org/10.14778/3796195.3796214",
+          "https://doi.org/10.48550/arxiv.2601.10729",
+          "https://openalex.org/W7160311753"
+        ],
+        "title": "OrbitFlow: SLO-Aware Long-Context LLM Serving with Fine-Grained KV Cache Reconfiguration",
+        "authors": [
+          "Xinyue Ma",
+          "Heelim Hong",
+          "Taegeon Um",
+          "Jongseop Lee",
+          "Seoyeong Choy",
+          "Won Suk Lee",
+          "Myeongjae Jeon"
+        ],
+        "publication_date": "2026-01-01",
+        "versions": [
+          {
+            "provider": "OpenAlex",
+            "version": "publishedVersion",
+            "work_id": "https://openalex.org/W7160311753",
+            "url": "https://doi.org/10.14778/3796195.3796214",
+            "pdf_url": null,
+            "license": null
+          },
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W7160311753",
+            "url": "http://arxiv.org/abs/2601.10729",
+            "pdf_url": "https://arxiv.org/pdf/2601.10729",
+            "license": "cc-by"
+          },
+          {
+            "provider": "OpenAlex",
+            "version": null,
+            "work_id": "https://openalex.org/W7160311753",
+            "url": "https://doi.org/10.48550/arxiv.2601.10729",
+            "pdf_url": null,
+            "license": "cc-by"
+          },
+          {
+            "provider": "Crossref",
+            "type": "journal-article",
+            "version": null,
+            "doi": "10.14778/3796195.3796214",
+            "date": "2026-01-01",
+            "url": "https://doi.org/10.14778/3796195.3796214",
+            "publisher_url": "https://dl.acm.org/doi/10.14778/3796195.3796214",
+            "links": [
+              {
+                "URL": "https://dl.acm.org/doi/pdf/10.14778/3796195.3796214",
+                "content-type": "unspecified",
+                "content-version": "vor",
+                "intended-application": "similarity-checking"
+              }
+            ]
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "named_focus",
+            "date_status": "in_range",
+            "source": "OpenAlex",
+            "input": "arxiv:2601.10729",
+            "id": "https://openalex.org/W7160311753",
+            "resolution": "identifier"
+          },
+          {
+            "channel": "openalex_keywords",
+            "date_status": "in_range",
+            "rank": 8,
+            "query": "query-aware KV page selection long context LLM serving retrieval accuracy latency"
+          },
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 3,
+            "query": "query-aware KV page selection long context LLM serving retrieval accuracy latency"
+          }
+        ],
+        "named_focus": true,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "KV cache"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 2,
+          "best_metadata_search_rank": 3
+        }
+      },
+      {
+        "work_id": "arxiv:2502.00299",
+        "paper_ids": [
+          "arxiv:2502.00299"
+        ],
+        "identifiers": [
+          "arxiv:2502.00299",
+          "https://doi.org/10.48550/arxiv.2502.00299",
+          "https://doi.org/10.52202/085713-0966",
+          "https://openalex.org/W4407123430"
+        ],
+        "title": "ChunkKV: Semantic-Preserving KV Cache Compression for Efficient Long-Context LLM Inference",
+        "authors": [
+          "Liu, Xiang",
+          "Tang, Zhenheng",
+          "Dong, Peijie",
+          "Li, Zeyu",
+          "Liu, Yue",
+          "Li, Bo",
+          "Hu, Xuming",
+          "Chu, Xiaowen"
+        ],
+        "publication_date": "2025-01-01",
+        "versions": [
+          {
+            "provider": "catalog",
+            "version": "v5",
+            "date": "2025-10-14",
+            "url": "https://arxiv.org/abs/2502.00299v5",
+            "pdf_url": "https://arxiv.org/pdf/2502.00299v5"
+          },
+          {
+            "provider": "OpenAlex",
+            "version": "publishedVersion",
+            "work_id": "https://openalex.org/W4407123430",
+            "url": "https://doi.org/10.52202/085713-0966",
+            "pdf_url": null,
+            "license": null
+          },
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W4407123430",
+            "url": "http://arxiv.org/abs/2502.00299",
+            "pdf_url": "https://arxiv.org/pdf/2502.00299",
+            "license": null
+          },
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W4407123430",
+            "url": "https://openreview.net/forum?id=20JDhbJqn3",
+            "pdf_url": null,
+            "license": null
+          },
+          {
+            "provider": "OpenAlex",
+            "version": null,
+            "work_id": "https://openalex.org/W4407123430",
+            "url": "https://doi.org/10.48550/arxiv.2502.00299",
+            "pdf_url": null,
+            "license": null
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "catalog_keywords",
+            "date_status": "in_range"
+          },
+          {
+            "channel": "openalex_keywords",
+            "date_status": "in_range",
+            "rank": 15,
+            "query": "query-aware KV page selection long context LLM serving retrieval accuracy latency"
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "KV cache"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "accepted_record_available",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 2,
+          "best_metadata_search_rank": 15
+        }
+      },
+      {
+        "work_id": "arxiv:2406.02069",
+        "paper_ids": [
+          "arxiv:2406.02069"
+        ],
+        "identifiers": [
+          "arxiv:2406.02069",
+          "https://doi.org/10.48550/arxiv.2406.02069"
+        ],
+        "title": "PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling",
+        "authors": [
+          "Cai, Zefan",
+          "Zhang, Yichi",
+          "Gao, Bofei",
+          "Liu, Yuliang",
+          "Li, Yucheng",
+          "Liu, Tianyu",
+          "Lu, Keming",
+          "Xiong, Wayne",
+          "Dong, Yue",
+          "Hu, Junjie",
+          "Xiao, Wen"
+        ],
+        "publication_date": "2024-06-04",
+        "versions": [
+          {
+            "provider": "catalog",
+            "version": "v4",
+            "date": "2025-05-15",
+            "url": "https://arxiv.org/abs/2406.02069v4",
+            "pdf_url": "https://arxiv.org/pdf/2406.02069v4"
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "catalog_keywords",
+            "date_status": "in_range"
+          },
+          {
+            "channel": "accepted_record_keywords",
+            "date_status": "in_range"
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "KV cache"
+        ],
+        "matched_evidence_ids": [
+          "arxiv:2406.02069#evidence:layer-budget"
+        ],
+        "review_status": "accepted_record_available",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 2,
+          "best_metadata_search_rank": null
+        }
+      },
+      {
+        "work_id": "https://doi.org/10.5220/0015138800004103",
+        "paper_ids": [],
+        "identifiers": [
+          "https://doi.org/10.5220/0015138800004103"
+        ],
+        "title": "Bit-Flip Vulnerability of Shared KV-Cache Blocks in LLM Serving Systems",
+        "authors": [
+          "Yuji Yamamoto",
+          "Satoshi Matsuura"
+        ],
+        "publication_date": "2026",
+        "versions": [
+          {
+            "provider": "Crossref",
+            "type": "proceedings-article",
+            "version": null,
+            "doi": "10.5220/0015138800004103",
+            "date": "2026",
+            "url": "https://doi.org/10.5220/0015138800004103",
+            "publisher_url": "https://www.scitepress.org/DigitalLibrary/Link.aspx?doi=10.5220/0015138800004103",
+            "links": []
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 9,
+            "query": "query-aware KV page selection long context LLM serving retrieval accuracy latency"
+          },
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 1,
+            "query": "sparse attention multi-user LLM serving request tail latency KV cache"
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "KV cache"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 1,
+          "best_metadata_search_rank": 1
+        }
+      },
+      {
+        "work_id": "https://doi.org/10.21203/rs.3.rs-11124879/v1",
+        "paper_ids": [],
+        "identifiers": [
+          "https://doi.org/10.21203/rs.3.rs-11124879/v1"
+        ],
+        "title": "Efficient Long-Context Reasoning in Large Language Models: Hierarchical Token Compression with Sparse Attention and Dynamic Memory Management",
+        "authors": [
+          "Babasaheb Satpute",
+          "Chaya Jadhav",
+          "Rajesh Bharati",
+          "Deepak Kshirsagar"
+        ],
+        "publication_date": "2026-10-12",
+        "versions": [
+          {
+            "provider": "Crossref",
+            "type": "posted-content",
+            "version": null,
+            "doi": "10.21203/rs.3.rs-11124879/v1",
+            "date": "2026-10-12",
+            "url": "https://doi.org/10.21203/rs.3.rs-11124879/v1",
+            "publisher_url": "https://www.researchsquare.com/article/rs-11124879/v1",
+            "links": [
+              {
+                "URL": "https://www.researchsquare.com/article/rs-11124879/v1",
+                "content-type": "text/html",
+                "content-version": "vor",
+                "intended-application": "text-mining"
+              },
+              {
+                "URL": "https://www.researchsquare.com/article/rs-11124879/v1.html",
+                "content-type": "unspecified",
+                "content-version": "vor",
+                "intended-application": "similarity-checking"
+              }
+            ]
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 1,
+            "query": "sparse attention long context online serving hierarchical memory mixed length requests"
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "sparse attention"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 1,
+          "best_metadata_search_rank": 1
+        }
+      },
+      {
+        "work_id": "https://doi.org/10.5220/0014920900004039",
+        "paper_ids": [],
+        "identifiers": [
+          "https://doi.org/10.5220/0014920900004039"
+        ],
+        "title": "NIKA: Optimal KV Cache Transfer for Minimizing the Latency of Disaggregated LLM Inference",
+        "authors": [
+          "Chih Tsai",
+          "Zhan-Wei Wu",
+          "Yi-Syuan Ke",
+          "Sao-Hsuan Lin",
+          "Jerry Chou"
+        ],
+        "publication_date": "2026",
+        "versions": [
+          {
+            "provider": "Crossref",
+            "type": "proceedings-article",
+            "version": null,
+            "doi": "10.5220/0014920900004039",
+            "date": "2026",
+            "url": "https://doi.org/10.5220/0014920900004039",
+            "publisher_url": "https://www.scitepress.org/DigitalLibrary/Link.aspx?doi=10.5220/0014920900004039",
+            "links": []
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 2,
+            "query": "sparse attention multi-user LLM serving request tail latency KV cache"
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "KV cache"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 1,
+          "best_metadata_search_rank": 2
+        }
+      },
+      {
+        "work_id": "https://doi.org/10.1145/3797905.3800528",
+        "paper_ids": [],
+        "identifiers": [
+          "https://doi.org/10.1145/3797905.3800528"
+        ],
+        "title": "SparseServe: Unlocking Parallelism for Dynamic Sparse Attention in Long-Context LLM Serving",
+        "authors": [
+          "Qihui Zhou",
+          "Peiqi Yin",
+          "Pengfei Zuo",
+          "Chao Wang",
+          "James Cheng"
+        ],
+        "publication_date": "2026-07-05",
+        "versions": [
+          {
+            "provider": "Crossref",
+            "type": "proceedings-article",
+            "version": null,
+            "doi": "10.1145/3797905.3800528",
+            "date": "2026-07-05",
+            "url": "https://doi.org/10.1145/3797905.3800528",
+            "publisher_url": "https://dl.acm.org/doi/10.1145/3797905.3800528",
+            "links": []
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 2,
+            "query": "sparse attention long context online serving hierarchical memory mixed length requests"
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "sparse attention"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 1,
+          "best_metadata_search_rank": 2
+        }
+      },
+      {
+        "work_id": "https://doi.org/10.1145/3815789.3827960",
+        "paper_ids": [],
+        "identifiers": [
+          "https://doi.org/10.1145/3815789.3827960"
+        ],
+        "title": "MosaicKV: SLO-Aware KV-Cache Virtualization for Multi-Tenant LLM Serving in the Cloud",
+        "authors": [
+          "Rui Li",
+          "Shuang Cao"
+        ],
+        "publication_date": "2026-11-17",
+        "versions": [
+          {
+            "provider": "Crossref",
+            "type": "proceedings-article",
+            "version": null,
+            "doi": "10.1145/3815789.3827960",
+            "date": "2026-11-17",
+            "url": "https://doi.org/10.1145/3815789.3827960",
+            "publisher_url": "https://dl.acm.org/doi/10.1145/3815789.3827960",
+            "links": [
+              {
+                "URL": "https://dl.acm.org/doi/pdf/10.1145/3815789.3827960",
+                "content-type": "unspecified",
+                "content-version": "vor",
+                "intended-application": "similarity-checking"
+              }
+            ]
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 3,
+            "query": "sparse attention multi-user LLM serving request tail latency KV cache"
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "KV cache"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 1,
+          "best_metadata_search_rank": 3
+        }
+      },
+      {
+        "work_id": "https://doi.org/10.52202/085713-2974",
+        "paper_ids": [],
+        "identifiers": [
+          "https://doi.org/10.52202/085713-2974"
+        ],
+        "title": "Hardware-aligned Hierarchical Sparse Attention for Efficient Long-term Memory Access",
+        "authors": [
+          "Xiang Hu",
+          "Jiaqi Leng",
+          "Jun Zhao",
+          "Kewei Tu",
+          "Wei Wu"
+        ],
+        "publication_date": "2025",
+        "versions": [
+          {
+            "provider": "Crossref",
+            "type": "proceedings-article",
+            "version": null,
+            "doi": "10.52202/085713-2974",
+            "date": "2025",
+            "url": "https://doi.org/10.52202/085713-2974",
+            "publisher_url": "http://www.proceedings.com/085713-2974.html",
+            "links": []
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 3,
+            "query": "sparse attention long context online serving hierarchical memory mixed length requests"
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "sparse attention"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 1,
+          "best_metadata_search_rank": 3
+        }
+      },
+      {
+        "work_id": "https://doi.org/10.2139/ssrn.6869438",
+        "paper_ids": [],
+        "identifiers": [
+          "https://doi.org/10.2139/ssrn.6869438"
+        ],
+        "title": "RIS-Kernel: A Model-agnostic Architecture for Long-context LLM Inference via Sparse Attention",
+        "authors": [
+          "Anderson Santos"
+        ],
+        "publication_date": "2026",
+        "versions": [
+          {
+            "provider": "Crossref",
+            "type": "posted-content",
+            "version": null,
+            "doi": "10.2139/ssrn.6869438",
+            "date": "2026",
+            "url": "https://doi.org/10.2139/ssrn.6869438",
+            "publisher_url": "https://www.ssrn.com/abstract=6869438",
+            "links": []
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 4,
+            "query": "sparse attention long context online serving hierarchical memory mixed length requests"
+          }
+        ],
+        "named_focus": false,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [
+          "sparse attention"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 1,
+          "best_metadata_search_rank": 4
+        }
+      },
+      {
+        "work_id": "arxiv:2611.04671",
+        "paper_ids": [
+          "arxiv:2611.04671"
+        ],
+        "identifiers": [
+          "arxiv:2611.04671",
+          "https://doi.org/10.48550/arxiv.2611.04671",
+          "https://openalex.org/W7225251768"
+        ],
+        "title": "LeanSparse: Memory-Efficient Serving for Native Sparse-Attention LLMs",
+        "authors": [
+          "Zaifeng Pan",
+          "Chris Wu",
+          "Xinwei Qiang",
+          "Zhengding Hu",
+          "Zhongkai Yu",
+          "Yufei Ding"
+        ],
+        "publication_date": "2026-11-03",
+        "versions": [
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W7225251768",
+            "url": "https://arxiv.org/abs/2611.04671",
+            "pdf_url": "https://arxiv.org/pdf/2611.04671",
+            "license": "cc-by"
+          },
+          {
+            "provider": "OpenAlex",
+            "version": null,
+            "work_id": "https://openalex.org/W7225251768",
+            "url": "https://doi.org/10.48550/arxiv.2611.04671",
+            "pdf_url": null,
+            "license": "cc-by"
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "named_focus",
+            "date_status": "in_range",
+            "source": "OpenAlex",
+            "input": "arxiv:2611.04671",
+            "id": "https://openalex.org/W7225251768",
+            "resolution": "identifier"
+          }
+        ],
+        "named_focus": true,
+        "independent_keyword_hit": false,
+        "independently_retrieved": false,
+        "matched_terms": [
+          "sparse attention"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 0,
+          "best_metadata_search_rank": null
+        }
+      },
+      {
+        "work_id": "arxiv:2604.26837",
+        "paper_ids": [
+          "arxiv:2604.26837"
+        ],
+        "identifiers": [
+          "arxiv:2604.26837",
+          "https://doi.org/10.48550/arxiv.2604.26837",
+          "https://openalex.org/W7158571394"
+        ],
+        "title": "Unifying Sparse Attention with Hierarchical Memory for Scalable Long-Context LLM Serving",
+        "authors": [
+          "Zihan Zhao",
+          "Baotong Lu",
+          "Shengjie Lin",
+          "Yizou Chen",
+          "Jing Liu",
+          "Yanqi Zhang",
+          "Ziming Miao",
+          "Ming-Chang Yang",
+          "Haiying Shen",
+          "Qi Chen",
+          "Fan Yang"
+        ],
+        "publication_date": "2026-04-29",
+        "versions": [
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W7158571394",
+            "url": "https://arxiv.org/abs/2604.26837",
+            "pdf_url": "https://arxiv.org/pdf/2604.26837",
+            "license": "cc-by"
+          },
+          {
+            "provider": "OpenAlex",
+            "version": null,
+            "work_id": "https://openalex.org/W7158571394",
+            "url": "https://doi.org/10.48550/arxiv.2604.26837",
+            "pdf_url": null,
+            "license": "cc-by"
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "named_focus",
+            "date_status": "in_range",
+            "source": "OpenAlex",
+            "input": "arxiv:2604.26837",
+            "id": "https://openalex.org/W7158571394",
+            "resolution": "identifier"
+          }
+        ],
+        "named_focus": true,
+        "independent_keyword_hit": false,
+        "independently_retrieved": false,
+        "matched_terms": [
+          "sparse attention"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 0,
+          "best_metadata_search_rank": null
+        }
+      },
+      {
+        "work_id": "arxiv:2503.00392",
+        "paper_ids": [
+          "arxiv:2503.00392"
+        ],
+        "identifiers": [
+          "arxiv:2503.00392",
+          "https://doi.org/10.48550/arxiv.2503.00392",
+          "https://openalex.org/W6891877050"
+        ],
+        "title": "Progressive Sparse Attention: Algorithm and System Co-design for Efficient Attention in LLM Serving",
+        "authors": [
+          "Qihui Zhou",
+          "Peiqi Yin",
+          "P. B. Zuo",
+          "James Sheung-Chak Cheng"
+        ],
+        "publication_date": "2025-03-01",
+        "versions": [
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W6891877050",
+            "url": "http://arxiv.org/abs/2503.00392",
+            "pdf_url": "https://arxiv.org/pdf/2503.00392",
+            "license": "cc-by-nc-nd"
+          },
+          {
+            "provider": "OpenAlex",
+            "version": null,
+            "work_id": "https://openalex.org/W6891877050",
+            "url": "https://doi.org/10.48550/arxiv.2503.00392",
+            "pdf_url": null,
+            "license": "cc-by-nc-nd"
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "named_focus",
+            "date_status": "in_range",
+            "source": "OpenAlex",
+            "input": "arxiv:2503.00392",
+            "id": "https://openalex.org/W6891877050",
+            "resolution": "identifier"
+          }
+        ],
+        "named_focus": true,
+        "independent_keyword_hit": false,
+        "independently_retrieved": false,
+        "matched_terms": [
+          "sparse attention"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 0,
+          "best_metadata_search_rank": null
+        }
+      },
+      {
+        "work_id": "arxiv:2502.14866",
+        "paper_ids": [
+          "arxiv:2502.14866"
+        ],
+        "identifiers": [
+          "arxiv:2502.14866",
+          "https://doi.org/10.48550/arxiv.2502.14866",
+          "https://openalex.org/W4407831517"
+        ],
+        "title": "LServe: Efficient Long-sequence LLM Serving with Unified Sparse Attention",
+        "authors": [
+          "Yang Shang",
+          "J.Z. Li D.B. Guo",
+          "Haotian Tang",
+          "Qinghao Hu",
+          "Guangxuan Xiao",
+          "Tang, Jiaming",
+          "Yujun Lin",
+          "Zhijian Liu",
+          "Yao Lu",
+          "Song Han"
+        ],
+        "publication_date": "2025-02-20",
+        "versions": [
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W4407831517",
+            "url": "http://arxiv.org/abs/2502.14866",
+            "pdf_url": "https://arxiv.org/pdf/2502.14866",
+            "license": null
+          },
+          {
+            "provider": "OpenAlex",
+            "version": null,
+            "work_id": "https://openalex.org/W4407831517",
+            "url": "https://doi.org/10.48550/arxiv.2502.14866",
+            "pdf_url": null,
+            "license": null
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "named_focus",
+            "date_status": "in_range",
+            "source": "OpenAlex",
+            "input": "arxiv:2502.14866",
+            "resolution": "prior_report"
+          }
+        ],
+        "named_focus": true,
+        "independent_keyword_hit": false,
+        "independently_retrieved": false,
+        "matched_terms": [
+          "sparse attention"
+        ],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 1,
+          "term_matches": 1,
+          "keyword_channels": 0,
+          "best_metadata_search_rank": null
+        }
+      },
+      {
+        "work_id": "arxiv:2509.12211",
+        "paper_ids": [
+          "arxiv:2509.12211"
+        ],
+        "identifiers": [
+          "arxiv:2509.12211",
+          "https://doi.org/10.1145/3746027.3758181",
+          "https://doi.org/10.48550/arxiv.2509.12211",
+          "https://openalex.org/W4415536372"
+        ],
+        "title": "TinyServe: Query-Aware Cache Selection for Efficient LLM Serving",
+        "authors": [
+          "Dong Liu",
+          "Yanxuan Yu"
+        ],
+        "publication_date": "2025-10-27",
+        "versions": [
+          {
+            "provider": "OpenAlex",
+            "version": "publishedVersion",
+            "work_id": "https://openalex.org/W4415536372",
+            "url": "https://doi.org/10.1145/3746027.3758181",
+            "pdf_url": null,
+            "license": "cc-by"
+          },
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W4415536372",
+            "url": "http://arxiv.org/abs/2509.12211",
+            "pdf_url": "https://arxiv.org/pdf/2509.12211",
+            "license": "cc-by"
+          },
+          {
+            "provider": "OpenAlex",
+            "version": null,
+            "work_id": "https://openalex.org/W4415536372",
+            "url": "https://doi.org/10.48550/arxiv.2509.12211",
+            "pdf_url": null,
+            "license": "cc-by"
+          },
+          {
+            "provider": "Crossref",
+            "type": "proceedings-article",
+            "version": null,
+            "doi": "10.1145/3746027.3758181",
+            "date": "2025-10-27",
+            "url": "https://doi.org/10.1145/3746027.3758181",
+            "publisher_url": "https://dl.acm.org/doi/10.1145/3746027.3758181",
+            "links": [
+              {
+                "URL": "https://dl.acm.org/doi/pdf/10.1145/3746027.3758181",
+                "content-type": "unspecified",
+                "content-version": "vor",
+                "intended-application": "similarity-checking"
+              }
+            ]
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "named_focus",
+            "date_status": "in_range",
+            "source": "OpenAlex",
+            "input": "arxiv:2509.12211",
+            "id": "https://openalex.org/W4415536372",
+            "resolution": "identifier"
+          },
+          {
+            "channel": "openalex_keywords",
+            "date_status": "in_range",
+            "rank": 2,
+            "query": "query-aware KV page selection long context LLM serving retrieval accuracy latency"
+          },
+          {
+            "channel": "crossref_keywords",
+            "date_status": "in_range",
+            "rank": 1,
+            "query": "query-aware KV page selection long context LLM serving retrieval accuracy latency"
+          }
+        ],
+        "named_focus": true,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 0,
+          "term_matches": 0,
+          "keyword_channels": 2,
+          "best_metadata_search_rank": 1
+        }
+      },
+      {
+        "work_id": "arxiv:2406.10774",
+        "paper_ids": [
+          "arxiv:2406.10774"
+        ],
+        "identifiers": [
+          "arxiv:2406.10774",
+          "https://doi.org/10.48550/arxiv.2406.10774",
+          "https://openalex.org/W4399794499"
+        ],
+        "title": "Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference",
+        "authors": [
+          "Tang, Jiaming",
+          "Zhao, Yilong",
+          "Zhu, Kan",
+          "Xiao, Guangxuan",
+          "Kasikci, Baris",
+          "Han, Song"
+        ],
+        "publication_date": "2024-06-16",
+        "versions": [
+          {
+            "provider": "catalog",
+            "version": "v2",
+            "date": "2024-08-26",
+            "url": "https://arxiv.org/abs/2406.10774v2",
+            "pdf_url": "https://arxiv.org/pdf/2406.10774v2"
+          },
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W4399794499",
+            "url": "http://arxiv.org/abs/2406.10774",
+            "pdf_url": "https://arxiv.org/pdf/2406.10774",
+            "license": null
+          },
+          {
+            "provider": "OpenAlex",
+            "version": null,
+            "work_id": "https://openalex.org/W4399794499",
+            "url": "https://doi.org/10.48550/arxiv.2406.10774",
+            "pdf_url": null,
+            "license": null
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "named_focus",
+            "date_status": "in_range",
+            "source": "catalog"
+          },
+          {
+            "channel": "named_focus",
+            "date_status": "in_range",
+            "source": "OpenAlex",
+            "input": "arxiv:2406.10774",
+            "id": "https://openalex.org/W4399794499",
+            "resolution": "identifier"
+          },
+          {
+            "channel": "openalex_keywords",
+            "date_status": "in_range",
+            "rank": 1,
+            "query": "query-aware KV page selection long context LLM serving retrieval accuracy latency"
+          }
+        ],
+        "named_focus": true,
+        "independent_keyword_hit": true,
+        "independently_retrieved": true,
+        "matched_terms": [],
+        "matched_evidence_ids": [],
+        "review_status": "accepted_record_available",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 0,
+          "term_matches": 0,
+          "keyword_channels": 1,
+          "best_metadata_search_rank": 1
+        }
+      },
+      {
+        "work_id": "arxiv:2410.10819",
+        "paper_ids": [
+          "arxiv:2410.10819"
+        ],
+        "identifiers": [
+          "arxiv:2410.10819",
+          "https://doi.org/10.48550/arxiv.2410.10819",
+          "https://openalex.org/W4403571350"
+        ],
+        "title": "DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads",
+        "authors": [
+          "Guangxuan Xiao",
+          "Jiaming Tang",
+          "Jingwei Zuo",
+          "Junxian Guo",
+          "Shang Tian Yang",
+          "Haotian Tang",
+          "Yao Fu",
+          "Song Han"
+        ],
+        "publication_date": "2024-10-14",
+        "versions": [
+          {
+            "provider": "OpenAlex",
+            "version": "publishedVersion",
+            "work_id": "https://openalex.org/W4403571350",
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/5c1ddd2e59df46fd2aa85c833b1b36ed-Abstract-Conference.html",
+            "pdf_url": null,
+            "license": null
+          },
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W4403571350",
+            "url": "http://arxiv.org/abs/2410.10819",
+            "pdf_url": "https://arxiv.org/pdf/2410.10819",
+            "license": null
+          },
+          {
+            "provider": "OpenAlex",
+            "version": null,
+            "work_id": "https://openalex.org/W4403571350",
+            "url": "https://doi.org/10.48550/arxiv.2410.10819",
+            "pdf_url": null,
+            "license": null
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "named_focus",
+            "date_status": "in_range",
+            "source": "OpenAlex",
+            "input": "arxiv:2410.10819",
+            "id": "https://openalex.org/W4403571350",
+            "resolution": "identifier"
+          }
+        ],
+        "named_focus": true,
+        "independent_keyword_hit": false,
+        "independently_retrieved": false,
+        "matched_terms": [],
+        "matched_evidence_ids": [],
+        "review_status": "metadata_only",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 0,
+          "term_matches": 0,
+          "keyword_channels": 0,
+          "best_metadata_search_rank": null
+        }
+      },
+      {
+        "work_id": "arxiv:2309.17453",
+        "paper_ids": [
+          "arxiv:2309.17453"
+        ],
+        "identifiers": [
+          "arxiv:2309.17453",
+          "https://doi.org/10.48550/arxiv.2309.17453",
+          "https://openalex.org/W4387294617"
+        ],
+        "title": "Efficient Streaming Language Models with Attention Sinks",
+        "authors": [
+          "Xiao, Guangxuan",
+          "Tian, Yuandong",
+          "Chen, Beidi",
+          "Han, Song",
+          "Lewis, Mike"
+        ],
+        "publication_date": "2023-09-29",
+        "versions": [
+          {
+            "provider": "catalog",
+            "version": "v4",
+            "date": "2024-04-07",
+            "url": "https://arxiv.org/abs/2309.17453v4",
+            "pdf_url": "https://arxiv.org/pdf/2309.17453v4"
+          },
+          {
+            "provider": "OpenAlex",
+            "version": "publishedVersion",
+            "work_id": "https://openalex.org/W4387294617",
+            "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/5e5fd18f863cbe6d8ae392a93fd271c9-Abstract-Conference.html",
+            "pdf_url": null,
+            "license": null
+          },
+          {
+            "provider": "OpenAlex",
+            "version": "submittedVersion",
+            "work_id": "https://openalex.org/W4387294617",
+            "url": "http://arxiv.org/abs/2309.17453",
+            "pdf_url": "https://arxiv.org/pdf/2309.17453",
+            "license": "cc-by"
+          },
+          {
+            "provider": "OpenAlex",
+            "version": null,
+            "work_id": "https://openalex.org/W4387294617",
+            "url": "https://doi.org/10.48550/arxiv.2309.17453",
+            "pdf_url": null,
+            "license": "cc-by"
+          }
+        ],
+        "discovery": [
+          {
+            "channel": "named_focus",
+            "date_status": "in_range",
+            "source": "catalog"
+          },
+          {
+            "channel": "named_focus",
+            "date_status": "in_range",
+            "source": "OpenAlex",
+            "input": "arxiv:2309.17453",
+            "id": "https://openalex.org/W4387294617",
+            "resolution": "identifier"
+          }
+        ],
+        "named_focus": true,
+        "independent_keyword_hit": false,
+        "independently_retrieved": false,
+        "matched_terms": [],
+        "matched_evidence_ids": [],
+        "review_status": "accepted_record_available",
+        "question_coverage": "requires_question_specific_evidence_review",
+        "priority": {
+          "title_term_matches": 0,
+          "term_matches": 0,
+          "keyword_channels": 0,
+          "best_metadata_search_rank": null
+        }
+      }
+    ],
+    "queries": [
+      {
+        "provider": "local",
+        "channel": "local_screen",
+        "terms": [
+          "sparse attention",
+          "KV cache",
+          "page selection",
+          "KV cache retrieval",
+          "long-context retrieval",
+          "tail latency",
+          "long-context serving"
+        ],
+        "accessed_at": "2026-11-21T14:24:07.291718+00:00",
+        "catalog_size": 100,
+        "accepted_records": 100,
+        "matching_papers_in_window_or_undated": 15,
+        "truncated": false
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "prior_citation_search",
+        "accessed_at": "2026-11-21T14:24:07.994149+00:00",
+        "scope": {
+          "corpus": "OpenAlex default core works",
+          "retrieved_material": "work metadata",
+          "fulltext_downloaded": false,
+          "incoming_filter": "cites:W4407831517",
+          "sort": "cited_by_count:desc",
+          "page_limit": 1,
+          "per_page": 16,
+          "pages_read": 1,
+          "works_scanned": 16,
+          "reported_total": 40,
+          "more_incoming": true,
+          "title_resolution_page_size": 10
+        },
+        "status": "ok",
+        "requests": [
+          {
+            "purpose": "target_by_id",
+            "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2502.14866?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_date%2Cupdated_date%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+            "http_status": 200
+          },
+          {
+            "purpose": "incoming",
+            "url": "https://api.openalex.org/works?filter=cites%3AW4407831517&sort=cited_by_count%3Adesc&per_page=16&cursor=%2A&select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_date%2Cupdated_date%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+            "http_status": 200,
+            "total_reported": 40,
+            "returned": 16
+          }
+        ]
+      },
+      {
+        "provider": "Crossref",
+        "channel": "crossref_keywords",
+        "query": "query-aware KV page selection long context LLM serving retrieval accuracy latency",
+        "url": "https://api.crossref.org/works?query.bibliographic=query-aware+KV+page+selection+long+context+LLM+serving+retrieval+accuracy+latency&filter=until-pub-date%3A2026-11-21%2Cfrom-pub-date%3A2023-01-01&rows=16&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ctype%2CURL%2Crelation%2Clink%2Cresource",
+        "accessed_at": "2026-11-21T14:24:10.588560+00:00",
+        "http_status": 200,
+        "row_limit": 16,
+        "returned": 16,
+        "reported_total": 24269,
+        "truncated": true
+      },
+      {
+        "provider": "Crossref",
+        "channel": "crossref_keywords",
+        "query": "sparse attention multi-user LLM serving request tail latency KV cache",
+        "url": "https://api.crossref.org/works?query.bibliographic=sparse+attention+multi-user+LLM+serving+request+tail+latency+KV+cache&filter=until-pub-date%3A2026-11-21%2Cfrom-pub-date%3A2023-01-01&rows=16&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ctype%2CURL%2Crelation%2Clink%2Cresource",
+        "accessed_at": "2026-11-21T14:24:11.058827+00:00",
+        "http_status": 200,
+        "row_limit": 16,
+        "returned": 16,
+        "reported_total": 28008,
+        "truncated": true
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "openalex_keywords",
+        "query": "sparse attention long context online serving hierarchical memory mixed length requests",
+        "accessed_at": "2026-11-21T14:24:11.281889+00:00",
+        "error": "Skipped after rate limit",
+        "row_limit": 16
+      },
+      {
+        "provider": "Crossref",
+        "channel": "crossref_keywords",
+        "query": "sparse attention long context online serving hierarchical memory mixed length requests",
+        "url": "https://api.crossref.org/works?query.bibliographic=sparse+attention+long+context+online+serving+hierarchical+memory+mixed+length+requests&filter=until-pub-date%3A2026-11-21%2Cfrom-pub-date%3A2023-01-01&rows=16&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ctype%2CURL%2Crelation%2Clink%2Cresource",
+        "accessed_at": "2026-11-21T14:24:11.282169+00:00",
+        "http_status": 200,
+        "row_limit": 16,
+        "returned": 16,
+        "reported_total": 31012,
+        "truncated": true
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "openalex_keywords",
+        "query": "dynamic KV caching multi-turn serving long-context retrieval",
+        "accessed_at": "2026-11-21T14:24:11.568635+00:00",
+        "error": "Skipped after rate limit",
+        "row_limit": 16
+      },
+      {
+        "provider": "Crossref",
+        "channel": "crossref_keywords",
+        "query": "dynamic KV caching multi-turn serving long-context retrieval",
+        "url": "https://api.crossref.org/works?query.bibliographic=dynamic+KV+caching+multi-turn+serving+long-context+retrieval&filter=until-pub-date%3A2026-11-21%2Cfrom-pub-date%3A2023-01-01&rows=16&select=DOI%2Ctitle%2Cauthor%2Cpublished%2Ctype%2CURL%2Crelation%2Clink%2Cresource",
+        "accessed_at": "2026-11-21T14:24:11.568766+00:00",
+        "http_status": 429,
+        "row_limit": 16,
+        "error": "HTTP 429",
+        "retry_after": null
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "named_focus",
+        "accessed_at": "2026-11-21T14:24:07.291718+00:00",
+        "purpose": "r5_focus_by_id",
+        "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2309.17453?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_date%2Cupdated_date%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+        "http_status": 200
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "named_focus",
+        "accessed_at": "2026-11-21T14:24:07.291718+00:00",
+        "purpose": "r5_focus_by_id",
+        "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2410.10819?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_date%2Cupdated_date%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+        "http_status": 200
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "named_focus",
+        "accessed_at": "2026-11-21T14:24:07.291718+00:00",
+        "purpose": "r5_focus_by_id",
+        "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2406.10774?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_date%2Cupdated_date%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+        "http_status": 200
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "named_focus",
+        "accessed_at": "2026-11-21T14:24:07.291718+00:00",
+        "purpose": "r5_focus_by_id",
+        "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2509.12211?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_date%2Cupdated_date%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+        "http_status": 200
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "named_focus",
+        "accessed_at": "2026-11-21T14:24:07.291718+00:00",
+        "purpose": "r5_focus_by_id",
+        "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2604.26837?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_date%2Cupdated_date%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+        "http_status": 200
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "named_focus",
+        "accessed_at": "2026-11-21T14:24:07.291718+00:00",
+        "purpose": "r5_focus_by_id",
+        "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2601.10729?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_date%2Cupdated_date%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+        "http_status": 200
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "named_focus",
+        "accessed_at": "2026-11-21T14:24:07.291718+00:00",
+        "purpose": "r5_focus_by_id",
+        "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2611.04671?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_date%2Cupdated_date%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+        "http_status": 200
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "named_focus",
+        "accessed_at": "2026-11-21T14:24:07.291718+00:00",
+        "purpose": "r5_focus_by_id",
+        "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2503.00392?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_date%2Cupdated_date%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+        "http_status": 200
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "named_focus",
+        "accessed_at": "2026-11-21T14:24:07.291718+00:00",
+        "purpose": "r5_focus_by_id",
+        "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2505.13109?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_date%2Cupdated_date%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+        "http_status": 200
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "openalex_keywords",
+        "accessed_at": "2026-11-21T14:24:10.586709+00:00",
+        "purpose": "r5_keywords",
+        "url": "https://api.openalex.org/works?search=query-aware+KV+page+selection+long+context+LLM+serving+retrieval+accuracy+latency&filter=to_publication_date%3A2026-11-21%2Cfrom_publication_date%3A2023-01-01&per_page=16&select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_date%2Cupdated_date%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+        "http_status": 200,
+        "total_reported": 1044,
+        "returned": 16,
+        "query": "query-aware KV page selection long context LLM serving retrieval accuracy latency",
+        "row_limit": 16,
+        "truncated": true
+      },
+      {
+        "provider": "OpenAlex",
+        "channel": "openalex_keywords",
+        "accessed_at": "2026-11-21T14:24:11.058701+00:00",
+        "purpose": "r5_keywords",
+        "url": "https://api.openalex.org/works?search=sparse+attention+multi-user+LLM+serving+request+tail+latency+KV+cache&filter=to_publication_date%3A2026-11-21%2Cfrom_publication_date%3A2023-01-01&per_page=16&select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_date%2Cupdated_date%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+        "http_status": 429,
+        "error": "HTTP 429",
+        "retry_after": "36",
+        "query": "sparse attention multi-user LLM serving request tail latency KV cache",
+        "row_limit": 16,
+        "truncated": null
+      }
+    ],
+    "gaps": [],
+    "scope": {
+      "terms": [
+        "sparse attention",
+        "KV cache",
+        "page selection",
+        "KV cache retrieval",
+        "long-context retrieval",
+        "tail latency",
+        "long-context serving"
+      ],
+      "keyword_queries": [
+        "query-aware KV page selection long context LLM serving retrieval accuracy latency",
+        "sparse attention multi-user LLM serving request tail latency KV cache",
+        "sparse attention long context online serving hierarchical memory mixed length requests",
+        "dynamic KV caching multi-turn serving long-context retrieval"
+      ],
+      "date_from": "2023-01-01",
+      "date_to": "2026-11-21",
+      "online_requested": true,
+      "rows_per_query": 16,
+      "independent_limit": 16,
+      "accepted_revisions_after_cutoff_excluded": [],
+      "date_basis": "Reported work publication dates; partial dates can overlap the window. Undated leads are flagged. Live indexes are queried at the access time.",
+      "named_focus": [
+        "arxiv:2309.17453",
+        "arxiv:2410.10819",
+        "arxiv:2502.14866",
+        "arxiv:2406.10774",
+        "arxiv:2509.12211",
+        "arxiv:2604.26837",
+        "arxiv:2601.10729",
+        "arxiv:2611.04671",
+        "arxiv:2503.00392",
+        "arxiv:2505.13109"
+      ],
+      "matched_families_before_limit": 91,
+      "returned": 24,
+      "candidate_list_truncated": true,
+      "priority_order": [
+        "title_term_matches",
+        "term_matches",
+        "keyword_channels",
+        "best_metadata_search_rank",
+        "publication_date_desc",
+        "work_id"
+      ],
+      "evidence_basis": "Metadata and accepted record fields screen candidates. Protocol coverage needs direct review."
+    }
+  },
+  "review_files_sha256": {
+    "route-measurements.json": "f1ec8b2cb5e73e055c744330d3016b5082dd03c6897dadbb9137cda297572845",
+    "closest-a.json": "1dfecd1d5aacbd0ad10063c445c78ab5971eaef9b2f837a0a52e8cc7dcac7634",
+    "independent-reading.json": "ef975f64619972b6e70022fe63568a30ff1d71466f6817b25d7c4daf74dab458"
+  },
+  "reviewed_works": [
+    {
+      "paper_id": "arxiv:2309.17453",
+      "title": "Efficient Streaming Language Models with Attention Sinks",
+      "version": "v4",
+      "url": "https://arxiv.org/html/2309.17453v4",
+      "sha256": "6d02f75b566eefce051773fa070ab0416dc9d076eea6a2e418022426aca81c64",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 3.2, rolling cache",
+          "anchor": "S3.SS2",
+          "needle": "four initial tokens",
+          "observation": "StreamingLLM keeps a few initial attention sinks and the most recent KV entries, assigning relative positions within the cache.",
+          "source_url": "https://arxiv.org/html/2309.17453v4#S3.SS2"
+        },
+        {
+          "axis": "workload",
+          "locator": "Appendix C, table 7, StreamEval protocol",
+          "anchor": "A3.T7",
+          "needle": "100 queries",
+          "observation": "Each StreamEval line contains 23 tokens. Accuracy is averaged over 100 samples of 100 queries at specified query–answer distances.",
+          "source_url": "https://arxiv.org/html/2309.17453v4#A3.T7"
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Appendix C, table 7, rows 100 and 200",
+          "anchor": "A3.T7",
+          "needle": "4+4092",
+          "observation": "On Llama-2-7B-32K-Instruct, at 2,300 tokens of separation the 4+2044 cache gives 0% accuracy and 4+4092 gives 61.60%. At 4,600 tokens, 4+4092 gives 0% and 4+8188 gives 62.75%.",
+          "source_url": "https://arxiv.org/html/2309.17453v4#A3.T7"
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 4.1, long-stream language modeling",
+          "anchor": "S4.SS1",
+          "needle": "4 million tokens",
+          "observation": "The four-million-token result measures streaming perplexity with a bounded KV cache. Appendix C tests access to distant answers separately.",
+          "source_url": "https://arxiv.org/html/2309.17453v4#S4.SS1"
+        }
+      ],
+      "remaining": "The distance sweep isolates lost access after eviction. It supplies no paired online request-completion P99 or matched total GPU-memory allocation.",
+      "version_date": "2024-04-07",
+      "verification": "pinned_bytes_and_locators_checked",
+      "discovery_channels": [
+        "named_focus"
+      ],
+      "independently_retrieved": false
+    },
+    {
+      "paper_id": "arxiv:2410.10819",
+      "title": "DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2410.10819v1",
+      "sha256": "d00efe25385468b029becff95af20ef7f4bacfa6bd6f6df6d90c6de167629d66",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 2.3, decoding cache layouts",
+          "anchor": "S2.SS3.SSS0.Px3",
+          "needle": "two KV caches",
+          "observation": "Retrieval heads keep all historical KV entries; streaming heads keep sink and recent entries. An offline head assignment determines the policy at inference.",
+          "source_url": "https://arxiv.org/html/2410.10819v1#S2.SS3.SSS0.Px3"
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 3.2, long-context configurations",
+          "anchor": "S3.SS2",
+          "needle": "same KV cache budget",
+          "observation": "For long-context Llama-3-8B, DuoAttention uses 50% retrieval heads, 64 sink tokens and 256 recent tokens. The comparison matches the compressed methods on KV budget.",
+          "source_url": "https://arxiv.org/html/2410.10819v1#S3.SS2"
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Appendix A.2, table 3, Average and PassageRetrieval-en",
+          "anchor": "A1.T3",
+          "needle": "40.21",
+          "observation": "On Llama-3-8B-Instruct-1048K, full attention, StreamingLLM and DuoAttention score 40.08, 32.26 and 40.21 on LongBench average. Their English passage retrieval scores are 81, 49 and 87. Both compressed columns use a 50% KV budget.",
+          "source_url": "https://arxiv.org/html/2410.10819v1#A1.T3"
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 3.2, NIAH evaluation and figure 6",
+          "anchor": "S3.SS2",
+          "needle": "all sequence depths",
+          "observation": "The authors test needle retrieval by insertion depth and sequence length, reaching 1048K tokens for the context-extended Llama-3-8B model.",
+          "source_url": "https://arxiv.org/html/2410.10819v1#S3.SS2"
+        }
+      ],
+      "remaining": "These task scores and depth tests provide a static-head control. They do not pair mixed-arrival per-request P99 with retrieval outcomes at a common total-device memory cap.",
+      "version_date": "2024-10-14",
+      "verification": "pinned_bytes_and_locators_checked",
+      "discovery_channels": [
+        "named_focus"
+      ],
+      "independently_retrieved": false
+    },
+    {
+      "paper_id": "arxiv:2502.14866",
+      "title": "LServe: Efficient Long-sequence LLM Serving with Unified Sparse Attention",
+      "version": "v2",
+      "url": "https://arxiv.org/html/2502.14866v2",
+      "sha256": "aa9a61a89970f46a0633fb9b6ccfa8a7b90b35d8181bf41c2beb57b94d8d70f9",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 3.3, head classification",
+          "anchor": "S3.SS3.p1",
+          "needle": "sparsity quantile",
+          "observation": "LServe reuses DuoAttention’s calibrated gates to assign retrieval and streaming heads.",
+          "source_url": "https://arxiv.org/html/2502.14866v2#S3.SS3.p1"
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 3.2, two cache layouts",
+          "anchor": "S3.SS2.p2",
+          "needle": "separate KV caches",
+          "observation": "The dense cache stores key statistics for selecting decode pages. A selected-token budget specifies access during attention and leaves total GPU allocation unresolved.",
+          "source_url": "https://arxiv.org/html/2502.14866v2#S3.SS2.p2"
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Section 4.1, table 3, Llama-3-8B RULER",
+          "anchor": "S4.T3",
+          "needle": "LServe-4096",
+          "observation": "At 128K, dense, 4096-token selection and 8192-token selection score 83.8, 81.0 and 81.7 on RULER. At 256K the scores are 79.4, 75.7 and 79.1. These are aggregate benchmark scores.",
+          "source_url": "https://arxiv.org/html/2502.14866v2#S4.T3"
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 4, table 5, sequence-length columns",
+          "anchor": "S4.T5",
+          "needle": "Decoding Latency",
+          "observation": "Table 5 separates measurements into 4K, 8K, 16K, 32K and 64K context lengths. It gives no mixed-arrival trace or joint input/output-length distribution.",
+          "source_url": "https://arxiv.org/html/2502.14866v2#S4.T5"
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 4, table 5, 32K column",
+          "anchor": "S4.T5",
+          "needle": "14.86",
+          "observation": "On Llama-2-7B at 32K, Quest and LServe take 3.61 and 2.32 seconds in prefill; decode latencies are 14.86 and 10.24 ms. Quest is marked out of memory at 64K.",
+          "source_url": "https://arxiv.org/html/2502.14866v2#S4.T5"
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 5.3, page selection overhead",
+          "anchor": "S5.SS3.SSS0.Px1",
+          "needle": "0.24 ms",
+          "observation": "At 128K context with a 4K attention budget, page selection costs 0.24 ms and sparse attention 0.12 ms before amortizing selection over decode steps.",
+          "source_url": "https://arxiv.org/html/2502.14866v2#S5.SS3.SSS0.Px1"
+        }
+      ],
+      "remaining": "The length sweeps and stage timings leave per-request completion P99 on a heterogeneous trace unmeasured in these comparisons.",
+      "version_date": "2025-04-21",
+      "verification": "pinned_bytes_and_locators_checked",
+      "discovery_channels": [
+        "named_focus"
+      ],
+      "independently_retrieved": false
+    },
+    {
+      "paper_id": "arxiv:2406.10774",
+      "title": "Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference",
+      "version": "v2",
+      "url": "https://arxiv.org/html/2406.10774v2",
+      "sha256": "1b3014a9fcf55ee14049c0922711023e7c43737c1848f9b70f965dff7887e8d8",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 3.5, memory accesses",
+          "anchor": "S3.SS5",
+          "needle": "whole KV cache",
+          "observation": "Quest reads per-page key extrema, ranks pages using the current query and computes attention over selected pages. Reduced KV reads can coexist with retained history.",
+          "source_url": "https://arxiv.org/html/2406.10774v2#S3.SS5"
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 4.2.2, passkey placement",
+          "anchor": "S4.SS2.SSS2",
+          "needle": "different depth ratios",
+          "observation": "The experiment places a passkey at varying depths, prefills the passage, then feeds the question token by token. The table aggregates over test placements.",
+          "source_url": "https://arxiv.org/html/2406.10774v2#S4.SS2.SSS2"
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Section 4, table 1, 10K and 100K rows",
+          "anchor": "S4.T1",
+          "needle": "96%",
+          "observation": "At 10K context and 64-token budget, LongChat-7B obtains 99% passkey accuracy with Quest and 1% with StreamingLLM. At 100K and 1024-token budget, Yarn-Llama-2-7B scores 96% and 1%, respectively.",
+          "source_url": "https://arxiv.org/html/2406.10774v2#S4.T1"
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 4.3.2, figure 10",
+          "anchor": "S4.SS3.SSS2",
+          "needle": "average latency",
+          "observation": "At 32K with a 2048-token budget, average single-batch decode time per token improves by 1.74× with FP16 weights or 2.23× with four-bit weights over full-cache FlashInfer. The timing excludes sampling.",
+          "source_url": "https://arxiv.org/html/2406.10774v2#S4.SS3.SSS2"
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 4.3.1, figure 9",
+          "anchor": "S4.F9",
+          "needle": "7.03",
+          "observation": "The isolated self-attention operation speeds up by 7.03× at 32K and 2048-token budget.",
+          "source_url": "https://arxiv.org/html/2406.10774v2#S4.F9"
+        }
+      ],
+      "remaining": "The passkey protocol establishes a dynamic-page versus static-window comparison. Its quality table and separate decode timings cannot yield mixed-request completion P99 or a distance/P99 curve.",
+      "version_date": "2024-08-26",
+      "verification": "pinned_bytes_and_locators_checked",
+      "discovery_channels": [
+        "named_focus",
+        "openalex_keywords"
+      ],
+      "independently_retrieved": true
+    },
+    {
+      "paper_id": "arxiv:2509.12211",
+      "title": "TinyServe: Query-Aware Cache Selection for Efficient LLM Serving",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2509.12211v1",
+      "sha256": "83ac47e96825e7f15f188ddd570796636b6f78f54338d934188da094373bdb56",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 3.5, query-aware page selection",
+          "anchor": "S3.SS5",
+          "needle": "Query-Aware Page Selection",
+          "observation": "TinyServe scores historical KV pages against the current query and selects pages during decoding. The authors implemented the change in vLLM.",
+          "source_url": "https://arxiv.org/html/2509.12211v1#S3.SS5"
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 4.1, experimental setup",
+          "anchor": "S4.SS1",
+          "needle": "2048-8192 tokens",
+          "observation": "The authors report matched token budgets across methods on eight 80 GB A100s. Token budgets describe retained context. Total allocated GPU memory for each policy during the multi-user replay is unspecified.",
+          "source_url": "https://arxiv.org/html/2509.12211v1#S4.SS1"
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 4.4.1, concurrent request simulation",
+          "anchor": "S4.SS4",
+          "needle": "Poisson arrival patterns",
+          "observation": "The simulated workload spans 512 to 2,048 concurrent requests with Poisson arrivals at 50 ms mean spacing. Each request generates 100 to 500 tokens. The input-length distribution for the latency table is unspecified.",
+          "source_url": "https://arxiv.org/html/2509.12211v1#S4.SS4"
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 4.4.1, table 3",
+          "anchor": "S4.SS4",
+          "needle": "request queuing",
+          "observation": "The authors include queueing, session management and generation in request latency. For GPT2-345M at 1,024 concurrent requests the reported P99 is 89.3 ms for TinyServe and 128.7 ms for vLLM. The table also covers TGI and TensorRT-LLM.",
+          "source_url": "https://arxiv.org/html/2509.12211v1#S4.SS4"
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Section 4.7, table 4, Qasper rows",
+          "anchor": "S4.T4",
+          "needle": "Qasper",
+          "observation": "At 6K chunked input and 2K decode, GPT2-345M Qasper scores are 51.9 for TinyServe, 49.1 for StreamingLLM and 52.4 for FullCache. This task-level table reports accuracy and latency separately from the multi-user P99 table.",
+          "source_url": "https://arxiv.org/html/2509.12211v1#S4.T4"
+        }
+      ],
+      "remaining": "TinyServe already compares dynamic, static and full KV policies and reports request P99 in the same paper. Table 3 does not include the static policy or retrieval scores. Table 4 does not identify the same replay requests or bucket retrieval by distance. The joint trade-off at an enforced common total GPU-memory cap remains unresolved.",
+      "version_date": "2025-08-28",
+      "verification": "pinned_bytes_and_locators_checked",
+      "discovery_channels": [
+        "crossref_keywords",
+        "named_focus",
+        "openalex_keywords"
+      ],
+      "independently_retrieved": true
+    },
+    {
+      "paper_id": "arxiv:2604.26837",
+      "title": "Unifying Sparse Attention with Hierarchical Memory for Scalable Long-Context LLM Serving",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2604.26837v1",
+      "sha256": "52e56ff48a9e3e7fa6d03a82891763b54401d37764dc6b2b20b8a1fb66b41228",
+      "findings": [
+        {
+          "axis": "memory",
+          "locator": "Section 5.3, buffer elasticity",
+          "anchor": "S5.SS3",
+          "needle": "buffer elasticity",
+          "observation": "SPIN resizes each request’s GPU buffer with system load and caches selected pages per head. GPU capacity and the active retrieval-token budget are separate quantities.",
+          "source_url": "https://arxiv.org/html/2604.26837v1#S5.SS3"
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 6.1, workload description and table 2",
+          "anchor": "S6.SS1",
+          "needle": "Poisson process",
+          "observation": "Online requests arrive at varying Poisson rates. LongBench-v2 input lengths span 32K to 120K and output lengths span 500 to 15K tokens. The paper also runs LongGenBench.",
+          "source_url": "https://arxiv.org/html/2604.26837v1#S6.SS1"
+        },
+        {
+          "axis": "intervention",
+          "locator": "Section 6.1, baselines and table 3",
+          "anchor": "S6.SS1",
+          "needle": "online request arrivals",
+          "observation": "Online experiments compare dynamic sparse variants with full-attention vLLM and vLLM-Offload. The authors exclude LServe online because its scheduler cannot admit arriving requests. ShadowKV and RetroInfer use retrieval budgets proportional to context length; SeerAttention uses 2K tokens.",
+          "source_url": "https://arxiv.org/html/2604.26837v1#S6.SS1"
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 6.2, figure 10",
+          "anchor": "S6.F10",
+          "needle": "Average TTFT and TPOT",
+          "observation": "Figure 10 measures mean TTFT and mean TPOT for Qwen3-14B on one A100 as LongBench-v2 request rate varies. Figures 7 and 8 in the same section report output-token throughput.",
+          "source_url": "https://arxiv.org/html/2604.26837v1#S6.F10"
+        }
+      ],
+      "remaining": "The online results already cover variable lengths, dense controls and dynamic sparse execution under GPU-memory pressure. The cited experiments provide no distance-stratified retrieval score paired with request-completion P99 on that trace.",
+      "version_date": "2026-04-29",
+      "verification": "pinned_bytes_and_locators_checked",
+      "discovery_channels": [
+        "named_focus"
+      ],
+      "independently_retrieved": false
+    },
+    {
+      "paper_id": "arxiv:2611.04671",
+      "title": "LeanSparse: Memory-Efficient Serving for Native Sparse-Attention LLMs",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2611.04671v1",
+      "sha256": "fcb95f2fbbbde70d4ed2e2ae459fa007500356c7f3df83c141abf496d87d563f",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 5, coarse-to-fine decode indexing",
+          "anchor": "S5",
+          "needle": "indexer keys",
+          "observation": "The decoder searches compressed indexer keys over full history, fetches original keys for candidate refinement, and applies attention at the selected positions. This changes the indexer of a model trained for sparse attention.",
+          "source_url": "https://arxiv.org/html/2611.04671v1#S5"
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 6.1, experimental setup",
+          "anchor": "S6.SS1",
+          "needle": "four NVIDIA H100",
+          "observation": "DeepSeek-V4-Flash runs on four H100s. LeanSparse uses 4K indexer-key slots and 2K KV entries per request per CSA layer. ECHO uses a shared 256K-entry pool per layer plus 512-entry request buffers.",
+          "source_url": "https://arxiv.org/html/2611.04671v1#S6.SS1"
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 6.2, multi-turn workload",
+          "anchor": "S6.SS2",
+          "needle": "120 per minute",
+          "observation": "The authors replay 128 Open-SWE sessions with Poisson arrivals and recorded prompt and output lengths. Calls run sequentially within each session; the replay enables prefix caching and mixes prefill and decode.",
+          "source_url": "https://arxiv.org/html/2611.04671v1#S6.SS2"
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 6.2, figure 10 and results",
+          "anchor": "S6.SS2",
+          "needle": "28.19",
+          "observation": "Versus ECHO, P95 TTFT falls from 28.19 to 1.74 s while median TPOT rises from 66.4 to 81.7 ms. Median completion time for an entire session including tool waits drops 17.7%.",
+          "source_url": "https://arxiv.org/html/2611.04671v1#S6.SS2"
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Section 6.4, table 1 and accuracy protocol",
+          "anchor": "S6.SS4",
+          "needle": "150 prompts",
+          "observation": "An independent evaluation covers 150 multi-key NIAH prompts at 32K, 128K and 200K tokens. Recovered-needle percentages are 100 for SGLang, 96 for HiSparse and 100 for LeanSparse. The quality evaluation caps concurrency at 64; the serving replay allows 128 active requests.",
+          "source_url": "https://arxiv.org/html/2611.04671v1#S6.SS4"
+        }
+      ],
+      "remaining": "Remote-needle recovery and mixed online replay have already been demonstrated in one study. The NIAH and replay prompts differ. The serving results use startup and session metrics, and the controls concern native sparse attention rather than a static-head versus dense comparison at paired request P99.",
+      "version_date": "2026-11-03",
+      "verification": "pinned_bytes_and_locators_checked",
+      "discovery_channels": [
+        "named_focus"
+      ],
+      "independently_retrieved": false
+    },
+    {
+      "paper_id": "arxiv:2601.10729",
+      "title": "OrbitFlow: SLO-Aware Long-Context LLM Serving with Fine-Grained KV Cache Reconfiguration",
+      "version": "v2",
+      "url": "https://arxiv.org/html/2601.10729v2",
+      "sha256": "9bd779026cc1f7d8e726d61c1c9c71f2c4ceb2ab9a9f6c750cb3b8fe6e859054",
+      "findings": [
+        {
+          "axis": "memory",
+          "locator": "Section 5.1, models and hardware",
+          "anchor": "S5.SS1",
+          "needle": "384GB",
+          "observation": "The default LLaMA3-8B testbed uses one 24 GB RTX A5000 and 384 GB of host RAM. The authors estimate about 2 GB of GPU memory remains for KV after weights and runtime costs.",
+          "source_url": "https://arxiv.org/html/2601.10729v2#S5.SS1"
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 5.1, workloads",
+          "anchor": "S5.SS1",
+          "needle": "Poisson arrivals",
+          "observation": "Synthetic ShareGPT traces mix short and long inputs and outputs. The default batch has four requests and a 32K-token total sequence-length limit.",
+          "source_url": "https://arxiv.org/html/2601.10729v2#S5.SS1"
+        },
+        {
+          "axis": "intervention",
+          "locator": "Section 5.1, baselines",
+          "anchor": "S5.SS1",
+          "needle": "static placements",
+          "observation": "The control changes KV placement across memory tiers. Comparators range from static placement to adaptive offload distance and reconfiguration at batch boundaries or iterations.",
+          "source_url": "https://arxiv.org/html/2601.10729v2#S5.SS1"
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 5.2, figures 8c and 9a-b",
+          "anchor": "S5.SS2",
+          "needle": "65% lower P99 TBT",
+          "observation": "At SLO scale 1.5 the authors report 65% lower P99 TBT and 64% lower P99 TPOT than DeepSpeed-Inference. The reported E2E request latency rises 12–21% against adaptive baselines as pause/resume defers longer requests. Section 5.1 describes request completion time as an average.",
+          "source_url": "https://arxiv.org/html/2601.10729v2#S5.SS2"
+        }
+      ],
+      "remaining": "This study shows how a token-level tail improvement can coexist with slower request completion on mixed inputs. It varies offload placement, not attention-page eligibility. The cited results do not report request-completion P99 paired with remote retrieval quality.",
+      "version_date": "2026-03-02",
+      "verification": "pinned_bytes_and_locators_checked",
+      "discovery_channels": [
+        "crossref_keywords",
+        "named_focus",
+        "openalex_keywords"
+      ],
+      "independently_retrieved": true
+    },
+    {
+      "paper_id": "arxiv:2505.13109",
+      "title": "FreeKV: Boosting KV Cache Retrieval for Efficient LLM Inference",
+      "version": "v5",
+      "version_date": "2026-03-09",
+      "url": "https://arxiv.org/html/2505.13109v5",
+      "sha256": "dc15104847e991a1682081c8ec786fdfae9c707e538bb785cc31e62a71160ecc",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 3.2, group-consistent selection",
+          "anchor": "S3.SS2",
+          "needle": "FreeKV adopts page-wise selection",
+          "observation": "FreeKV scores historical pages using the query and pooled keys. It speculatively reuses the previous decode step’s pages, and all query heads sharing a KV head select a consistent group of pages.",
+          "source_url": "https://arxiv.org/html/2505.13109v5#S3.SS2"
+        },
+        {
+          "axis": "intervention",
+          "locator": "Section 3.3, head-wise correction",
+          "anchor": "S3.SS3",
+          "needle": "cosine similarity of query vectors",
+          "observation": "Changes between consecutive queries trigger page reselection and recall for selected KV heads. This provides a tested alternative to selecting fresh pages throughout every decode step.",
+          "source_url": "https://arxiv.org/html/2505.13109v5#S3.SS3"
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 5.3, efficiency setup and exclusions",
+          "anchor": "S5.SS3",
+          "needle": "Nvidia A100 40GB GPU",
+          "observation": "The efficiency runs use an A100 with 40 GB and CPU offloading over PCIe. Quest is excluded from the speed comparison because some larger settings exhaust GPU memory. The reported hardware size does not establish equal measured peak device allocations across all arms.",
+          "source_url": "https://arxiv.org/html/2505.13109v5#S5.SS3"
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Section 5.1, table 2, Llama-3.1-8B-Instruct rows",
+          "anchor": "S5.T2",
+          "needle": "LongBench v2",
+          "observation": "FreeKV and full KV both score 29.22 overall on LongBench v2 for Llama-3.1-8B-Instruct. The length breakdown describes task inputs. These rows do not separate key position or retrieval distance.",
+          "source_url": "https://arxiv.org/html/2505.13109v5#S5.T2"
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 5.3, two efficiency scenarios",
+          "anchor": "S5.SS3",
+          "needle": "32K input, 512 output",
+          "observation": "The two input/output profiles are 32K/512 tokens and 600/16K tokens. Timing these profiles separately does not specify a shared mixed-length arrival trace.",
+          "source_url": "https://arxiv.org/html/2505.13109v5#S5.SS3"
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 5.3, figure 7 and end-to-end latency discussion",
+          "anchor": "S5.SS3",
+          "needle": "End-to-end latency",
+          "observation": "Figure 7 reports end-to-end latency and speedups by model, batch size and length scenario. The section supplies no arrival-to-completion request P99 for a replay carrying the evaluated accuracy items.",
+          "source_url": "https://arxiv.org/html/2505.13109v5#S5.SS3"
+        }
+      ],
+      "remaining": "FreeKV already combines adaptive KV page recall, quality tests and end-to-end latency comparisons. The cited experiments leave the selector-only trade-off unresolved for matched mixed arrivals, equal whole-device allocation, distance-binned key recovery and request P99 on the same observations.",
+      "verification": "pinned_bytes_and_locators_checked",
+      "discovery_channels": [
+        "named_focus",
+        "openalex_keywords"
+      ],
+      "independently_retrieved": true
+    },
+    {
+      "paper_id": "arxiv:2503.00392",
+      "title": "Progressive Sparse Attention: Algorithm and System Co-design for Efficient Attention in LLM Serving",
+      "version": "v1",
+      "version_date": "2025-03-01",
+      "url": "https://arxiv.org/html/2503.00392v1",
+      "sha256": "3771f186eec0a87e4a02da2b80234b7855535946494109d8d9c390c8dba81b37",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 3.2, algorithm 1",
+          "anchor": "S3.SS2",
+          "needle": "threshold-based KV block selection",
+          "observation": "PSA ranks past KV blocks against the current decoding query and stops attention progressively when the estimated accumulated attention reaches a threshold. The effective budget can vary by layer and query token.",
+          "source_url": "https://arxiv.org/html/2503.00392v1#S3.SS2"
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 5.1, testbed",
+          "anchor": "S5.SS1",
+          "needle": "40 GB HBM",
+          "observation": "The tests share a 40 GB A100 and 128 GB of host DRAM. Figure 5 compares KV used during attention at a target accuracy. These quantities do not establish measured whole-device peak bytes per tested policy.",
+          "source_url": "https://arxiv.org/html/2503.00392v1#S5.SS1"
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 5.1, workload and arrival generation",
+          "anchor": "S5.SS1",
+          "needle": "Poisson distribution",
+          "observation": "The efficiency trace combines requests from eight LongBench datasets, using synthetic Poisson arrival times. Accuracy is evaluated separately by dataset. The passage gives no paired retrieval outcomes and completion latencies for individual replay requests.",
+          "source_url": "https://arxiv.org/html/2503.00392v1#S5.SS1"
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Section 5.2, figure 5 and average request accuracy",
+          "anchor": "S5.SS2",
+          "needle": "average request accuracy",
+          "observation": "The KV comparison tunes configurations to a 98% average request accuracy target relative to full-cache attention. This average does not give distant-key recovery in position or distance bins.",
+          "source_url": "https://arxiv.org/html/2503.00392v1#S5.SS2"
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 5.2, capacity evaluation and figure 6",
+          "anchor": "S5.SS2",
+          "needle": "P99 TBT latency",
+          "observation": "Figure 6 reports service capacity under time-between-tokens P99 thresholds. For Llama-3.1-8B the thresholds are 100 and 500 ms. The queueing condition uses median scheduling delay; neither quantity is an arrival-to-completion request P99.",
+          "source_url": "https://arxiv.org/html/2503.00392v1#S5.SS2"
+        }
+      ],
+      "remaining": "PSA brings adaptive historical-block selection into a multi-dataset arrival trace and reports token-tail-constrained capacity. Its quality aggregation and token-tail metric leave recovery by key distance and request-completion P99 unpaired. The comparison also changes execution and memory management alongside selection.",
+      "verification": "pinned_bytes_and_locators_checked",
+      "discovery_channels": [
+        "named_focus"
+      ],
+      "independently_retrieved": false
+    }
+  ],
+  "review_gaps": [],
+  "candidates_without_question_reading": [
+    "https://doi.org/10.1145/3799682.3841041",
+    "https://doi.org/10.21203/rs.3.rs-10952127/v1",
+    "arxiv:2512.15550",
+    "https://doi.org/10.1145/3770743.3804140",
+    "arxiv:2602.03560",
+    "arxiv:2502.00299",
+    "arxiv:2406.02069",
+    "https://doi.org/10.5220/0015138800004103",
+    "https://doi.org/10.21203/rs.3.rs-11124879/v1",
+    "https://doi.org/10.5220/0014920900004039",
+    "https://doi.org/10.1145/3797905.3800528",
+    "https://doi.org/10.1145/3815789.3827960",
+    "https://doi.org/10.52202/085713-2974",
+    "https://doi.org/10.2139/ssrn.6869438"
+  ],
+  "scope_note": "Only the listed source readings support claims about what was measured. Unreviewed candidates and unavailable searches leave coverage open."
+}

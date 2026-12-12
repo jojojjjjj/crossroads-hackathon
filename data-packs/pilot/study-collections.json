@@ -1,0 +1,9 @@
+{
+  "collections": [
+    {
+      "protocol": "r4-r5/fixed-memory.json",
+      "bibliography": "r4-r5/r5-before-followup.json",
+      "followup": "r4-r5/followup.json"
+    }
+  ]
+}

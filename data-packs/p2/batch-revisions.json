@@ -1,0 +1,30 @@
+[
+  {
+    "old_path": "superseded/batch-004.json.gz",
+    "new_path": "snapshots/batch-004.json.gz",
+    "old_sha256": "d61b6bd11d5cae57f02d33396140a360afe8755cf6579c192b0105ca11c1620b",
+    "new_sha256": "477c01827724d52b28eb8fa50fed157ee8f19b1f265af450391c5450de1e0f3f",
+    "removed": [
+      {
+        "id": "https://openalex.org/W4414695225",
+        "title": "A Random Matrix Theory Perspective on the Learning Dynamics of Multi-head Latent Attention",
+        "reason": "Pure training dynamics; no inference method or deployment context."
+      },
+      {
+        "id": "https://openalex.org/W7214085101",
+        "title": "Graph Masked Autoencoder With Multi-Head Latent Attention Mechanism for Gene Regulatory Link Prediction",
+        "reason": "Gene-regulatory graph prediction outside LLM inference."
+      }
+    ],
+    "added": [
+      {
+        "id": "https://openalex.org/W4388979610",
+        "title": "RoFormer: Enhanced transformer with Rotary Position Embedding"
+      },
+      {
+        "id": "https://openalex.org/W4416236328",
+        "title": "DoPE: Denoising Rotary Position Embedding"
+      }
+    ]
+  }
+]

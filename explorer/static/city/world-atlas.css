@@ -1,0 +1,64 @@
+.world-atlas {display:grid;grid-template-columns:clamp(166px,14.45vw,278px) minmax(0,1fr);height:100%;min-height:0;background:#f5ebd9;color:#2b281d}
+.atlas-directory {position:relative;display:flex;min-height:0;flex-direction:column;padding:clamp(24px,3.5vh,48px) clamp(15px,1.3vw,26px) 12px;border-right:1px solid #c9bca5;background:linear-gradient(115deg,#faf4e7,#f4e8d8 71%,#f9f1e4);z-index:2}
+.atlas-directory h2 {margin:0;padding:0 0 clamp(13px,1.5vh,20px);font:500 clamp(19px,1.72vw,32px)/1.13 var(--serif);letter-spacing:-.025em;border-bottom:1px solid #cdbca3}
+.atlas-areas {overflow:auto;min-height:0;scrollbar-width:thin}
+.atlas-area {display:flex;align-items:center;gap:clamp(8px,1vw,17px);text-align:left;width:100%;padding:clamp(13px,1.65vh,22px) 2px;border:0;border-bottom:1px solid #d6c8b1;background:transparent;color:inherit;min-height:clamp(53px,7.65vh,84px);font:500 clamp(16px,1.32vw,25px)/1.13 var(--serif)}
+.atlas-area:hover,.atlas-area.is-lit {color:#724917;background:#fff9ed66}
+.atlas-area:focus-visible {outline-offset:-2px}
+.atlas-area-name {min-width:0}
+.atlas-area-name small {display:block;font:11px/1.45 var(--sans);margin-top:3px;color:#6c6253}
+.atlas-leaves {width:clamp(16px,1.6vw,26px);height:17px;position:relative;flex:none}
+.atlas-leaves::before,.atlas-leaves::after {content:"";position:absolute;width:63%;height:46%;border-radius:80% 3% 80% 3%;background:#9c9d72;transform:rotate(-24deg)}
+.atlas-leaves::before {top:35%;left:0}.atlas-leaves::after {top:23%;right:0;transform:rotate(12deg);opacity:.82}
+.atlas-footnote {margin:auto 0 0;padding-top:12px;border-top:1px solid #cdbca3;font:clamp(11px,.86vw,14px)/1.4 var(--serif);color:#625846}
+.atlas-filter,.atlas-sheet-switch {margin:8px 0;font:13px var(--sans);border:1px solid #c1b39a;background:#fff8ea;padding:6px;min-width:0}
+.atlas-empty {font:15px var(--serif)}
+.world-scape {isolation:isolate;position:relative;overflow:hidden;min-width:0;background:#ebe1c6;touch-action:none;user-select:none;cursor:grab}
+.world-scape:focus-visible {outline-offset:-3px}
+.world-scape.is-panning,.world-scape.is-panning * {cursor:grabbing!important}
+.atlas-sheet {position:absolute;left:0;top:0;transform-origin:0 0}
+.atlas-art,.atlas-geography,.atlas-captions {position:absolute;inset:0;width:100%;height:100%}
+.atlas-art {pointer-events:none}
+.atlas-geography,.atlas-captions {pointer-events:none}
+.atlas-hotspot {pointer-events:all;cursor:pointer;fill:transparent;stroke:transparent;stroke-width:1.4px;vector-effect:non-scaling-stroke}
+.atlas-hotspot.is-lit {fill:#fff4bd10;stroke:#feefc386}
+.atlas-stem,.atlas-stem-outline {fill:none;stroke:#95642f;stroke-width:1.55;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.atlas-stem-outline {stroke:#fff2ce;stroke-width:3.6}
+.atlas-pin {fill:#a7743f;stroke:#fff0c9;stroke-width:1.1;vector-effect:non-scaling-stroke}
+.atlas-heading {pointer-events:none;position:absolute;z-index:1;top:clamp(14px,2.4vh,31px);left:clamp(17px,2vw,39px);margin:0;font:550 clamp(25px,2.25vw,46px)/1.14 var(--serif);letter-spacing:-.025em;color:#312c22;text-shadow:0 1px 5px #fff6de}
+.atlas-heading::before {content:"";position:absolute;z-index:-1;inset:-35px -24px -17px -55px;background:radial-gradient(ellipse at 30% 42%,#fcf0dbf9 16%,#f8edd8db 46%,#f6e9d100 74%)}
+.atlas-heading::after {content:"";display:block;width:clamp(50px,4.2vw,78px);border-bottom:3px solid #9c622a;margin-top:5px}
+.atlas-label {position:absolute;transform:translate(-50%,-50%);pointer-events:auto;--edge:9px;--tag-shape:polygon(var(--edge) 0,calc(100% - var(--edge)) 0,100% 22%,100% 78%,calc(100% - var(--edge)) 100%,var(--edge) 100%,0 78%,0 22%);clip-path:var(--tag-shape);isolation:isolate;padding:clamp(3px,.32vw,7px) clamp(10px,1.05vw,21px);max-width:min(var(--label-width,18em),27vw);border:0;background:#a78659;color:#302616;font:500 clamp(15px,1.32vw,25px)/1.05 var(--serif);letter-spacing:-.012em;text-align:center;user-select:none}
+.atlas-label::before {content:"";position:absolute;z-index:-1;inset:1px;background:linear-gradient(100deg,#f7ebcfeF,#faf1d9 58%,#f3e3c2);clip-path:var(--tag-shape)}
+.atlas-label.is-lit,.atlas-label:focus-visible {background:#744724;color:#6b3e14}
+.atlas-label.is-lit::before,.atlas-label:focus-visible::before {background:#fff5d9}
+.atlas-dock {position:absolute;z-index:2;bottom:clamp(12px,1.7vh,24px);right:clamp(12px,1.1vw,22px);display:flex;gap:8px;align-items:stretch}
+.atlas-inset {display:grid;place-items:center;width:clamp(106px,10vw,165px);align-self:end;padding:4px;border:1px solid #b69f7f;border-radius:4px;background:#f7ebd5df;box-shadow:0 1px 6px #48321c38}
+.atlas-miniature {width:100%;position:relative;display:block;overflow:hidden}
+.atlas-miniature img {display:block;width:100%;height:100%;opacity:.8}
+.atlas-inset-frame {position:absolute;pointer-events:none;border:1px solid #98591a;box-shadow:inset 0 0 0 1px #ffe7b78a}
+.atlas-zoom-tools {display:flex;flex-direction:column;justify-content:space-between;gap:3px}
+.atlas-zoom-tools button {min-width:30px;flex:1;border:1px solid #b4a184;border-radius:4px;background:#f9efdef2;color:#473a2a;font:17px/1 var(--sans);padding:1px 5px}
+.atlas-zoom-tools .atlas-fit {font:600 12px/1.1 var(--serif)}
+.atlas-zoom-tools button:disabled {color:#8b8069}
+
+.atlas-unavailable {position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:10px;background:#f1e8d5;color:#574831}
+.atlas-unavailable p {max-width:36ch;line-height:1.5;text-align:center}
+.atlas-dock[hidden],.atlas-sheet[hidden],.atlas-unavailable[hidden] {display:none}
+
+.atlas-hotspot.atlas-located-region {fill:#f5cf6b29;stroke:#945a23;stroke-width:2.2;stroke-dasharray:6 3}
+.atlas-label[aria-current=location] {background:#fff1d2;color:#fff9ec}
+.atlas-label[aria-current=location]::before {background:#87482c}
+.atlas-location-pin {position:absolute;width:24px;height:32px;transform:translate(-50%,-97%);pointer-events:none;filter:drop-shadow(0 1px 2px #51382666)}
+.atlas-area[aria-current=location] {background:#eadcc0;box-shadow:inset 2px 0 #916131}
+
+.atlas-sheet[data-sheet=crossroads-atlas-cross-disciplinary] .atlas-label {
+  width:max-content; max-width:22%; font-size:clamp(10px,1.35vw,23px); text-wrap:balance;
+}
+.world-atlas:has([data-sheet=crossroads-atlas-cross-disciplinary]) {
+  grid-template-columns:clamp(190px,17.25vw,290px) minmax(0,1fr);
+}
+.world-atlas:has([data-sheet=crossroads-atlas-cross-disciplinary]) .atlas-area {
+  min-height:clamp(48px,7.15vh,76px); padding-block:clamp(6px,.85vh,10px);
+  font-size:clamp(15px,1.2vw,21px); overflow-wrap:anywhere;
+}

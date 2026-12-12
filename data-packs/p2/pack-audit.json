@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "version": "0.2.0-rc.1",
+  "cutoff": "2026-11-21",
+  "base_sha256": "864599e7c759fc4657b887a874c24ddd9f722d28f81ab3720d125eeee00eaaa6",
+  "candidate_sha256": "2ed20a4e14b067007f2cf0b28193a779f971ea1c4997987c119327c98f8736fc",
+  "candidate_bytes": 3470320,
+  "counts": {
+    "catalog_papers": 1000,
+    "added_catalog_papers": 898,
+    "distinct_doi_arxiv_work_aliases": 3017,
+    "directed_citations": 31978,
+    "edition_observations": 32077,
+    "citing_catalog_papers": 982,
+    "catalog_to_catalog": 8025,
+    "catalog_to_external": 23953,
+    "external_target_stubs": 9157,
+    "reviewed_papers": 102,
+    "methods": 114,
+    "evidence": 341,
+    "reviewed_method_relations": 51,
+    "inherited_documents": 102,
+    "review_receipts": 102,
+    "witnesses_sha256": "a554f380be5449d129ac7f214547b7ec451b672a88c580839a8922befb6122f3",
+    "inherited_prior_work_entries": 24,
+    "method_assertions_and_endpoints_sha256": "e519aafb1a9de5d91daae59b6ea63cc5c7e3da4199fe08e5c7cea6d8c46f417e"
+  },
+  "branches": {
+    "KV缓存与复用": {
+      "catalog": 219,
+      "added": 192
+    },
+    "共同基础": {
+      "catalog": 132,
+      "added": 124
+    },
+    "在线服务调度": {
+      "catalog": 212,
+      "added": 187
+    },
+    "投机解码": {
+      "catalog": 215,
+      "added": 189
+    },
+    "注意力内核": {
+      "catalog": 100,
+      "added": 89
+    },
+    "评估与负载": {
+      "catalog": 122,
+      "added": 117
+    }
+  },
+  "selected_batches": [
+    {
+      "file": "batch-001.json.gz",
+      "sha256": "80269b7ed93336a828901ab19ced9b0eab284a6765786c588d8af3ae1448bcb4",
+      "works": 150,
+      "selection": {
+        "ruleset": "p2-inference-titles-v3",
+        "batch": 1,
+        "candidate_type": "title-screened catalog metadata"
+      },
+      "retrieved_at": "2026-11-21T22:29:03+00:00"
+    },
+    {
+      "file": "batch-002.json.gz",
+      "sha256": "9619bc8c01dbb6019aa100d879293ee8cf308f783def8c487c4b16941b78c807",
+      "works": 150,
+      "selection": {
+        "ruleset": "p2-inference-titles-v3",
+        "batch": 2,
+        "candidate_type": "title-screened catalog metadata"
+      },
+      "retrieved_at": "2026-11-21T22:29:05+00:00"
+    },
+    {
+      "file": "batch-003.json.gz",
+      "sha256": "43d111cdc49aca0b3fd214ffaee0474ca4a6b616b59f393659676b76235c7b56",
+      "works": 150,
+      "selection": {
+        "ruleset": "p2-inference-titles-v3",
+        "batch": 3,
+        "candidate_type": "title-screened catalog metadata"
+      },
+      "retrieved_at": "2026-11-21T22:29:07+00:00"
+    },
+    {
+      "file": "batch-004.json.gz",
+      "sha256": "477c01827724d52b28eb8fa50fed157ee8f19b1f265af450391c5450de1e0f3f",
+      "works": 150,
+      "selection": {
+        "ruleset": "p2-inference-titles-v3",
+        "batch": 4,
+        "candidate_type": "title-screened catalog metadata",
+        "allocation": "query order"
+      },
+      "retrieved_at": "2026-11-21T22:33:12+00:00"
+    },
+    {
+      "file": "batch-005.json.gz",
+      "sha256": "81fd5c164e3a856880f1fb651534cb211e0289d187508d6f04f53cdeb6d043d4",
+      "works": 150,
+      "selection": {
+        "ruleset": "p2-inference-titles-v3",
+        "batch": 5,
+        "candidate_type": "title-screened catalog metadata",
+        "allocation": "least-filled branches, seed citations, then query order"
+      },
+      "retrieved_at": "2026-11-21T22:33:12+00:00"
+    },
+    {
+      "file": "batch-006.json.gz",
+      "sha256": "66bed05649f0031f2d200ccaf16d7eb9cec7e5c52d3020203bbd97d7758eb0fe",
+      "works": 150,
+      "selection": {
+        "ruleset": "p2-inference-titles-v3",
+        "batch": 6,
+        "candidate_type": "title-screened catalog metadata",
+        "allocation": "least-filled branches, seed citations, then query order"
+      },
+      "retrieved_at": "2026-11-21T22:31:32+00:00"
+    },
+    {
+      "file": "batch-007.json.gz",
+      "sha256": "b85fdd2dfa60e72ecc251335f6eedf3b50ca94f80a1a7e32aef2a02d1e3331ef",
+      "works": 29,
+      "selection": {
+        "ruleset": "p2-inference-titles-v3",
+        "batch": 7,
+        "candidate_type": "title-screened catalog metadata",
+        "allocation": "ordered, individually title-screened seed-citing shortlist",
+        "priority_list": "batch-007-priorities.json",
+        "priority_sha256": "60ff2c542b4a2cc8418363ca0ab5f582e59c3e43a4b9ec7c0ac808fa66d10256"
+      },
+      "retrieved_at": "2026-11-21T22:31:32+00:00"
+    },
+    {
+      "file": "seed-aliases.json.gz",
+      "sha256": "028633ef5f5f28e946a2a3f70b6af03144575d10d6b087d598f8890ccd21fb99",
+      "works": 99,
+      "selection": {
+        "kind": "reviewed seed identity reconciliation",
+        "base_papers": 102
+      },
+      "retrieved_at": "2026-11-21T22:35:46.403211+00:00"
+    }
+  ],
+  "package_only_lookup": {
+    "paper_id": "arxiv:2312.15234",
+    "title": "Towards Efficient Generative Large Language Model Serving: A Survey from Algorithms to Systems",
+    "source_url": "https://openalex.org/W4412915583",
+    "review_status": "catalog_only",
+    "outgoing_citations_to_reviewed_papers": 37
+  },
+  "scope": "Published P2 candidate and its selected acquisition snapshots."
+}

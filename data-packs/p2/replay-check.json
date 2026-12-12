@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "description": "Local fault injection on copies of frozen batches 001 and 002. Batch 002 failed after 149 valid rows in a single transaction. The original snapshots were restored for replay.",
+  "checksum_failure": "Incomplete batch or checksum mismatch: snapshots/batch-002.json.gz",
+  "late_row_failure": "Missing title for W4399453677",
+  "state_after_checksum_failure": {
+    "batches": 1,
+    "work_ids": 150,
+    "raw_citations": 4463
+  },
+  "state_after_late_row_failure": {
+    "batches": 1,
+    "work_ids": 150,
+    "raw_citations": 4463
+  },
+  "recovered": {
+    "1": "already_imported",
+    "2": "imported"
+  },
+  "state_after_resume": {
+    "batches": 2,
+    "work_ids": 300,
+    "raw_citations": 9401
+  },
+  "repeated_both": "already_imported",
+  "catalog_papers_after_two": 386,
+  "clean_build": {
+    "base_version": "0.1.0",
+    "openalex_key_present": false,
+    "python_outbound_connections": "blocked",
+    "sequence": [
+      "through 001",
+      "resume through 007",
+      "import 99 seed identities",
+      "repeat 001–007",
+      "publish candidate"
+    ],
+    "selected_repeats_skipped": 7,
+    "catalog_papers": 1000,
+    "pack_files_byte_equal": {
+      "papers.jsonl": true,
+      "pilot.rl": false,
+      "progress.sqlite3": false,
+      "studies.json": true
+    },
+    "logical_counts_equal": true,
+    "identical_ledger_row_hashes": {
+      "job": "37ed0727fe82584cda2c0797800c89ecd1585430cd7216142641a97b05a49017",
+      "witness": "26bb60317688fa080d29734482eeafb48ba1e081e8b68d9877ff6531497350a7",
+      "citation": "f2314a0a809afdcc5b506eea6a3ec7050fc3297d77ee6c343df4420ba6118cda"
+    }
+  },
+  "acquisition_resume": {
+    "checked_at": "2026-11-21T22:42:58+00:00",
+    "environment": "new temporary source copy and initially absent checkpoint directory",
+    "restored_successful_pages": 91,
+    "frozen_before": 929,
+    "frozen_after": 959,
+    "new_batch": {
+      "path": "snapshots/batch-008.json.gz",
+      "works": 30,
+      "retrieved_at": "2026-11-21T22:31:32+00:00",
+      "sha256": "a8379e4dc835b3e2d1cd33a9117da76cec72e1a4accf63c98377dbaafb0c9a30",
+      "status": "complete"
+    },
+    "existing_batch_hashes_preserved": 7,
+    "failure_receipts_preserved": 2,
+    "first_run_api_requests": 0,
+    "first_run_socket_requests": 0,
+    "subsequent_online_enabled_retry_window_api_requests": 0,
+    "retry_not_before": "2026-11-22T00:00:00+00:00",
+    "idempotent_second_run": true
+  },
+  "acquisition_manifest_recovery": [
+    {
+      "failure": "absent manifest",
+      "recovered_batches": 7,
+      "restored_page_count": 91,
+      "errors_preserved": 2,
+      "api_calls": 0,
+      "socket_calls": 0
+    },
+    {
+      "failure": "truncated JSON",
+      "recovered_batches": 7,
+      "restored_page_count": 91,
+      "errors_preserved": 2,
+      "api_calls": 0,
+      "socket_calls": 0
+    },
+    {
+      "failure": "missing last batch receipt",
+      "recovered_batches": 7,
+      "restored_page_count": 91,
+      "errors_preserved": 2,
+      "api_calls": 0,
+      "socket_calls": 0
+    }
+  ]
+}

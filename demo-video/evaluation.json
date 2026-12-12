@@ -1,0 +1,56 @@
+{
+  "status": "stopped_by_user",
+  "planned": 72,
+  "sealed": 25,
+  "interrupted": 6,
+  "unstarted": 41,
+  "graded": 0,
+  "arms": [
+    {
+      "id": "A",
+      "label": "Codex + web",
+      "planned": 24,
+      "sealed": 10,
+      "interrupted": 1,
+      "unstarted": 13
+    },
+    {
+      "id": "B",
+      "label": "Same-library text search",
+      "planned": 24,
+      "sealed": 9,
+      "interrupted": 1,
+      "unstarted": 14
+    },
+    {
+      "id": "C",
+      "label": "Crossroads",
+      "planned": 24,
+      "sealed": 6,
+      "interrupted": 4,
+      "unstarted": 14
+    }
+  ],
+  "case": {
+    "id": "T05",
+    "question": "How can we remove spikes without erasing real steps?",
+    "sealed": [
+      2,
+      2,
+      2
+    ],
+    "graded": 0,
+    "selection": "Lowest task ID with every scheduled conversation sealed",
+    "eligible": [
+      "T05",
+      "T07",
+      "T12"
+    ]
+  },
+  "tasks": 12,
+  "repeats": 2,
+  "library": "0.3.2",
+  "source": "Application benchmark · formal-v1 · run-status.json",
+  "report": "https://github.com/jojojjjjj/research-crossroads/tree/cdbe52dc24fd55ac24040fc706942f8eff013aa1/evaluation/application-benchmark/results/formal-v1",
+  "successfulRelateQueriesFinalSealedC": 33
+}

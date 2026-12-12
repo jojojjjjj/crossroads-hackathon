@@ -1,0 +1,212 @@
+{
+  "status": "partial",
+  "view": {
+    "id": "41316dc0fc32a66e79db20af4952514bc50729bb715982ea000954a32640fe8e",
+    "version": "0.3.2",
+    "cutoff": "2026-12-11",
+    "release_sha256": "7ad2b2f2acb58b530100f6ae7f7286541723e51e88569d9d14a0ff3c565f0150",
+    "local_catalog_sha256": "7bd09ade4d35b2e13136778879f264e21fe0010b63183089146c20069db17ef2",
+    "graph_sha256": "6159ad7fd4a426073682a82c28ce13e8f96ed20ab98f6ea2167903036b649df3",
+    "projection_snapshot_id": "9f24a2cb0a55356a17c43ec5b98279bf35ce1c2a101ed1afa2449697d103bd19",
+    "coverage": {
+      "package_version": "0.3.2",
+      "package_cutoff": "2026-12-11",
+      "catalog_papers": 10080,
+      "reviewed_method_papers": 268,
+      "package_catalog_papers": 10080,
+      "package_citations": 0,
+      "local_citations": 0,
+      "user_additional_papers": 0,
+      "graph_counts": {
+        "by_assertion_kind": {},
+        "citation_stubs": 0,
+        "deferred_assertions": [],
+        "documents": 268,
+        "edges": {
+          "CITES": 0,
+          "DESCRIBES": 441,
+          "HAS_DOCUMENT": 268,
+          "LOCATED_IN": 8105,
+          "OBJECT": 0,
+          "REPORTS": 1415,
+          "SUBJECT": 0,
+          "SUPPORTED_BY": 9315
+        },
+        "evidence": 8105,
+        "findings": 1415,
+        "lineage_assertions": 0,
+        "mechanisms": 0,
+        "methods": 441,
+        "openalex_citations": 0,
+        "papers": 10080,
+        "relations": 0,
+        "reviewed_method_relations": 0,
+        "reviewed_papers": 268
+      },
+      "catalog_only_papers": 9812
+    }
+  },
+  "request": {
+    "schema_version": 1,
+    "question": "Can flashcard scheduling help time standing reminders? Compare with fixed timing at the same prompt budget.",
+    "entries": [
+      {
+        "kind": "ref",
+        "ref": {
+          "kind": "Paper",
+          "id": "archive:SOCIAL-0001"
+        }
+      },
+      {
+        "kind": "ref",
+        "ref": {
+          "kind": "Paper",
+          "id": "archive:BIOMED-0011"
+        }
+      }
+    ],
+    "query_terms": [
+      "spaced repetition",
+      "occupational sitting",
+      "standing reminders",
+      "adaptive prompts"
+    ],
+    "constraints": [
+      "Match prompt counts."
+    ],
+    "limit": 4
+  },
+  "resolved": [
+    {
+      "entry_index": 0,
+      "status": "exact",
+      "refs": [
+        {
+          "kind": "Paper",
+          "id": "archive:SOCIAL-0001",
+          "view_id": "41316dc0fc32a66e79db20af4952514bc50729bb715982ea000954a32640fe8e"
+        }
+      ],
+      "matched_by": "stable_id"
+    },
+    {
+      "entry_index": 1,
+      "status": "exact",
+      "refs": [
+        {
+          "kind": "Paper",
+          "id": "archive:BIOMED-0011",
+          "view_id": "41316dc0fc32a66e79db20af4952514bc50729bb715982ea000954a32640fe8e"
+        }
+      ],
+      "matched_by": "stable_id"
+    }
+  ],
+  "retrieval": [
+    {
+      "channel": "content",
+      "truncated": false
+    },
+    {
+      "channel": "content",
+      "truncated": false
+    },
+    {
+      "channel": "content",
+      "truncated": false
+    },
+    {
+      "channel": "content",
+      "truncated": true
+    },
+    {
+      "channel": "content",
+      "truncated": false
+    },
+    {
+      "channel": "entry",
+      "truncated": false
+    },
+    {
+      "channel": "entry",
+      "truncated": false
+    },
+    {
+      "channel": "paper_context",
+      "truncated": false
+    },
+    {
+      "channel": "paper_context",
+      "truncated": true
+    },
+    {
+      "channel": "paper_context",
+      "truncated": true
+    },
+    {
+      "channel": "paper_context",
+      "truncated": false
+    },
+    {
+      "channel": "same_paper_context",
+      "truncated": false
+    },
+    {
+      "channel": "shared_mechanism",
+      "truncated": false
+    },
+    {
+      "channel": "graph",
+      "truncated": false
+    },
+    {
+      "channel": "citations",
+      "truncated": false
+    }
+  ],
+  "issues": [
+    {
+      "code": "source_conflict",
+      "message": "The release records unresolved discrepancies in this source.",
+      "refs": [
+        {
+          "kind": "Paper",
+          "id": "archive:SOCIAL-0001",
+          "view_id": "41316dc0fc32a66e79db20af4952514bc50729bb715982ea000954a32640fe8e"
+        }
+      ]
+    },
+    {
+      "code": "source_conflict",
+      "message": "The release records unresolved discrepancies in this source.",
+      "refs": [
+        {
+          "kind": "Paper",
+          "id": "archive:BIOMED-0011",
+          "view_id": "41316dc0fc32a66e79db20af4952514bc50729bb715982ea000954a32640fe8e"
+        }
+      ]
+    },
+    {
+      "code": "source_conflict",
+      "message": "The release records unresolved discrepancies in this source.",
+      "refs": [
+        {
+          "kind": "Paper",
+          "id": "archive:AI-0020",
+          "view_id": "41316dc0fc32a66e79db20af4952514bc50729bb715982ea000954a32640fe8e"
+        }
+      ]
+    },
+    {
+      "code": "no_reviewed_relationships",
+      "message": "No reviewed method relationships were returned for this graph query.",
+      "refs": []
+    },
+    {
+      "code": "retrieval_truncated",
+      "message": "One or more retrieval channels reached a recorded result limit.",
+      "refs": []
+    }
+  ]
+}

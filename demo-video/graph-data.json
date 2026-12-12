@@ -1,0 +1,60 @@
+{
+  "release": "0.3.2",
+  "reviewed_method_relations": 0,
+  "nodes": {
+    "paper": {
+      "id": "archive:SOCIAL-0001",
+      "title": "Enhancing human learning via spaced repetition optimization"
+    },
+    "method": {
+      "id": "archive:SOCIAL-0001#memorize",
+      "name": "MEMORIZE",
+      "phase": "Online spaced repetition scheduling"
+    },
+    "finding": {
+      "id": "archive:SOCIAL-0001#finding:optimality",
+      "kind": "theory",
+      "claim": "Theorem 3 states that, for one item under the paper's quadratic loss and specified memory dynamics, the optimal intensity is u*(t)=q^(-1/2)(1-m(t)); lower modeled recall means more frequent review. Applicability of this stated solution under the finite-horizon terminal penalty remains unresolved in the pinned text. The proof is cited to SI Appendix section 4, which is outside the pinned XML."
+    },
+    "source": {
+      "anchor": "jats:/article[1]/body[1]/sec[5]/sec[1]/p[1]",
+      "id": "archive:SOCIAL-0001#evidence:theorem",
+      "locator": "Theorem 3 and equation 9",
+      "needle": "Given a single item, the optimal reviewing intensity for the spaced repetition problem",
+      "paraphrase": "The theorem gives the optimal intensity under the quadratic loss and describes sampling review times."
+    },
+    "document": {
+      "id": "archive:SOCIAL-0001@sha256-8ede1d9bd264c903d505677e72801adcb7a9d2d36608d8bbbd613036db7d8e2d:jats",
+      "sha256": "8ede1d9bd264c903d505677e72801adcb7a9d2d36608d8bbbd613036db7d8e2d",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6410796&retmode=xml",
+      "version": "sha256-8ede1d9bd264c903d505677e72801adcb7a9d2d36608d8bbbd613036db7d8e2d"
+    }
+  },
+  "edges": [
+    [
+      "paper",
+      "DESCRIBES",
+      "method"
+    ],
+    [
+      "paper",
+      "REPORTS",
+      "finding"
+    ],
+    [
+      "method",
+      "SUPPORTED_BY",
+      "source"
+    ],
+    [
+      "finding",
+      "SUPPORTED_BY",
+      "source"
+    ],
+    [
+      "source",
+      "LOCATED_IN",
+      "document"
+    ]
+  ]
+}

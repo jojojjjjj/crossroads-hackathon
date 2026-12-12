@@ -1,0 +1,311 @@
+{
+  "reviews": [
+    {
+      "work_id": "https://doi.org/10.1145/3799682.3841041",
+      "title": "LSH-KV: Efficient KV Cache Retrieval for Long-Context LLM Inference via Locality-Sensitive Hashing",
+      "read_level": "author_artifact",
+      "findings": [
+        {
+          "axis": "intervention",
+          "observation": "The authors combine LSH partitioning, approximate scoring, exact reranking and relevance-aware CPU/GPU block management. The abstract reports lower inference latency and preserved quality without defining a request percentile.",
+          "source": 0,
+          "locator": "CIKM 2026 proceedings, LSH-KV abstract",
+          "needle": "coarse-to-fine KV retrieval framework"
+        },
+        {
+          "axis": "memory",
+          "observation": "The reference implementation lists a GPU memory requirement of at least 24 GB. A hardware prerequisite does not establish equal total-device caps or measured peaks for comparison arms.",
+          "source": 1,
+          "locator": "README.md, Environment",
+          "needle": "memory >= 24 GB",
+          "lines": [
+            9,
+            16
+          ]
+        },
+        {
+          "axis": "retrieval",
+          "observation": "The default quality grid has seven prompt-length settings from 1,024 to 32,768 tokens and ten insertion depths from 0% to 100%. These are experiment settings; the code alone supplies no measured accuracy.",
+          "source": 2,
+          "locator": "run_nah_grid.py, default quality grid",
+          "needle": "0,11,22,33,44,56,67,78,89,100",
+          "lines": [
+            130,
+            136
+          ]
+        },
+        {
+          "axis": "retrieval",
+          "observation": "Each quality sample records its prompt length, depth, insertion index, exact score and ROUGE score. This record could support distance-stratified quality analysis.",
+          "source": 3,
+          "locator": "test_nah.py, per-sample output record",
+          "needle": "\"exact_score\": e",
+          "lines": [
+            298,
+            315
+          ]
+        },
+        {
+          "axis": "joint",
+          "observation": "The elapsed time belongs to the entire length/depth cell and includes all samples. Individual quality records have no arrival and completion timestamps that would yield request P99.",
+          "source": 3,
+          "locator": "test_nah.py, summary after writing all samples",
+          "needle": "\"elapsed_sec\": float(time.time() - t0)",
+          "lines": [
+            327,
+            341
+          ]
+        },
+        {
+          "axis": "workload",
+          "observation": "The latency script runs prompt lengths sequentially inside rounds, with individual model.generate calls. It has no shared arrival stream of mixed-length requests.",
+          "source": 4,
+          "locator": "test_latency.py, generation timing loop",
+          "needle": "for seqlen in tqdm.tqdm(seq_list)",
+          "lines": [
+            139,
+            150
+          ]
+        },
+        {
+          "axis": "latency",
+          "observation": "The script aggregates TTFT, time to second token, decoding time and per-token time as means per prompt length. It does not compute a request-completion percentile.",
+          "source": 4,
+          "locator": "test_latency.py, per-length aggregation",
+          "needle": "np.mean(ttft_records[s])",
+          "lines": [
+            208,
+            216
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sigweb.org/toc/cikm26.html",
+          "sha256": "92f3352c4dcbac2448d0463028fac16ed7142156edccac30da7976de50c0387c",
+          "format": "html",
+          "kind": "abstract",
+          "version": "CIKM 2026 proceedings abstract"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/HarryFunn/lsh-kv/99cce4fae4eaa737b3e4c51523c5b40ed439d412/README.md",
+          "sha256": "cecb96e5f0ee2e4b3a56ac846349d9fe0c4e33fdc6ee203abf10e3d8238f0b92",
+          "format": "text",
+          "kind": "author_code",
+          "version": "Git commit 99cce4fae4eaa737b3e4c51523c5b40ed439d412",
+          "landing_url": "https://github.com/HarryFunn/lsh-kv/blob/99cce4fae4eaa737b3e4c51523c5b40ed439d412/README.md"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/HarryFunn/lsh-kv/99cce4fae4eaa737b3e4c51523c5b40ed439d412/run_nah_grid.py",
+          "sha256": "9e02f48880028ddf7e77fe6e3287e1fb5dfb6e781ca51dcee4bc8d6b612777a9",
+          "format": "text",
+          "kind": "author_code",
+          "version": "Git commit 99cce4fae4eaa737b3e4c51523c5b40ed439d412",
+          "landing_url": "https://github.com/HarryFunn/lsh-kv/blob/99cce4fae4eaa737b3e4c51523c5b40ed439d412/run_nah_grid.py"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/HarryFunn/lsh-kv/99cce4fae4eaa737b3e4c51523c5b40ed439d412/test_nah.py",
+          "sha256": "9bfaa60b631486a9c50d74e199ffbdc7da787a2e5aa1d3408b9518381d5e1ee9",
+          "format": "text",
+          "kind": "author_code",
+          "version": "Git commit 99cce4fae4eaa737b3e4c51523c5b40ed439d412",
+          "landing_url": "https://github.com/HarryFunn/lsh-kv/blob/99cce4fae4eaa737b3e4c51523c5b40ed439d412/test_nah.py"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/HarryFunn/lsh-kv/99cce4fae4eaa737b3e4c51523c5b40ed439d412/test_latency.py",
+          "sha256": "f46943feb0b1910dced88317be8a24e0943f2d3447604c412ec7d9a6358785e0",
+          "format": "text",
+          "kind": "author_code",
+          "version": "Git commit 99cce4fae4eaa737b3e4c51523c5b40ed439d412",
+          "landing_url": "https://github.com/HarryFunn/lsh-kv/blob/99cce4fae4eaa737b3e4c51523c5b40ed439d412/test_latency.py"
+        }
+      ],
+      "joint_status": "unresolved",
+      "remaining": "The released code establishes separate depth-based retrieval and mean latency experiments. A common hard memory cap and per-request paired retrieval and arrival-to-last-token P99 remain unverified. Additional measurements in the full proceedings paper are unknown.",
+      "access_notes": [
+        "The CIKM proceedings abstract identifies the author repository. The DOI publisher full HTML and PDF returned HTTP 403 on 2026-11-21. Unpaywall and Semantic Scholar returned the same publisher DOI. OpenAlex listed no alternative full-text repository or cached PDF.",
+        "The conference program links to the publisher. The author repository at the inspected commit has no paper PDF or release attachment. No public author manuscript was located in these checks."
+      ]
+    },
+    {
+      "work_id": "https://doi.org/10.1145/3770743.3804140",
+      "title": "Marlin: I/O-Efficient Prefix KV Cache Retrieval for Long-Prefix LLM Serving",
+      "read_level": "full_text",
+      "findings": [
+        {
+          "axis": "intervention",
+          "observation": "Marlin selects a static, query-independent subset of prefix tokens, distinguishes head sensitivity and retains full prefix KV for query-sensitive heads. This changes prefix retrieval at prefill.",
+          "source": 0,
+          "locator": "Section 1, prefix-sensitive and query-sensitive heads",
+          "needle": "prefix-sensitive",
+          "page": 2
+        },
+        {
+          "axis": "memory",
+          "observation": "The experiments use an A6000 with 48 GB of GPU memory. Section 4.2 sets prefix KV retention to 25% for OPT-13B/Llama2-7B and 50% for Llama3-8B, without giving equal total allocated device peaks across arms.",
+          "source": 0,
+          "locator": "Section 4.1, testbed",
+          "needle": "A6000 GPU",
+          "page": 5
+        },
+        {
+          "axis": "retrieval",
+          "observation": "Accuracy is evaluated on PIQA, WinoGrande, COPA and OpenBookQA with shared few-shot prefixes. The paper varies retention ratio, and does not report distant-key recovery by position on a mixed-arrival replay.",
+          "source": 0,
+          "locator": "Sections 4.1 and 4.2, datasets and Figure 5",
+          "needle": "WinoGrande",
+          "page": 5
+        },
+        {
+          "axis": "latency",
+          "observation": "The latency evaluation times mean TTFT after extending a shared prefix to each model’s context limit and excludes prefix-token processing.",
+          "source": 0,
+          "locator": "Section 4.2, Average TTFT",
+          "needle": "TTFT excluding the prefix token processing time",
+          "page": 5
+        },
+        {
+          "axis": "latency",
+          "observation": "The paper reports 41.5% lower mean TTFT versus its head-classification baseline labeled DuoAttention.",
+          "source": 0,
+          "locator": "Section 4.2, Figure 6 and head-classifier comparison",
+          "needle": "41.5% average reduction",
+          "page": 6
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://venero.github.io/files/publications/2026-DAC-2.pdf",
+          "sha256": "4a310172b6fd4f43828b758fc708f7108c0c0fe8f7b1b5f6eee04e2ec14512cf",
+          "format": "pdf",
+          "kind": "paper",
+          "version": "DAC 2026, author-hosted proceedings PDF",
+          "landing_url": "https://venero.github.io/files/publications/2026-DAC-2.pdf"
+        }
+      ],
+      "joint_status": "not_established",
+      "remaining": "The source reports a head-policy comparison and task accuracy, but its timing endpoint ends at the first token. It does not present a paired distance-stratified retrieval and arrival-to-last-token P99 experiment under a common total-memory cap.",
+      "access_notes": [
+        "The coauthor’s publication list links to the seven-page proceedings PDF, which prints the frozen DOI. Hardware and KV retention ratios are different budget quantities.",
+        "Section 4.1 (physical PDF page 5) explains that OPT-13B uses a static head-classification proxy, because DuoAttention does not support OPT."
+      ]
+    },
+    {
+      "work_id": "https://doi.org/10.1145/3797905.3800528",
+      "title": "SparseServe: Unlocking Parallelism for Dynamic Sparse Attention in Long-Context LLM Serving",
+      "read_level": "full_text",
+      "findings": [
+        {
+          "axis": "memory",
+          "observation": "Evaluations use one 40 GB A100 and 256 GB of host DRAM. The selected working-set token budget and total available device memory are distinct.",
+          "source": 0,
+          "locator": "Section 4.1, Testbed",
+          "needle": "40 GB HBM",
+          "anchor": "S4.SS1.p1"
+        },
+        {
+          "axis": "workload",
+          "observation": "Requests from multiple LongBench datasets are mixed into one trace with Poisson arrivals. Maximum prompt lengths are 32K for LWM-7B and 128K for Llama3-8B to avoid aborted requests.",
+          "source": 0,
+          "locator": "Section 4.1, Workload",
+          "needle": "one trace",
+          "anchor": "S4.SS1.p4"
+        },
+        {
+          "axis": "retrieval",
+          "observation": "The authors report retaining 99% of full-attention LongBench accuracy with a 2,048-token attention budget for both models. This is dataset-level accuracy, without key-distance bins.",
+          "source": 0,
+          "locator": "Appendix A.1, Model Accuracy and Table 1",
+          "needle": "varying token budgets",
+          "anchor": "A1.SS1.p1"
+        },
+        {
+          "axis": "latency",
+          "observation": "Goodput is evaluated using a P99 time-between-tokens SLO and a separate mean scheduling-delay ceiling of two seconds. The service benchmark also reports mean TTFT and throughput.",
+          "source": 0,
+          "locator": "Section 4.2, Goodput, Figure 13",
+          "needle": "P99 TBT",
+          "anchor": "S4.SS2.p5"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2509.24626v1",
+          "sha256": "8b563092a896e62b7cb751b871d0074b82dda8a89fdde8dca191d3c1f9b18568",
+          "format": "html",
+          "kind": "paper",
+          "version": "arXiv:2509.24626v1 (2025-09-29), linked by a coauthor as the ICS paper"
+        }
+      ],
+      "joint_status": "not_established",
+      "remaining": "In the pinned full preprint the mixed trace and 40 GB device are relevant, but the tail constraint concerns token spacing. The retrieval scores are not distance-binned or paired with request-completion P99. Additional changes in the final ACM version remain unverified.",
+      "access_notes": [
+        "The coauthor links the ICS paper to arXiv:2509.24626 (https://pfzuo.github.io/). The preprint has four authors; the ICS DOI metadata adds Chao Wang. Findings here are specific to v1. The publisher PDF and HTML returned HTTP 403."
+      ]
+    },
+    {
+      "work_id": "https://doi.org/10.1145/3815789.3827960",
+      "title": "MosaicKV: SLO-Aware KV-Cache Virtualization for Multi-Tenant LLM Serving in the Cloud",
+      "read_level": "abstract_only",
+      "findings": [
+        {
+          "axis": "intervention",
+          "observation": "MosaicKV chooses which KV pages reside in HBM versus host DRAM and schedules prefetch and microbatches across tenants. The reported intervention is page placement.",
+          "source": 0,
+          "locator": "Authors’ abstract, cache virtualization",
+          "needle": "schedulable and migratable resource"
+        },
+        {
+          "axis": "workload",
+          "observation": "The authors report a 64-tenant mixed workload on eight 80 GB H100s, with three LLMs. The abstract does not specify each tenant’s request-length distribution or a labeled remote-retrieval task.",
+          "source": 0,
+          "locator": "Authors’ abstract, 8-GPU experiment",
+          "needle": "64-tenant mixed workload"
+        },
+        {
+          "axis": "latency",
+          "observation": "The best-effort tenant SLO includes P99 completion within two seconds, and interactive tenants have a P99 TTFT target of 400 ms. Goodput improves 1.93–2.31x under this contract. The abstract does not give the per-arm completion P99 or its time origin.",
+          "source": 0,
+          "locator": "Authors’ abstract, SLO contract and goodput",
+          "needle": "best-effort tenants"
+        },
+        {
+          "axis": "memory",
+          "observation": "The abstract reports a 38% peak HBM KV-footprint reduction. A shared hardware model and a KV peak reduction do not document a controlled total-device cap or per-policy total peaks.",
+          "source": 0,
+          "locator": "Authors’ abstract, peak memory",
+          "needle": "peak HBM KV footprint"
+        },
+        {
+          "axis": "identity",
+          "observation": "This SoCC paper on multi-tenant cache virtualization is distinct from the similarly named arXiv preprint on dynamic two-dimensional compression.",
+          "source": 1,
+          "locator": "Program, Session 3C, paper by Rui Li and Shuang Cao",
+          "needle": "SLO-Aware KV-Cache Virtualization"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/3815789.3827960?fields=title,abstract,externalIds,openAccessPdf",
+          "sha256": "a8943374e0aa1b3d93221aa71358ef18f9027dd94bf14ff53b51b9f6c35f4bb2",
+          "format": "json",
+          "kind": "abstract",
+          "version": "SoCC 2026 authors’ abstract, indexed by Semantic Scholar (2026-11-21)"
+        },
+        {
+          "url": "https://acmsocc.org/2026/socc26-program-papers.html",
+          "sha256": "e716c5def41ed473eb925b5ac1ca459c0a1ef131ea305c6ec9ba87f70f18e783",
+          "format": "html",
+          "kind": "metadata",
+          "version": "SoCC 2026 official program",
+          "landing_url": "https://acmsocc.org/2026/socc26-program-papers.html"
+        }
+      ],
+      "joint_status": "unresolved",
+      "remaining": "The abstract establishes a completion-percentile contract and a mixed-tenant evaluation. The timer boundaries, input/output length mix, per-arm total HBM control, and same-request distance-dependent retrieval results remain unverified without the full paper.",
+      "access_notes": [
+        "The ACM full HTML and PDF returned HTTP 403 on 2026-11-21. Unpaywall and Semantic Scholar list only the publisher DOI as the full-text destination. The official program confirms title and authors, and the attributed abstract in Semantic Scholar agrees with the abstract indexed by OpenAlex. No public author manuscript was located."
+      ]
+    }
+  ]
+}

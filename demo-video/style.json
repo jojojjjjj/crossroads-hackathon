@@ -1,0 +1,12 @@
+{
+  "status": "design proposal, see render source for conform",
+  "source": "../explorer/static/city/base.css",
+  "size": [1920, 1080],
+  "fps": 30,
+  "margin": 96,
+  "colors": {"paper": "#FCF9F1", "ink": "#303A34", "night": "#161D19", "focus": "#3F6258", "line": "#D4CBBB"},
+  "typography": {"wordmark": "Baskerville", "body": "Arial", "headlinePx": 92, "captionPx": 48, "dataPx": 32, "sourcePx": 26},
+  "timing": {"maxWordsPerSecond": 3, "revealFrames": 12, "sceneSeconds": [0,8,20,40,85,110,115]},
+  "motion": "Keep the selected paper in place across a cut. Use one reveal at a time. Preserve UI geometry and the chart baseline.",
+  "audio": "Let a quiet beat mark each change of scale. Pull percussion back while source passages are visible."
+}

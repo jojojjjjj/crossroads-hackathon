@@ -1,0 +1,46 @@
+{
+  "utc": "2026-12-12T01:28:35.932Z",
+  "version": "158.0.8127.108",
+  "events": [
+    {
+      "frame": 0,
+      "time": 0,
+      "event": "Search Stand More AT"
+    },
+    {
+      "frame": 60,
+      "time": 2,
+      "event": "Results"
+    },
+    {
+      "frame": 135,
+      "time": 4.5,
+      "event": "Locate"
+    },
+    {
+      "frame": 225,
+      "time": 7.5,
+      "event": "Open paper"
+    },
+    {
+      "frame": 330,
+      "time": 11,
+      "event": "Methods"
+    },
+    {
+      "frame": 420,
+      "time": 14,
+      "event": "Evidence"
+    },
+    {
+      "frame": 525,
+      "time": 17.5,
+      "event": "Open source passage"
+    },
+    {
+      "frame": 660,
+      "time": 22,
+      "event": "end"
+    }
+  ]
+}

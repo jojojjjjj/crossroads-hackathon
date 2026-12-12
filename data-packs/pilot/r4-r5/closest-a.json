@@ -1,0 +1,174 @@
+{
+  "works": [
+    {
+      "paper_id": "arxiv:2509.12211",
+      "title": "TinyServe: Query-Aware Cache Selection for Efficient LLM Serving",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2509.12211v1",
+      "sha256": "83ac47e96825e7f15f188ddd570796636b6f78f54338d934188da094373bdb56",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 3.5, query-aware page selection",
+          "anchor": "S3.SS5",
+          "needle": "Query-Aware Page Selection",
+          "observation": "TinyServe scores historical KV pages against the current query and selects pages during decoding. The authors implemented the change in vLLM."
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 4.1, experimental setup",
+          "anchor": "S4.SS1",
+          "needle": "2048-8192 tokens",
+          "observation": "The authors report matched token budgets across methods on eight 80 GB A100s. Token budgets describe retained context. Total allocated GPU memory for each policy during the multi-user replay is unspecified."
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 4.4.1, concurrent request simulation",
+          "anchor": "S4.SS4",
+          "needle": "Poisson arrival patterns",
+          "observation": "The simulated workload spans 512 to 2,048 concurrent requests with Poisson arrivals at 50 ms mean spacing. Each request generates 100 to 500 tokens. The input-length distribution for the latency table is unspecified."
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 4.4.1, table 3",
+          "anchor": "S4.SS4",
+          "needle": "request queuing",
+          "observation": "The authors include queueing, session management and generation in request latency. For GPT2-345M at 1,024 concurrent requests the reported P99 is 89.3 ms for TinyServe and 128.7 ms for vLLM. The table also covers TGI and TensorRT-LLM."
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Section 4.7, table 4, Qasper rows",
+          "anchor": "S4.T4",
+          "needle": "Qasper",
+          "observation": "At 6K chunked input and 2K decode, GPT2-345M Qasper scores are 51.9 for TinyServe, 49.1 for StreamingLLM and 52.4 for FullCache. This task-level table reports accuracy and latency separately from the multi-user P99 table."
+        }
+      ],
+      "remaining": "TinyServe already compares dynamic, static and full KV policies and reports request P99 in the same paper. Table 3 does not include the static policy or retrieval scores. Table 4 does not identify the same replay requests or bucket retrieval by distance. The joint trade-off at an enforced common total GPU-memory cap remains unresolved.",
+      "version_date": "2025-08-28"
+    },
+    {
+      "paper_id": "arxiv:2604.26837",
+      "title": "Unifying Sparse Attention with Hierarchical Memory for Scalable Long-Context LLM Serving",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2604.26837v1",
+      "sha256": "52e56ff48a9e3e7fa6d03a82891763b54401d37764dc6b2b20b8a1fb66b41228",
+      "findings": [
+        {
+          "axis": "memory",
+          "locator": "Section 5.3, buffer elasticity",
+          "anchor": "S5.SS3",
+          "needle": "buffer elasticity",
+          "observation": "SPIN resizes each request’s GPU buffer with system load and caches selected pages per head. GPU capacity and the active retrieval-token budget are separate quantities."
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 6.1, workload description and table 2",
+          "anchor": "S6.SS1",
+          "needle": "Poisson process",
+          "observation": "Online requests arrive at varying Poisson rates. LongBench-v2 input lengths span 32K to 120K and output lengths span 500 to 15K tokens. The paper also runs LongGenBench."
+        },
+        {
+          "axis": "intervention",
+          "locator": "Section 6.1, baselines and table 3",
+          "anchor": "S6.SS1",
+          "needle": "online request arrivals",
+          "observation": "Online experiments compare dynamic sparse variants with full-attention vLLM and vLLM-Offload. The authors exclude LServe online because its scheduler cannot admit arriving requests. ShadowKV and RetroInfer use retrieval budgets proportional to context length; SeerAttention uses 2K tokens."
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 6.2, figure 10",
+          "anchor": "S6.F10",
+          "needle": "Average TTFT and TPOT",
+          "observation": "Figure 10 measures mean TTFT and mean TPOT for Qwen3-14B on one A100 as LongBench-v2 request rate varies. Figures 7 and 8 in the same section report output-token throughput."
+        }
+      ],
+      "remaining": "The online results already cover variable lengths, dense controls and dynamic sparse execution under GPU-memory pressure. The cited experiments provide no distance-stratified retrieval score paired with request-completion P99 on that trace.",
+      "version_date": "2026-04-29"
+    },
+    {
+      "paper_id": "arxiv:2611.04671",
+      "title": "LeanSparse: Memory-Efficient Serving for Native Sparse-Attention LLMs",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2611.04671v1",
+      "sha256": "fcb95f2fbbbde70d4ed2e2ae459fa007500356c7f3df83c141abf496d87d563f",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 5, coarse-to-fine decode indexing",
+          "anchor": "S5",
+          "needle": "indexer keys",
+          "observation": "The decoder searches compressed indexer keys over full history, fetches original keys for candidate refinement, and applies attention at the selected positions. This changes the indexer of a model trained for sparse attention."
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 6.1, experimental setup",
+          "anchor": "S6.SS1",
+          "needle": "four NVIDIA H100",
+          "observation": "DeepSeek-V4-Flash runs on four H100s. LeanSparse uses 4K indexer-key slots and 2K KV entries per request per CSA layer. ECHO uses a shared 256K-entry pool per layer plus 512-entry request buffers."
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 6.2, multi-turn workload",
+          "anchor": "S6.SS2",
+          "needle": "120 per minute",
+          "observation": "The authors replay 128 Open-SWE sessions with Poisson arrivals and recorded prompt and output lengths. Calls run sequentially within each session; the replay enables prefix caching and mixes prefill and decode."
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 6.2, figure 10 and results",
+          "anchor": "S6.SS2",
+          "needle": "28.19",
+          "observation": "Versus ECHO, P95 TTFT falls from 28.19 to 1.74 s while median TPOT rises from 66.4 to 81.7 ms. Median completion time for an entire session including tool waits drops 17.7%."
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Section 6.4, table 1 and accuracy protocol",
+          "anchor": "S6.SS4",
+          "needle": "150 prompts",
+          "observation": "An independent evaluation covers 150 multi-key NIAH prompts at 32K, 128K and 200K tokens. Recovered-needle percentages are 100 for SGLang, 96 for HiSparse and 100 for LeanSparse. The quality evaluation caps concurrency at 64; the serving replay allows 128 active requests."
+        }
+      ],
+      "remaining": "Remote-needle recovery and mixed online replay have already been demonstrated in one study. The NIAH and replay prompts differ. The serving results use startup and session metrics, and the controls concern native sparse attention rather than a static-head versus dense comparison at paired request P99.",
+      "version_date": "2026-11-03"
+    },
+    {
+      "paper_id": "arxiv:2601.10729",
+      "title": "OrbitFlow: SLO-Aware Long-Context LLM Serving with Fine-Grained KV Cache Reconfiguration",
+      "version": "v2",
+      "url": "https://arxiv.org/html/2601.10729v2",
+      "sha256": "9bd779026cc1f7d8e726d61c1c9c71f2c4ceb2ab9a9f6c750cb3b8fe6e859054",
+      "findings": [
+        {
+          "axis": "memory",
+          "locator": "Section 5.1, models and hardware",
+          "anchor": "S5.SS1",
+          "needle": "384GB",
+          "observation": "The default LLaMA3-8B testbed uses one 24 GB RTX A5000 and 384 GB of host RAM. The authors estimate about 2 GB of GPU memory remains for KV after weights and runtime costs."
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 5.1, workloads",
+          "anchor": "S5.SS1",
+          "needle": "Poisson arrivals",
+          "observation": "Synthetic ShareGPT traces mix short and long inputs and outputs. The default batch has four requests and a 32K-token total sequence-length limit."
+        },
+        {
+          "axis": "intervention",
+          "locator": "Section 5.1, baselines",
+          "anchor": "S5.SS1",
+          "needle": "static placements",
+          "observation": "The control changes KV placement across memory tiers. Comparators range from static placement to adaptive offload distance and reconfiguration at batch boundaries or iterations."
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 5.2, figures 8c and 9a-b",
+          "anchor": "S5.SS2",
+          "needle": "65% lower P99 TBT",
+          "observation": "At SLO scale 1.5 the authors report 65% lower P99 TBT and 64% lower P99 TPOT than DeepSpeed-Inference. The reported E2E request latency rises 12–21% against adaptive baselines as pause/resume defers longer requests. Section 5.1 describes request completion time as an average."
+        }
+      ],
+      "remaining": "This study shows how a token-level tail improvement can coexist with slower request completion on mixed inputs. It varies offload placement, not attention-page eligibility. The cited results do not report request-completion P99 paired with remote retrieval quality.",
+      "version_date": "2026-03-02"
+    }
+  ]
+}

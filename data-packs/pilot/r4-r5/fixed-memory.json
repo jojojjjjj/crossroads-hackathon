@@ -1,0 +1,258 @@
+{
+  "question_id": "streamingllm-lserve-fixed-memory",
+  "question": "On identical mixed-length arrivals at a fixed total GPU-memory cap, how does dynamic historical-page selection on retrieval heads affect distant-key recovery and end-to-end request P99?",
+  "target_method_id": "arxiv:2309.17453#rolling-cache",
+  "candidate_method_id": "arxiv:2502.14866#hybrid-block-sparse-attention",
+  "reviewed_documents": {
+    "arxiv:2309.17453": "6d02f75b566eefce051773fa070ab0416dc9d076eea6a2e418022426aca81c64",
+    "arxiv:2410.10819": "d00efe25385468b029becff95af20ef7f4bacfa6bd6f6df6d90c6de167629d66",
+    "arxiv:2502.14866": "aa9a61a89970f46a0633fb9b6ccfa8a7b90b35d8181bf41c2beb57b94d8d70f9"
+  },
+  "dimensions": [
+    {
+      "id": "page_selection",
+      "requirement": "Isolate query-dependent historical-page selection on retrieval heads during decoding.",
+      "required": true,
+      "checks": [
+        {
+          "id": "dynamic",
+          "field": "query_dependent_pages",
+          "op": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "scope": {
+            "phase": "decode",
+            "system": "LServe"
+          }
+        },
+        {
+          "id": "selector_only",
+          "field": "selector_only_ablation",
+          "op": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "scope": {
+            "evaluation": "matched online replay",
+            "arms": "static vs dynamic historical pages",
+            "population": "identical mixed-length requests"
+          }
+        },
+        {
+          "id": "equal_page_reads",
+          "field": "equal_per_step_page_read_budget",
+          "op": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "scope": {
+            "evaluation": "matched online replay",
+            "arms": "static vs dynamic historical pages",
+            "population": "identical mixed-length requests",
+            "controls": "common model, head map, page size and available historical KV"
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "requirement": "Enforce the same total GPU memory cap across policies and record the whole-device peak in each arm.",
+      "required": true,
+      "checks": [
+        {
+          "id": "device_cap",
+          "field": "common_total_gpu_cap_enforced",
+          "op": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "scope": {
+            "evaluation": "matched online replay",
+            "arms": "static vs dynamic historical pages",
+            "population": "identical mixed-length requests"
+          }
+        },
+        {
+          "id": "device_peak",
+          "field": "whole_device_peak_recorded",
+          "op": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "scope": {
+            "evaluation": "matched online replay",
+            "arms": "static vs dynamic historical pages",
+            "population": "identical mixed-length requests"
+          }
+        }
+      ]
+    },
+    {
+      "id": "workload",
+      "requirement": "Replay identical arrival times, mixed input and output lengths, and admission policy in each arm.",
+      "required": true,
+      "checks": [
+        {
+          "id": "trace",
+          "field": "matched_mixed_length_arrival_replay",
+          "op": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "scope": {
+            "evaluation": "matched online replay",
+            "arms": "static vs dynamic historical pages",
+            "population": "identical mixed-length requests"
+          }
+        }
+      ]
+    },
+    {
+      "id": "remote_retrieval",
+      "requirement": "Recover remote keys and grade retrieval on the same replay by distance.",
+      "required": true,
+      "checks": [
+        {
+          "id": "needle_evaluation",
+          "field": "needle_evaluated",
+          "op": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "scope": {
+            "evaluation": "LServe long-context accuracy suite"
+          }
+        },
+        {
+          "id": "by_distance",
+          "field": "distance_stratified_exact_match",
+          "op": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "scope": {
+            "evaluation": "matched online replay",
+            "arms": "static vs dynamic historical pages",
+            "population": "identical mixed-length requests"
+          }
+        }
+      ]
+    },
+    {
+      "id": "request_tail",
+      "requirement": "Measure the 99th percentile from scheduled arrival to final response, including queueing, for the same requests.",
+      "required": true,
+      "checks": [
+        {
+          "id": "p99",
+          "field": "request_end_to_end_percentile",
+          "op": "eq",
+          "expected": 99,
+          "unit": "percentile",
+          "scope": {
+            "evaluation": "matched online replay",
+            "arms": "static vs dynamic historical pages",
+            "population": "identical mixed-length requests"
+          }
+        }
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "candidate_method_id": "arxiv:2502.14866#hybrid-block-sparse-attention",
+      "check_id": "dynamic",
+      "field": "query_dependent_pages",
+      "value": true,
+      "unit": "boolean",
+      "scope": {
+        "phase": "decode",
+        "system": "LServe"
+      },
+      "evidence_ids": [
+        "arxiv:2502.14866#evidence:hierarchical-pages",
+        "arxiv:2502.14866#evidence:decode-index"
+      ],
+      "rationale": "The selector scores and chooses physical KV pages while preserving the sink and local pages.",
+      "experiment_id": "lserve-method"
+    },
+    {
+      "candidate_method_id": "arxiv:2502.14866#hybrid-block-sparse-attention",
+      "check_id": "device_cap",
+      "field": "tokens_selected_per_sequence",
+      "value": 4096,
+      "unit": "tokens",
+      "scope": {
+        "evaluation": "LServe long-context accuracy suite"
+      },
+      "evidence_ids": [
+        "arxiv:2502.14866#evidence:accuracy-settings",
+        "arxiv:2502.14866#evidence:separate-caches"
+      ],
+      "rationale": "The accuracy suite specifies tokens selected for attention. Separate history caches and page statistics also occupy memory.",
+      "experiment_id": "lserve-accuracy"
+    },
+    {
+      "candidate_method_id": "arxiv:2502.14866#hybrid-block-sparse-attention",
+      "check_id": "needle_evaluation",
+      "field": "needle_evaluated",
+      "value": true,
+      "unit": "boolean",
+      "scope": {
+        "evaluation": "LServe long-context accuracy suite"
+      },
+      "evidence_ids": [
+        "arxiv:2502.14866#evidence:accuracy-settings"
+      ],
+      "rationale": "LServe explicitly names the needle-in-a-haystack benchmark and gives its dynamic decode token budget.",
+      "experiment_id": "lserve-accuracy"
+    },
+    {
+      "candidate_method_id": "arxiv:2502.14866#hybrid-block-sparse-attention",
+      "check_id": "p99",
+      "field": "page_selector_time",
+      "value": 0.24,
+      "unit": "milliseconds",
+      "scope": {
+        "phase": "decode",
+        "evaluation": "128K context, 4K token budget, page selection component"
+      },
+      "evidence_ids": [
+        "arxiv:2502.14866#evidence:selector-overhead"
+      ],
+      "rationale": "The source times a component and studies reuse intervals. A kernel measurement does not supply the request latency distribution.",
+      "experiment_id": "lserve-selector-profile"
+    }
+  ],
+  "search": {
+    "terms": [
+      "sparse attention",
+      "KV cache",
+      "page selection",
+      "KV cache retrieval",
+      "long-context retrieval",
+      "tail latency",
+      "long-context serving"
+    ],
+    "queries": [
+      "query-aware KV page selection long context LLM serving retrieval accuracy latency",
+      "sparse attention multi-user LLM serving request tail latency KV cache",
+      "sparse attention long context online serving hierarchical memory mixed length requests",
+      "dynamic KV caching multi-turn serving long-context retrieval"
+    ],
+    "date_from": "2023-01-01",
+    "date_to": "2026-11-21",
+    "rows_per_query": 16,
+    "citation_target": "arxiv:2502.14866",
+    "focus": [
+      "arxiv:2309.17453",
+      "arxiv:2410.10819",
+      "arxiv:2502.14866",
+      "arxiv:2406.10774",
+      "arxiv:2509.12211",
+      "arxiv:2604.26837",
+      "arxiv:2601.10729",
+      "arxiv:2611.04671",
+      "arxiv:2503.00392",
+      "arxiv:2505.13109"
+    ]
+  },
+  "review_files": [
+    "route-measurements.json",
+    "closest-a.json",
+    "independent-reading.json"
+  ]
+}

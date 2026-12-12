@@ -1,0 +1,128 @@
+{
+  "format": "crossroads.openalex.v1",
+  "source": "OpenAlex",
+  "retrieved_at": "2026-11-21T18:51:49.645916+00:00",
+  "selection": {
+    "identifiers": [
+      "arxiv:2509.12211"
+    ]
+  },
+  "queries": [
+    {
+      "purpose": "build_id_by_id",
+      "url": "https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2509.12211?select=id%2Cdoi%2Cids%2Cdisplay_name%2Cauthorships%2Cpublication_year%2Cpublication_date%2Cupdated_date%2Ctopics%2Ctype%2Copen_access%2Clocations%2Creferenced_works%2Ccited_by_count%2Chas_fulltext%2Chas_content%2Ccontent_urls",
+      "http_status": 200
+    }
+  ],
+  "works": [
+    {
+      "id": "https://openalex.org/W4415536372",
+      "doi": "https://doi.org/10.1145/3746027.3758181",
+      "ids": {
+        "openalex": "https://openalex.org/W4415536372",
+        "doi": "https://doi.org/10.1145/3746027.3758181"
+      },
+      "title": "TinyServe: Query-Aware Cache Selection for Efficient LLM Serving",
+      "authors": [
+        {
+          "id": "https://openalex.org/A5100932172",
+          "display_name": "Dong Liu",
+          "orcid": "https://orcid.org/0009-0009-6815-8297"
+        },
+        {
+          "id": "https://openalex.org/A5050576881",
+          "display_name": "Yanxuan Yu",
+          "orcid": "https://orcid.org/0009-0001-7096-2438"
+        }
+      ],
+      "type": "conference-paper",
+      "publication_year": 2025,
+      "topics": [
+        {
+          "id": "https://openalex.org/T10054",
+          "display_name": "Parallel Computing and Optimization Techniques",
+          "score": 0.6220999956130981
+        },
+        {
+          "id": "https://openalex.org/T10181",
+          "display_name": "Natural Language Processing Techniques",
+          "score": 0.1559000015258789
+        },
+        {
+          "id": "https://openalex.org/T10028",
+          "display_name": "Topic Modeling",
+          "score": 0.08649999648332596
+        }
+      ],
+      "publication_date": "2025-10-27",
+      "updated_date": "2026-11-20T13:11:24.684918",
+      "cited_by_count": 14,
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "hybrid",
+        "oa_url": "https://doi.org/10.1145/3746027.3758181",
+        "any_repository_has_fulltext": true
+      },
+      "locations": [
+        {
+          "id": "doi:10.1145/3746027.3758181",
+          "landing_page_url": "https://doi.org/10.1145/3746027.3758181",
+          "pdf_url": null,
+          "version": "publishedVersion",
+          "license": "cc-by",
+          "is_oa": true
+        },
+        {
+          "id": "pmh:oai:arXiv.org:2509.12211",
+          "landing_page_url": "http://arxiv.org/abs/2509.12211",
+          "pdf_url": "https://arxiv.org/pdf/2509.12211",
+          "version": "submittedVersion",
+          "license": "cc-by",
+          "is_oa": true
+        },
+        {
+          "id": "doi:10.48550/arxiv.2509.12211",
+          "landing_page_url": "https://doi.org/10.48550/arxiv.2509.12211",
+          "pdf_url": null,
+          "version": null,
+          "license": "cc-by",
+          "is_oa": true
+        }
+      ],
+      "has_fulltext": true,
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W4415536372.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W4415536372.grobid-xml"
+      },
+      "referenced_works": [
+        "https://openalex.org/W2473344385",
+        "https://openalex.org/W3083410900",
+        "https://openalex.org/W4229005866",
+        "https://openalex.org/W4297412003",
+        "https://openalex.org/W4316135772",
+        "https://openalex.org/W4376652984",
+        "https://openalex.org/W4385571271",
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4390632065",
+        "https://openalex.org/W4391876619",
+        "https://openalex.org/W4399414358",
+        "https://openalex.org/W4400064803",
+        "https://openalex.org/W4400104404",
+        "https://openalex.org/W4400104546",
+        "https://openalex.org/W4400222586",
+        "https://openalex.org/W4402671766",
+        "https://openalex.org/W4402955379",
+        "https://openalex.org/W4412944253",
+        "https://openalex.org/W4415035759",
+        "https://openalex.org/W4415798413",
+        "https://openalex.org/W4416176015",
+        "https://openalex.org/W7133224090"
+      ],
+      "references_available": true
+    }
+  ]
+}

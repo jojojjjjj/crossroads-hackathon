@@ -1,0 +1,7 @@
+# Codex terminal recording
+
+On 2026-12-12 at 01:25:36 UTC, a Python pseudo-terminal started the signed-in OpenAI Codex CLI 0.177.1 in read-only mode in this production checkout. The operator sent the actual prompt in automated three-character bursts, pressed Return and captured the live Skill acknowledgement. The host was independently scoped to the two selected records and local release 0.3.2. The terminal recording covers prompt entry only. The film's scientific evidence and saved report come from the separate documented case run.
+
+`input.json` retains the changed prompt rows and cursor positions from pyte 0.8.2 with timestamps in seconds from process launch. `receipt.json` preserves the host version, submitted prompt and initial response. Unrelated output, paths, status bars and the full terminal dump are excluded for privacy. The terminal renderer applies a custom palette, centers the crop and holds the last prompt. It shows no simulated model answer. Fonts are rendered with macOS Menlo, no font binary included.
+
+Run `python render.py` with Pillow on macOS and FFmpeg on PATH for the 6-second 30 fps input.mp4 and input.png. A fresh host run is unnecessary. For an explicitly authorized new live recording, install pyte, invoke `python record.py ready submit` and inspect the private local capture before using `python crop.py`. Remove .private.json after review. The prompt timing filter assumes the same terminal version. A new host run uses a model session and will vary.

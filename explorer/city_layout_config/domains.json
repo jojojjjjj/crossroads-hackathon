@@ -1,0 +1,265 @@
+{
+  "Foundations": {
+    "biomeId": "ancient-greece",
+    "biomeName": "爱琴城邦",
+    "biomeNameEn": "Aegean polis",
+    "x": 248,
+    "y": 219,
+    "color": "#75876a",
+    "commit": "33971f6eb7af7f0c27a3771c7054fba70b106384",
+    "masters": [
+      "grand-temple",
+      "caryatid-temple",
+      "small-shrine",
+      "courtyard-house",
+      "council-hall",
+      "open-air-theater",
+      "colonnaded-market",
+      "coastal-watchtower"
+    ]
+  },
+  "Speculative decoding": {
+    "biomeId": "tang-changan",
+    "biomeName": "唐长安",
+    "biomeNameEn": "Tang Chang’an",
+    "x": 677,
+    "y": 188,
+    "color": "#a37051",
+    "commit": "a04bb6a78cad202163296f386dfcbfe091fd3dbf",
+    "masters": [
+      "tc01-hanyuan-court",
+      "tc05-raised-audience-hall",
+      "tc15-storeyed-square-pagoda",
+      "tc22-open-bell-pavilion",
+      "tc27-small-l-court-house",
+      "tc39-t-plan-eating-house",
+      "tc31-single-house-forecourt",
+      "tc29-continuous-shop-veranda"
+    ]
+  },
+  "Attention kernels": {
+    "biomeId": "ancient-babylon",
+    "biomeName": "巴比伦",
+    "biomeNameEn": "Babylon",
+    "x": 1080,
+    "y": 236,
+    "color": "#a48b55",
+    "commit": "2d1bf00cc6daba10d1dabc418995006a8db43488",
+    "masters": [
+      "stepped-ziggurat",
+      "ishtar-gate",
+      "hanging-gardens",
+      "neighborhood-shrine",
+      "courtyard-house",
+      "street-shop",
+      "merchant-courtyard",
+      "corner-tower"
+    ]
+  },
+  "KV caching and reuse": {
+    "biomeId": "jiangnan-garden",
+    "biomeName": "江南园林",
+    "biomeNameEn": "Jiangnan gardens",
+    "x": 278,
+    "y": 526,
+    "color": "#6b8979",
+    "commit": "74d68cb5d39fc0dc8d0592dd63b6f86b11275a08",
+    "masters": [
+      "belvedere",
+      "pavilion",
+      "waterside",
+      "study",
+      "court"
+    ]
+  },
+  "Online serving": {
+    "biomeId": "german-river-town",
+    "biomeName": "莱茵河镇",
+    "biomeNameEn": "German river town",
+    "x": 668,
+    "y": 525,
+    "color": "#6c8290",
+    "commit": "18e1fe66871e184f114c2c82f9770340073ded9c",
+    "masters": [
+      "townhall-belltower",
+      "gable-townhouse",
+      "jettied-corner-house",
+      "guildhall",
+      "spire-church",
+      "watermill",
+      "hoist-warehouse",
+      "hill-castle"
+    ]
+  },
+  "Evaluation and workloads": {
+    "biomeId": "ancient-egypt",
+    "biomeName": "尼罗河谷",
+    "biomeNameEn": "Nile valley",
+    "x": 1090,
+    "y": 548,
+    "color": "#b0905e",
+    "commit": "c235c9e4135e861db6353649ae669294cc9e33c8",
+    "masters": [
+      "great-pyramid",
+      "obelisk-plaza",
+      "colossus-temple",
+      "pylon-temple",
+      "vaulted-granary",
+      "mudbrick-house",
+      "terrace-temple",
+      "riverside-market"
+    ]
+  },
+  "人工智能与机器学习": {
+    "biomeId": "tang-changan",
+    "biomeName": "唐长安",
+    "biomeNameEn": "Tang Chang’an",
+    "x": 360,
+    "y": 185,
+    "color": "#a37051",
+    "commit": "a04bb6a78cad202163296f386dfcbfe091fd3dbf",
+    "masters": [
+      "tc01-hanyuan-court",
+      "tc05-raised-audience-hall",
+      "tc15-storeyed-square-pagoda",
+      "tc22-open-bell-pavilion",
+      "tc27-small-l-court-house",
+      "tc39-t-plan-eating-house",
+      "tc31-single-house-forecourt",
+      "tc29-continuous-shop-veranda"
+    ]
+  },
+  "物理、化学与材料科学": {
+    "biomeId": "tuscan-tower-town",
+    "biomeName": "托斯卡纳塔城",
+    "biomeNameEn": "Tuscan tower town",
+    "x": 740,
+    "y": 185,
+    "color": "#a48354",
+    "commit": "e524e5f79bd47cb233bdaf7a97abec4e82bc9bcb",
+    "masters": [
+      "street-shop-house",
+      "stepped-slope-house",
+      "wedge-corner-house",
+      "well-court-house",
+      "upper-loggia-workhouse",
+      "three-arch-grain-loggia",
+      "slender-family-tower",
+      "civic-bell-palazzo"
+    ]
+  },
+  "数学、统计与运筹": {
+    "biomeId": "ancient-greece",
+    "biomeName": "爱琴城邦",
+    "biomeNameEn": "Aegean polis",
+    "x": 1120,
+    "y": 185,
+    "color": "#75876a",
+    "commit": "33971f6eb7af7f0c27a3771c7054fba70b106384",
+    "masters": [
+      "grand-temple",
+      "caryatid-temple",
+      "small-shrine",
+      "courtyard-house",
+      "council-hall",
+      "open-air-theater",
+      "colonnaded-market",
+      "coastal-watchtower"
+    ]
+  },
+  "认知、行为与社会科学": {
+    "biomeId": "french-cathedral-town",
+    "biomeName": "法兰西主教座堂镇",
+    "biomeNameEn": "French cathedral town",
+    "x": 1500,
+    "y": 185,
+    "color": "#8f797b",
+    "commit": "cf363cfce763e7960919dcd75d8f0e4ed297fd20",
+    "masters": [
+      "stone-shop-house",
+      "angled-corner-house",
+      "portal-merchant-court",
+      "masons-lodge",
+      "arcaded-cloth-hall",
+      "buttressed-cathedral",
+      "two-level-chapel",
+      "arcaded-council-hall"
+    ]
+  },
+  "生命科学与医学研究方法": {
+    "biomeId": "ancient-maya",
+    "biomeName": "玛雅城邦",
+    "biomeNameEn": "Maya city-state",
+    "x": 360,
+    "y": 550,
+    "color": "#647e55",
+    "commit": "a14c1ec0e522580919c85314252dc1b03e955579",
+    "masters": [
+      "roof-comb-temple",
+      "twin-pyramid-court",
+      "community-hall",
+      "thatch-house",
+      "household-compound",
+      "storage-house",
+      "pottery-court",
+      "market-shelters"
+    ]
+  },
+  "地球、环境与能源科学": {
+    "biomeId": "ancient-egypt",
+    "biomeName": "尼罗河谷",
+    "biomeNameEn": "Nile valley",
+    "x": 740,
+    "y": 550,
+    "color": "#b0905e",
+    "commit": "c235c9e4135e861db6353649ae669294cc9e33c8",
+    "masters": [
+      "great-pyramid",
+      "obelisk-plaza",
+      "colossus-temple",
+      "pylon-temple",
+      "vaulted-granary",
+      "mudbrick-house",
+      "terrace-temple",
+      "riverside-market"
+    ]
+  },
+  "信号、通信、控制与机器人": {
+    "biomeId": "baltic-hanseatic-port",
+    "biomeName": "波罗的海汉萨港",
+    "biomeNameEn": "Baltic Hanseatic port",
+    "x": 1120,
+    "y": 550,
+    "color": "#597e83",
+    "commit": "854498444e1f3509ea7923b04219f551ae3e2ea5",
+    "masters": [
+      "stepped-dielenhaus",
+      "eaves-craft-house",
+      "kemladen-house",
+      "sailmakers-loft",
+      "hoist-warehouse",
+      "treadwheel-cranehouse",
+      "screen-townhall",
+      "stepped-watergate"
+    ]
+  },
+  "计算机系统与信息基础设施": {
+    "biomeId": "ancient-rome",
+    "biomeName": "古罗马",
+    "biomeNameEn": "Ancient Rome",
+    "x": 1500,
+    "y": 550,
+    "color": "#ac705a",
+    "commit": "0af21697e2c3a450fbed9bc37d3723d29ac60211",
+    "masters": [
+      "elliptical-amphitheater",
+      "domed-temple",
+      "triumphal-arch",
+      "civic-basilica",
+      "insula-block",
+      "atrium-house",
+      "curved-market",
+      "aqueduct-section"
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "session_id": "c2664ce1-9d3c-4c09-b815-6d97228318c9",
+  "event_id": "case-screen",
+  "revision": 1,
+  "kind": "transfer_screen",
+  "active_center_id": "04b43c48-dc2e-4b5f-bc5a-8c67d368f072",
+  "active_view_id": "41316dc0fc32a66e79db20af4952514bc50729bb715982ea000954a32640fe8e",
+  "result": {
+    "mode": "transfer",
+    "phase": "adapting",
+    "task_ref": {
+      "id": "breaks",
+      "revision": 1,
+      "fingerprint": "afd201b20ffe140748e92502666d181b0d11497c72bf671e96436da5ed3cf35b"
+    },
+    "candidate_set_ref": {
+      "id": "breaks",
+      "revision": 1,
+      "fingerprint": "5ad80498d0dfd65f2b81372de61a020e9102b10856c23f8a58720b27c4381d25"
+    },
+    "displayed_candidate_refs": [
+      {
+        "id": "response",
+        "revision": 1,
+        "fingerprint": "247357e9354acddcd6be5c8d3bc9411eb6e8d81d5324e0e75b809e9a6fafa28a"
+      }
+    ],
+    "selected_candidate_refs": [
+      {
+        "id": "response",
+        "revision": 1,
+        "fingerprint": "247357e9354acddcd6be5c8d3bc9411eb6e8d81d5324e0e75b809e9a6fafa28a"
+      }
+    ],
+    "candidate_review": {},
+    "paths": [
+      {
+        "candidate_ref": {
+          "id": "response",
+          "revision": 1,
+          "fingerprint": "247357e9354acddcd6be5c8d3bc9411eb6e8d81d5324e0e75b809e9a6fafa28a"
+        },
+        "selection_ref": {
+          "id": "breaks:director-case-01",
+          "revision": 1,
+          "fingerprint": "44c4e142e0b8da2c3a8cf5e020db15f72dc98ff1b64908042bf14b3069b0acdc"
+        },
+        "phase": "adapting",
+        "adaptation_ref": null,
+        "experiment_ref": null,
+        "review": []
+      }
+    ]
+  }
+}

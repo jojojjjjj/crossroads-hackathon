@@ -1,0 +1,597 @@
+{
+  "schema_version": "0.1",
+  "purpose": "原文审查后的关系与对照校准，独立于正式评测",
+  "papers": [
+    {
+      "paper_id": "arxiv:2309.17453",
+      "title": "Efficient Streaming Language Models with Attention Sinks",
+      "branch": "KV缓存与复用"
+    },
+    {
+      "paper_id": "arxiv:2404.11912",
+      "title": "TriForce: Lossless Acceleration of Long Sequence Generation with Hierarchical Speculative Decoding",
+      "branch": "投机解码"
+    },
+    {
+      "paper_id": "arxiv:2408.11049",
+      "title": "MagicDec: Breaking the Latency-Throughput Tradeoff for Long Context Generation with Speculative Decoding",
+      "branch": "投机解码"
+    },
+    {
+      "paper_id": "arxiv:2311.18677",
+      "title": "Splitwise: Efficient generative LLM inference using phase splitting",
+      "branch": "在线服务调度"
+    },
+    {
+      "paper_id": "arxiv:2401.09670",
+      "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
+      "branch": "在线服务调度"
+    },
+    {
+      "paper_id": "arxiv:2508.01989",
+      "title": "Prefill-Decode Aggregation or Disaggregation? Unifying Both for Goodput-Optimized LLM Serving",
+      "branch": "在线服务调度"
+    },
+    {
+      "paper_id": "arxiv:2401.15077",
+      "title": "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty",
+      "branch": "投机解码"
+    },
+    {
+      "paper_id": "arxiv:2406.16858",
+      "title": "EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees",
+      "branch": "投机解码"
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "arxiv:2309.17453@v4:html",
+      "paper_id": "arxiv:2309.17453",
+      "version": "v4",
+      "url": "https://arxiv.org/html/2309.17453v4",
+      "format": "html",
+      "sha256": "6d02f75b566eefce051773fa070ab0416dc9d076eea6a2e418022426aca81c64",
+      "checked_on": "2026-11-19",
+      "access": "下载并回读所列位置",
+      "redistribution": "仅链接与原创转述"
+    },
+    {
+      "document_id": "arxiv:2404.11912@v3:html",
+      "paper_id": "arxiv:2404.11912",
+      "version": "v3",
+      "url": "https://arxiv.org/html/2404.11912v3",
+      "format": "html",
+      "sha256": "b657cc110cfe5e4d5dd50f804ea7ccfa233b1869758deda41606a0c291191712",
+      "checked_on": "2026-11-19",
+      "access": "下载并回读所列位置",
+      "redistribution": "仅链接与原创转述"
+    },
+    {
+      "document_id": "arxiv:2408.11049@v5:html",
+      "paper_id": "arxiv:2408.11049",
+      "version": "v5",
+      "url": "https://arxiv.org/html/2408.11049v5",
+      "format": "html",
+      "sha256": "ba7e5786aaa11359e3736860f74de3771185aab06d2152246e800bb06db17d30",
+      "checked_on": "2026-11-19",
+      "access": "下载并回读所列位置",
+      "redistribution": "仅链接与原创转述"
+    },
+    {
+      "document_id": "arxiv:2311.18677@v2:html",
+      "paper_id": "arxiv:2311.18677",
+      "version": "v2",
+      "url": "https://arxiv.org/html/2311.18677v2",
+      "format": "html",
+      "sha256": "429640c58352c73c45a2d9cde8af930f8ed1c43744301b2e85971432d215599d",
+      "checked_on": "2026-11-19",
+      "access": "下载并回读所列位置",
+      "redistribution": "仅链接与原创转述"
+    },
+    {
+      "document_id": "arxiv:2401.09670@v3:html",
+      "paper_id": "arxiv:2401.09670",
+      "version": "v3",
+      "url": "https://arxiv.org/html/2401.09670v3",
+      "format": "html",
+      "sha256": "6a026577132d18b5ce60554fee75d773026a4cb4dd2586015b4fbb3614d4c556",
+      "checked_on": "2026-11-19",
+      "access": "下载并回读所列位置",
+      "redistribution": "仅链接与原创转述"
+    },
+    {
+      "document_id": "arxiv:2508.01989@v1:html",
+      "paper_id": "arxiv:2508.01989",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2508.01989v1",
+      "format": "html",
+      "sha256": "4ea383b808b458498e1101a434e572296c01e1e8c0bd4b4c752c5aa290444d3a",
+      "checked_on": "2026-11-19",
+      "access": "下载并回读所列位置",
+      "redistribution": "仅链接与原创转述"
+    },
+    {
+      "document_id": "arxiv:2401.15077@v3:html",
+      "paper_id": "arxiv:2401.15077",
+      "version": "v3",
+      "url": "https://arxiv.org/html/2401.15077v3",
+      "format": "html",
+      "sha256": "53e29c02a473574a2948b151f346be7c5e00fe3ca6fa00872104db4d1ca5be53",
+      "checked_on": "2026-11-19",
+      "access": "下载并回读所列位置",
+      "redistribution": "仅链接与原创转述"
+    },
+    {
+      "document_id": "arxiv:2406.16858@v2:html",
+      "paper_id": "arxiv:2406.16858",
+      "version": "v2",
+      "url": "https://arxiv.org/html/2406.16858v2",
+      "format": "html",
+      "sha256": "4bd84f1fdc65db245a37f9e891d551247d5453a38c75c9a1c5cc786236e0a3d3",
+      "checked_on": "2026-11-19",
+      "access": "下载并回读所列位置",
+      "redistribution": "仅链接与原创转述"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "stream-kv",
+      "document_id": "arxiv:2309.17453@v4:html",
+      "anchor": "S3.SS2",
+      "locator": "§3.2 / 图4",
+      "paraphrase": "缓存最初的注意力锚点和近期窗口，对更早且不在锚点的 KV 不再缓存在当前窗口。"
+    },
+    {
+      "evidence_id": "tri-small",
+      "document_id": "arxiv:2404.11912@v3:html",
+      "anchor": "S4.SS2",
+      "locator": "§4.2",
+      "paraphrase": "最小的草稿模型用 StreamingLLM 缓存，向目标模型的稀疏草稿层提供候选。"
+    },
+    {
+      "evidence_id": "tri-full",
+      "document_id": "arxiv:2404.11912@v3:html",
+      "anchor": "S4.SS3",
+      "locator": "§4.3 / 算法1",
+      "paraphrase": "目标模型先用检索得到的稀疏 KV 草拟，再以同一目标模型和完整 KV 作最终验证与纠正。"
+    },
+    {
+      "evidence_id": "magic-inspiration",
+      "document_id": "arxiv:2408.11049@v5:html",
+      "anchor": "S2",
+      "locator": "§2",
+      "paraphrase": "作者明确称受 TriForce 启发，并将研究重点放在更大的批次与中长上下文；未指称继承 TriForce 层级或检索实现。"
+    },
+    {
+      "evidence_id": "magic-sparse",
+      "document_id": "arxiv:2408.11049@v5:html",
+      "anchor": "S3.SS3",
+      "locator": "§3.3",
+      "paraphrase": "用目标模型配稀疏 KV 作草稿，再由完整目标模型路径验证，草稿可选择不同 KV 策略。"
+    },
+    {
+      "evidence_id": "split-transfer",
+      "document_id": "arxiv:2311.18677@v2:html",
+      "anchor": "S4.SS3",
+      "locator": "§IV-C / 图11",
+      "paraphrase": "生成阶段从独立运行的提示处理机器接收该请求的 KV 状态，传输可与计算重叠。"
+    },
+    {
+      "evidence_id": "dist-transfer",
+      "document_id": "arxiv:2401.09670@v3:html",
+      "anchor": "S4",
+      "locator": "§4 / 图6",
+      "paraphrase": "在不同实例部署预填充和解码阶段，通过传输请求 KV 状态把工作交给解码实例。"
+    },
+    {
+      "evidence_id": "dist-concurrent",
+      "document_id": "arxiv:2401.09670@v3:html",
+      "anchor": "S8",
+      "locator": "§8",
+      "paraphrase": "作者称 Splitwise 是采用相似阶段分离思路的同期工作。"
+    },
+    {
+      "evidence_id": "tai-slo-table",
+      "document_id": "arxiv:2508.01989@v1:html",
+      "anchor": "S2.T2",
+      "locator": "§2.3 表2，三组 TTFT 与 TPOT 门槛、聚合与分离两列",
+      "paraphrase": "在 QPS 12 的同一仿真设置中，三组双门槛导致聚合和分离的请求达标率发生反转。"
+    },
+    {
+      "evidence_id": "tai-slo-setup",
+      "document_id": "arxiv:2508.01989@v1:html",
+      "anchor": "S2.SS3",
+      "locator": "§2.3 表2说明及设置段",
+      "paraphrase": "Vidur 仿真采用 Llama-2-70B、TP4、A100-DGX、arXiv 摘要工作负载，限制输入小于 4096 token。"
+    },
+    {
+      "evidence_id": "eagle-tree",
+      "document_id": "arxiv:2401.15077@v3:html",
+      "anchor": "S3.SS3",
+      "locator": "§3.3",
+      "paraphrase": "基线 EAGLE 使用候选草稿树并行验证，使失败时还有其他分支可供检查。"
+    },
+    {
+      "evidence_id": "eagle2-tree",
+      "document_id": "arxiv:2406.16858@v2:html",
+      "anchor": "S4",
+      "locator": "§4、§4.1、§4.2",
+      "paraphrase": "EAGLE-2 保留草稿模型训练、推理和验证阶段，按置信度动态扩张与重排树节点。"
+    }
+  ],
+  "methods": [
+    {
+      "method_id": "stream-window",
+      "paper_id": "arxiv:2309.17453",
+      "name": "StreamingLLM 锚点与近期窗口",
+      "stage": "解码",
+      "bottleneck": "上下文增长与 KV 容量",
+      "operation": "保留开头锚点和最近窗口，当前缓存不含其他历史 KV。",
+      "evidence_ids": [
+        "stream-kv"
+      ]
+    },
+    {
+      "method_id": "tri-small",
+      "paper_id": "arxiv:2404.11912",
+      "name": "TriForce 小模型草稿层",
+      "stage": "投机草稿",
+      "bottleneck": "草稿模型读权重时延",
+      "operation": "小模型用 StreamingLLM 缓存为下一层提出候选。",
+      "evidence_ids": [
+        "tri-small"
+      ]
+    },
+    {
+      "method_id": "tri-self",
+      "paper_id": "arxiv:2404.11912",
+      "name": "TriForce 稀疏 KV 自投机层",
+      "stage": "投机草稿与验证",
+      "bottleneck": "长上下文下读取 KV 的带宽开销",
+      "operation": "目标模型用检索得到的稀疏 KV 草拟，最后以完整 KV 验证和纠正。",
+      "evidence_ids": [
+        "tri-full"
+      ]
+    },
+    {
+      "method_id": "magic-self",
+      "paper_id": "arxiv:2408.11049",
+      "name": "MagicDec 稀疏 KV 自投机",
+      "stage": "投机草稿与验证",
+      "bottleneck": "较大批次的中长上下文 KV 带宽瓶颈",
+      "operation": "对照草稿缓存策略，以完整的目标路径验证稀疏草稿。",
+      "evidence_ids": [
+        "magic-sparse"
+      ]
+    },
+    {
+      "method_id": "split-pd",
+      "paper_id": "arxiv:2311.18677",
+      "name": "Splitwise 阶段分池",
+      "stage": "跨阶段调度",
+      "bottleneck": "预填充和解码资源需求不同",
+      "operation": "独立阶段资源之间搬移请求 KV。",
+      "evidence_ids": [
+        "split-transfer"
+      ]
+    },
+    {
+      "method_id": "dist-pd",
+      "paper_id": "arxiv:2401.09670",
+      "name": "DistServe 阶段分离",
+      "stage": "跨阶段调度",
+      "bottleneck": "阶段干扰和双 SLO 达标",
+      "operation": "预填充实例和解码实例之间传输请求 KV。",
+      "evidence_ids": [
+        "dist-transfer"
+      ]
+    },
+    {
+      "method_id": "tai-aggregate",
+      "paper_id": "arxiv:2508.01989",
+      "name": "表2 对照方案：聚合",
+      "stage": "调度基线",
+      "bottleneck": "双 SLO",
+      "operation": "预填充和解码在聚合部署下调度。",
+      "evidence_ids": [
+        "tai-slo-table",
+        "tai-slo-setup"
+      ]
+    },
+    {
+      "method_id": "tai-disaggregate",
+      "paper_id": "arxiv:2508.01989",
+      "name": "表2 对照方案：分离",
+      "stage": "调度基线",
+      "bottleneck": "双 SLO",
+      "operation": "预填充和解码在分离部署下调度。",
+      "evidence_ids": [
+        "tai-slo-table",
+        "tai-slo-setup"
+      ]
+    },
+    {
+      "method_id": "eagle-tree",
+      "paper_id": "arxiv:2401.15077",
+      "name": "EAGLE 静态草稿树",
+      "stage": "投机草稿与验证",
+      "bottleneck": "单路径草稿失败后丢失备选",
+      "operation": "构建候选树并由目标模型一次处理多个分支。",
+      "evidence_ids": [
+        "eagle-tree"
+      ]
+    },
+    {
+      "method_id": "eagle2-tree",
+      "paper_id": "arxiv:2406.16858",
+      "name": "EAGLE-2 动态草稿树",
+      "stage": "投机草稿与验证",
+      "bottleneck": "固定树形无法反映上下文接受概率变化",
+      "operation": "按草稿置信度动态扩展并重排候选树，保留既有草稿与验证。",
+      "evidence_ids": [
+        "eagle2-tree"
+      ]
+    }
+  ],
+  "mechanisms": [
+    {
+      "mechanism_id": "sparse-draft-full-verify",
+      "name": "目标模型用稀疏 KV 草拟，再以完整 KV 校验"
+    },
+    {
+      "mechanism_id": "pd-kv-move",
+      "name": "将预填充和解码分配独立资源并传输请求 KV"
+    }
+  ],
+  "assertions": [
+    {
+      "assertion_id": "tri-uses-stream",
+      "kind": "BUILDS_ON",
+      "subject_id": "tri-small",
+      "object_id": "stream-window",
+      "scope": "继承限定在初级小模型草稿缓存，不外推到最终目标 KV。",
+      "origin": "paper_report",
+      "review": "verified",
+      "evidence": [
+        {
+          "evidence_id": "tri-small",
+          "role": "后作"
+        },
+        {
+          "evidence_id": "stream-kv",
+          "role": "前作"
+        }
+      ]
+    },
+    {
+      "assertion_id": "tri-sparse-mechanism",
+      "kind": "USES_MECHANISM",
+      "subject_id": "tri-self",
+      "object_id": "sparse-draft-full-verify",
+      "scope": "TriForce 的目标模型草稿与验证，限定于 KV 的角色。",
+      "origin": "paper_report",
+      "review": "verified",
+      "evidence": [
+        {
+          "evidence_id": "tri-full",
+          "role": "方法"
+        }
+      ]
+    },
+    {
+      "assertion_id": "magic-sparse-mechanism",
+      "kind": "USES_MECHANISM",
+      "subject_id": "magic-self",
+      "object_id": "sparse-draft-full-verify",
+      "scope": "MagicDec 的压缩草稿与验证，具体稀疏策略独立于 TriForce 层级。",
+      "origin": "paper_report",
+      "review": "verified",
+      "evidence": [
+        {
+          "evidence_id": "magic-sparse",
+          "role": "方法"
+        }
+      ]
+    },
+    {
+      "assertion_id": "magic-cites-tri",
+      "kind": "CITES",
+      "subject_id": "arxiv:2408.11049",
+      "object_id": "arxiv:2404.11912",
+      "scope": "用途为灵感及先前方法对照。",
+      "origin": "paper_report",
+      "review": "verified",
+      "evidence": [
+        {
+          "evidence_id": "magic-inspiration",
+          "role": "引用"
+        }
+      ]
+    },
+    {
+      "assertion_id": "dist-cites-split",
+      "kind": "CITES",
+      "subject_id": "arxiv:2401.09670",
+      "object_id": "arxiv:2311.18677",
+      "scope": "正文明确为同期工作引用。",
+      "origin": "paper_report",
+      "review": "verified",
+      "evidence": [
+        {
+          "evidence_id": "dist-concurrent",
+          "role": "引用"
+        }
+      ]
+    },
+    {
+      "assertion_id": "dist-pd-mechanism",
+      "kind": "USES_MECHANISM",
+      "subject_id": "dist-pd",
+      "object_id": "pd-kv-move",
+      "scope": "只对齐阶段分离与 KV 转发。",
+      "origin": "paper_report",
+      "review": "verified",
+      "evidence": [
+        {
+          "evidence_id": "dist-transfer",
+          "role": "方法"
+        }
+      ]
+    },
+    {
+      "assertion_id": "split-pd-mechanism",
+      "kind": "USES_MECHANISM",
+      "subject_id": "split-pd",
+      "object_id": "pd-kv-move",
+      "scope": "只对齐阶段分离与 KV 转发。",
+      "origin": "paper_report",
+      "review": "verified",
+      "evidence": [
+        {
+          "evidence_id": "split-transfer",
+          "role": "方法"
+        }
+      ]
+    },
+    {
+      "assertion_id": "eagle2-builds",
+      "kind": "BUILDS_ON",
+      "subject_id": "eagle2-tree",
+      "object_id": "eagle-tree",
+      "scope": "沿用原草稿模型与验证阶段。",
+      "origin": "paper_report",
+      "review": "verified",
+      "evidence": [
+        {
+          "evidence_id": "eagle2-tree",
+          "role": "后作"
+        },
+        {
+          "evidence_id": "eagle-tree",
+          "role": "前作"
+        }
+      ]
+    },
+    {
+      "assertion_id": "eagle2-modifies",
+      "kind": "MODIFIES",
+      "subject_id": "eagle2-tree",
+      "object_id": "eagle-tree",
+      "scope": "保留草稿模型及验证，静态树改为置信度动态扩张与重排。",
+      "origin": "paper_report",
+      "review": "verified",
+      "evidence": [
+        {
+          "evidence_id": "eagle2-tree",
+          "role": "后作"
+        },
+        {
+          "evidence_id": "eagle-tree",
+          "role": "前作"
+        }
+      ],
+      "kept": "原草稿模型训练、推理与验证",
+      "changed": "固定形状改为动态扩张与重排",
+      "unknowns": [
+        {
+          "field": "在线请求 SLO 变化",
+          "reason": "所引用方法段及离线对照无法确认"
+        }
+      ]
+    }
+  ],
+  "experiment": {
+    "experiment_id": "taichi-v1-table2",
+    "evidence_family_id": "taichi-v1-table2",
+    "experiment_type": "simulation",
+    "simulator": "Vidur",
+    "model": "Llama-2-70B",
+    "tensor_parallel_degree": 4,
+    "hardware_profile": "A100-DGX，原文列 4 节点和 8-GPU 配置",
+    "workload": "arXiv 摘要，输入小于 4096 token",
+    "qps": 12
+  },
+  "comparisons": [
+    {
+      "comparison_id": "tai-16s-60ms",
+      "experiment_id": "taichi-v1-table2",
+      "subject_id": "tai-disaggregate",
+      "baseline_id": "tai-aggregate",
+      "conditions": {
+        "ttft_ms": 16000,
+        "tpot_ms": 60
+      },
+      "metric": "双 SLO 请求达标率",
+      "unit": "%",
+      "subject_value": 98,
+      "baseline_value": 7,
+      "origin": "paper_report",
+      "review": "verified",
+      "evidence_ids": [
+        "tai-slo-table",
+        "tai-slo-setup"
+      ],
+      "costs": [
+        {
+          "dimension": "单独的网络开销",
+          "value": null,
+          "reason": "本表未单独报告"
+        }
+      ]
+    },
+    {
+      "comparison_id": "tai-5s-250ms",
+      "experiment_id": "taichi-v1-table2",
+      "subject_id": "tai-disaggregate",
+      "baseline_id": "tai-aggregate",
+      "conditions": {
+        "ttft_ms": 5000,
+        "tpot_ms": 250
+      },
+      "metric": "双 SLO 请求达标率",
+      "unit": "%",
+      "subject_value": 42,
+      "baseline_value": 97,
+      "origin": "paper_report",
+      "review": "verified",
+      "evidence_ids": [
+        "tai-slo-table",
+        "tai-slo-setup"
+      ],
+      "costs": [
+        {
+          "dimension": "单独的网络开销",
+          "value": null,
+          "reason": "本表未单独报告"
+        }
+      ]
+    },
+    {
+      "comparison_id": "tai-6s-100ms",
+      "experiment_id": "taichi-v1-table2",
+      "subject_id": "tai-disaggregate",
+      "baseline_id": "tai-aggregate",
+      "conditions": {
+        "ttft_ms": 6000,
+        "tpot_ms": 100
+      },
+      "metric": "双 SLO 请求达标率",
+      "unit": "%",
+      "subject_value": 50,
+      "baseline_value": 16,
+      "origin": "paper_report",
+      "review": "verified",
+      "evidence_ids": [
+        "tai-slo-table",
+        "tai-slo-setup"
+      ],
+      "costs": [
+        {
+          "dimension": "单独的网络开销",
+          "value": null,
+          "reason": "本表未单独报告"
+        }
+      ]
+    }
+  ]
+}

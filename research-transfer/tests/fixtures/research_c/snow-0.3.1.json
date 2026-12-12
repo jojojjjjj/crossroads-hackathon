@@ -1,0 +1,115 @@
+{
+  "request": {
+    "schema_version": 1,
+    "question": "只用当前时刻可取得的稀疏雪深站点观测，在给定时限内估计当前的网格雪深。有哪些可迁移的反演操作？",
+    "entries": [
+      {"kind": "ref", "ref": {"kind": "Method", "id": "archive:MATH-0151#partially-learned-gradient-descent"}},
+      {"kind": "ref", "ref": {"kind": "Method", "id": "archive:MATH-0012#perturbed-eki"}},
+      {"kind": "ref", "ref": {"kind": "Method", "id": "archive:EARTH-0158#compare"}}
+    ],
+    "query_terms": ["online snow depth reconstruction", "snow depth", "partially learned gradient descent", "ensemble Kalman inversion"],
+    "constraints": ["只使用估计时刻可获得的观测", "单次延迟上限 250 ms（仅本任务示例）"],
+    "limit": 6
+  },
+  "task": {
+    "id": "snow-depth-now",
+    "user_turn_id": "snow-example-task",
+    "target": {
+      "question": "怎样从此刻可取得的稀疏站点观测估计当前网格雪深？",
+      "bottleneck": "站点稀疏且分布不均匀，逐格观测不可得。",
+      "outcome": "使网格在留出站点的估计更准确。",
+      "input": "估计时刻可获得的稀疏站点雪深与站点坐标。",
+      "output": "该估计时刻的网格雪深场。",
+      "success": "在当前可用信息和单次延迟上限内，改善留出站点的雪深绝对误差。"
+    },
+    "hard_constraints": [
+      {"id": "arrival", "text": "估计时只读取该时刻已取得的观测。"},
+      {
+        "id": "deadline",
+        "text": "从已取得站点数据到输出网格的单次端到端时间不超过 250 ms。",
+        "measurement": {"field": "estimate latency", "op": "<=", "value": 250, "unit": "ms", "scope": "target host, station input to grid output"}
+      }
+    ],
+    "baseline": "用同一批当前站点读数进行空间插值。",
+    "adjustable": ["网格更新的内部表示、迭代策略和离线准备方式。"],
+    "unknowns": ["目标设备", "历史成对场和站点数据是否可用", "站点覆盖与噪声"]
+  },
+  "entry_roles": [
+    {"entry_index": 0, "role": "source", "text": "图像逆问题中的部分学习梯度更新"},
+    {"entry_index": 1, "role": "source", "text": "扰动集合 Kalman 反演"},
+    {"entry_index": 2, "role": "background", "text": "雪深再分析在站点坐标的对照"}
+  ],
+  "proposals": [
+    {
+      "id": "gradient-update",
+      "label": "用站点残差引导学习型网格修正",
+      "mechanism_key": "model-gradient residual update",
+      "target_location": "从插值初值校正网格雪深的步骤。",
+      "rationale": "给定网格，可按站点位置前向采样并把站点失配反映到网格上。稀疏观测下可将这一失配项与独立空间正则项同时送给更新器。",
+      "adaptation": "用站点抽样代替 CT 投影，用当前站点插值场代替 CT 近似逆，重新拟合更新器并明确切断预测时点之后的观测。",
+      "expected_effect": "在留出站点上降低雪深绝对误差。",
+      "primary_risk": "训练所需的历史站点与场的成对资料可能缺失。",
+      "reason": "站点失配可进入来源方法中的同一更新位置。",
+      "sources": [
+        {
+          "method_id": "archive:MATH-0151#partially-learned-gradient-descent",
+          "operation": "从近似逆初值出发，将当前图像、记忆、失配梯度和正则项梯度输入同一学习更新器并累加图像增量。",
+          "evidence_ids": ["archive:MATH-0151#evidence:algorithm"]
+        }
+      ],
+      "target_basis": {
+        "reason": "用户给定当前站点输入和网格输出。雪深论文在站点坐标对照再分析场，提供观测位置的类比。",
+        "evidence_ids": ["archive:EARTH-0158#evidence:ev-design", "archive:EARTH-0158#evidence:ev-stations"]
+      },
+      "condition_checks": [
+        {"constraint_id": "arrival", "original": {"status": "unknown", "reason": "原实例是完整 CT 测量输入，当前站点的抵达时序和训练数据切分有待核对。"}},
+        {"constraint_id": "deadline", "original": {"status": "unknown", "reason": "原 CT 运行条件不足以估计目标设备的端到端延迟。"}}
+      ],
+      "prior_work": {
+        "retrieval_indices": [0, 1],
+        "conclusion": "no_match",
+        "checked": [
+          {"node_id": "archive:EARTH-0158#compare", "status": "published_excerpt", "evidence_ids": ["archive:EARTH-0158#evidence:ev-design", "archive:EARTH-0158#evidence:ev-stations"]},
+          {"node_id": "archive:MATH-0151#partially-learned-gradient-descent", "status": "published_excerpt", "evidence_ids": ["archive:MATH-0151#evidence:algorithm"]}
+        ],
+        "gaps": ["当前检索有截断。指定片段一处描述雪深验证设计，另一处描述 CT 更新。针对同一在线雪深拟议方案的完整原文对照留待选择后补做。"]
+      },
+      "validation_hint": "先核对当前时点站点掩膜下的网格失配项能否保留必要的空间信息。"
+    },
+    {
+      "id": "ensemble-update",
+      "label": "用集合协方差把站点误差传到网格",
+      "mechanism_key": "ensemble covariance gain",
+      "target_location": "依据少量站点观测，从候选雪深场集合更新当前估计。",
+      "rationale": "候选雪深场及其站点预测可构成经验交叉协方差，用经验增益把站点创新量传给网格。",
+      "adaptation": "在估计之前准备雪深场集合，以当前可见站点作前向采样，并把集合更新限制在符合时限的工作量内。",
+      "expected_effect": "在留出站点上改善只有空间插值时的估计。",
+      "primary_risk": "初始集合张成空间可能无法表示局地积雪，且计算代价随规模增加。",
+      "reason": "经验增益提供区别于学习梯度更新的空间传播方式。",
+      "sources": [
+        {
+          "method_id": "archive:MATH-0012#perturbed-eki",
+          "operation": "从集合的交叉协方差和预测协方差构造增益，对每个成员施加乘有增益的观测创新量。",
+          "evidence_ids": ["archive:MATH-0012#evidence:ev-gain", "archive:MATH-0012#evidence:ev-update"]
+        }
+      ],
+      "target_basis": {
+        "reason": "用户给定当前站点观测，现有雪深对照材料可用于说明如何在站点坐标取场值。",
+        "evidence_ids": ["archive:EARTH-0158#evidence:ev-design", "archive:EARTH-0158#evidence:ev-stations"]
+      },
+      "condition_checks": [
+        {"constraint_id": "arrival", "original": {"status": "unknown", "reason": "来源算法对固定观测迭代，当前可见观测与先验集合的时间边界需要在目标任务核对。"}},
+        {"constraint_id": "deadline", "original": {"status": "unknown", "reason": "可用材料没有目标网格、集合规模和目标设备下的计时。"}}
+      ],
+      "prior_work": {
+        "retrieval_indices": [0, 1],
+        "conclusion": "no_match",
+        "checked": [
+          {"node_id": "archive:EARTH-0158#compare", "status": "published_excerpt", "evidence_ids": ["archive:EARTH-0158#evidence:ev-design"]},
+          {"node_id": "archive:MATH-0012#perturbed-eki", "status": "published_excerpt", "evidence_ids": ["archive:MATH-0012#evidence:ev-gain", "archive:MATH-0012#evidence:ev-update"]}
+        ],
+        "gaps": ["这两段材料分别绑定雪深对照和一般反演更新。雪数据同化相关工作与该估计协议的对应关系仍待查，且本次内容召回截断。"]
+      }
+    }
+  ]
+}

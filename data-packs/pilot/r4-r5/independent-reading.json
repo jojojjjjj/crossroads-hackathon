@@ -1,0 +1,103 @@
+{
+  "works": [
+    {
+      "paper_id": "arxiv:2505.13109",
+      "title": "FreeKV: Boosting KV Cache Retrieval for Efficient LLM Inference",
+      "version": "v5",
+      "version_date": "2026-03-09",
+      "url": "https://arxiv.org/html/2505.13109v5",
+      "sha256": "dc15104847e991a1682081c8ec786fdfae9c707e538bb785cc31e62a71160ecc",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 3.2, group-consistent selection",
+          "anchor": "S3.SS2",
+          "needle": "FreeKV adopts page-wise selection",
+          "observation": "FreeKV scores historical pages using the query and pooled keys. It speculatively reuses the previous decode step’s pages, and all query heads sharing a KV head select a consistent group of pages."
+        },
+        {
+          "axis": "intervention",
+          "locator": "Section 3.3, head-wise correction",
+          "anchor": "S3.SS3",
+          "needle": "cosine similarity of query vectors",
+          "observation": "Changes between consecutive queries trigger page reselection and recall for selected KV heads. This provides a tested alternative to selecting fresh pages throughout every decode step."
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 5.3, efficiency setup and exclusions",
+          "anchor": "S5.SS3",
+          "needle": "Nvidia A100 40GB GPU",
+          "observation": "The efficiency runs use an A100 with 40 GB and CPU offloading over PCIe. Quest is excluded from the speed comparison because some larger settings exhaust GPU memory. The reported hardware size does not establish equal measured peak device allocations across all arms."
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Section 5.1, table 2, Llama-3.1-8B-Instruct rows",
+          "anchor": "S5.T2",
+          "needle": "LongBench v2",
+          "observation": "FreeKV and full KV both score 29.22 overall on LongBench v2 for Llama-3.1-8B-Instruct. The length breakdown describes task inputs. These rows do not separate key position or retrieval distance."
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 5.3, two efficiency scenarios",
+          "anchor": "S5.SS3",
+          "needle": "32K input, 512 output",
+          "observation": "The two input/output profiles are 32K/512 tokens and 600/16K tokens. Timing these profiles separately does not specify a shared mixed-length arrival trace."
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 5.3, figure 7 and end-to-end latency discussion",
+          "anchor": "S5.SS3",
+          "needle": "End-to-end latency",
+          "observation": "Figure 7 reports end-to-end latency and speedups by model, batch size and length scenario. The section supplies no arrival-to-completion request P99 for a replay carrying the evaluated accuracy items."
+        }
+      ],
+      "remaining": "FreeKV already combines adaptive KV page recall, quality tests and end-to-end latency comparisons. The cited experiments leave the selector-only trade-off unresolved for matched mixed arrivals, equal whole-device allocation, distance-binned key recovery and request P99 on the same observations."
+    },
+    {
+      "paper_id": "arxiv:2503.00392",
+      "title": "Progressive Sparse Attention: Algorithm and System Co-design for Efficient Attention in LLM Serving",
+      "version": "v1",
+      "version_date": "2025-03-01",
+      "url": "https://arxiv.org/html/2503.00392v1",
+      "sha256": "3771f186eec0a87e4a02da2b80234b7855535946494109d8d9c390c8dba81b37",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 3.2, algorithm 1",
+          "anchor": "S3.SS2",
+          "needle": "threshold-based KV block selection",
+          "observation": "PSA ranks past KV blocks against the current decoding query and stops attention progressively when the estimated accumulated attention reaches a threshold. The effective budget can vary by layer and query token."
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 5.1, testbed",
+          "anchor": "S5.SS1",
+          "needle": "40 GB HBM",
+          "observation": "The tests share a 40 GB A100 and 128 GB of host DRAM. Figure 5 compares KV used during attention at a target accuracy. These quantities do not establish measured whole-device peak bytes per tested policy."
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 5.1, workload and arrival generation",
+          "anchor": "S5.SS1",
+          "needle": "Poisson distribution",
+          "observation": "The efficiency trace combines requests from eight LongBench datasets, using synthetic Poisson arrival times. Accuracy is evaluated separately by dataset. The passage gives no paired retrieval outcomes and completion latencies for individual replay requests."
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Section 5.2, figure 5 and average request accuracy",
+          "anchor": "S5.SS2",
+          "needle": "average request accuracy",
+          "observation": "The KV comparison tunes configurations to a 98% average request accuracy target relative to full-cache attention. This average does not give distant-key recovery in position or distance bins."
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 5.2, capacity evaluation and figure 6",
+          "anchor": "S5.SS2",
+          "needle": "P99 TBT latency",
+          "observation": "Figure 6 reports service capacity under time-between-tokens P99 thresholds. For Llama-3.1-8B the thresholds are 100 and 500 ms. The queueing condition uses median scheduling delay; neither quantity is an arrival-to-completion request P99."
+        }
+      ],
+      "remaining": "PSA brings adaptive historical-block selection into a multi-dataset arrival trace and reports token-tail-constrained capacity. Its quality aggregation and token-tail metric leave recovery by key distance and request-completion P99 unpaired. The comparison also changes execution and memory management alongside selection."
+    }
+  ]
+}

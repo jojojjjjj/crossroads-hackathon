@@ -1,0 +1,86 @@
+/* The relation plate follows the column of the paper, including its full height. */
+#relationship-plate .plot { height:auto; min-height:0; overflow:visible; }
+#relationship-plate { container-type:inline-size; }
+#relationship-plate .map-head { min-height:56px; padding-inline:0; flex-wrap:wrap; justify-content:flex-start; gap:6px 16px; border-bottom:1px solid var(--rule); }
+#relationship-plate .map-count { font-variant-numeric:tabular-nums; }
+#relationship-plate .semantic-toolbar { justify-content:flex-end; gap:18px; padding:0; min-height:31px; border:0; }
+#relationship-plate .semantic-toolbar:has(.context-toggle[hidden]):has(.zoom-tools[hidden]) { display:none; }
+#relationship-plate .zoom-tools button { height:25px; }
+#relationship-plate .zoom-tools:focus-within { z-index:1; }
+#relationship-plate .map-foot { align-items:baseline; padding:9px 0 10px; }
+#relationship-plate .semantic-heading { font:13px/1.45 var(--serif); }
+.plate-caption { min-width:0; }
+.plate-caption:has(.chart-preview:not([hidden])) #selected-edge-description { display:none; }
+#relationship-plate .semantic-heading:not(:empty)::before { width:14px; height:1px; vertical-align:.28em; }
+.research-viewport {
+  position:relative;
+  width:100%;
+  overflow-x:auto;
+  scrollbar-width:thin;
+  scrollbar-color:#ada899 transparent;
+  overscroll-behavior-x:contain;
+}
+.plot #network {
+  display:block;
+  margin-inline:auto;
+  overflow:hidden;
+  --chart-ground:var(--map);
+  --chart-ink:var(--ink);
+  --chart-muted:var(--muted);
+}
+.chart-section-name { fill:var(--chart-ink); font:600 18px/1 var(--serif); }
+.chart-section { pointer-events:none; }
+.chart-node, .chart-edge { cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent; }
+.chart-node { --station-tone:var(--chart-ink); }
+.chart-node[data-focus="true"] { --station-tone:var(--rust); }
+.chart-name { fill:var(--station-tone); font:600 18px/1 var(--serif); }
+.chart-method-name { fill:var(--chart-ink); font:13px/1 var(--serif); }
+.chart-year { fill:var(--chart-muted); font:10px/1 var(--mono); }
+.chart-edge { --trace-width:1.15; --trace-opacity:.9; }
+.chart-edge:is([aria-pressed="true"], .is-preview, :focus-visible) { --trace-width:1.8; --trace-opacity:1; }
+.chart-trace, .chart-hit {
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+.chart-trace { stroke:var(--edge-tone); stroke-width:var(--trace-width); opacity:var(--trace-opacity); }
+.pen-stroke .chart-trace { stroke:transparent; }
+.chart-pen {
+  fill:var(--edge-tone);
+  stroke:var(--edge-tone);
+  stroke-width:0;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+.chart-edge:is([aria-pressed="true"], .is-preview) .chart-pen { stroke-width:.32; }
+.chart-edge:focus-visible .chart-pen { stroke-width:.65; }
+.chart-edge[data-kind="CITES"] .chart-trace { stroke-dasharray:1 3.4; }
+.chart-hit { stroke:transparent; stroke-width:12; pointer-events:stroke; }
+.chart-arrow, .chart-terminal {
+  fill:var(--edge-tone);
+  pointer-events:none;
+}
+.chart-layer:has(.mp-edge.is-preview) .mp-edge:not(.is-preview) :is(.chart-pen,.chart-trace,.chart-arrow),
+.rp-family:has(.rp-edge.is-preview) .rp-edge:not(.is-preview) :is(.chart-trace,.chart-arrow,.chart-terminal) {
+  opacity:.55;
+}
+.chart-edge:focus-visible .chart-trace { stroke-width:2.4; }
+.chart-node:focus-visible .chart-name { text-decoration:underline; text-underline-offset:3px; }
+#network[data-zoomed="true"] { cursor:grab; }
+#network:focus-visible { outline:2px solid var(--rust); outline-offset:-3px; }
+@media(max-width:600px) {
+  #relationship-plate .map-head { min-height:46px; }
+  #relationship-plate .map-switch .icon { display:none; }
+  #relationship-plate .semantic-toolbar { gap:14px; }
+  #relationship-plate .map-foot { flex-wrap:nowrap; gap:14px; }
+}
+#relationship-plate .map-heading { flex:1 1 auto; }
+#relationship-plate .map-head .map-actions { padding-inline-start:12px; border-inline-start:1px solid var(--rule); }
+@container(max-width:700px) {
+  #relationship-plate .map-head { gap:4px 12px; padding-block:9px 4px; }
+  #relationship-plate .map-heading { flex:1 1 min-content; }
+  #relationship-plate .map-head .map-actions { margin-inline-start:auto; padding:0; border:0; }
+  #relationship-plate .semantic-toolbar { order:3; flex-basis:100%; justify-content:space-between; }
+  #relationship-plate .zoom-tools { margin-inline-start:auto; }
+}

@@ -1,0 +1,248 @@
+{
+  "fixture": "controlled-c3-online",
+  "target": {
+    "question": "在台架实时控制器上，因果去噪和迟滞能否减少背景误警且满足告警期限？",
+    "bottleneck": "短促噪声会触发既有告警，组合改动可能延迟真正告警。",
+    "outcome": "减少背景告警，保持真实越界的实时发布。",
+    "input": "按实际时钟进入控制器的温度样本流。",
+    "output": "既有实时告警通道上的事件。",
+    "success": "背景误警下降，每次真实越界均在规定的 500 ms 内发布告警。"
+  },
+  "hard_constraints": [
+    {
+      "id": "causal",
+      "text": "告警算法只可使用已到达样本。"
+    },
+    {
+      "id": "deadline",
+      "text": "每次真实越界均须在 500 ms 内发布告警。",
+      "measurement": {
+        "field": "alarm_delay",
+        "unit": "ms",
+        "scope": "每臂每次真实越界从控制器收到首个越界样本至发布告警",
+        "op": "<=",
+        "value": 500
+      }
+    },
+    {
+      "id": "window",
+      "text": "台架实验使用同一段设备窗口，总占用最多 30 分钟。"
+    }
+  ],
+  "hypothesis": {
+    "id": "h-joint-delay",
+    "statement": "组合改动可以减少由振铃造成的误警，同时把每次真实越界的发布延迟维持在上限内。",
+    "expected_effect": "组合臂减少背景误警，单件和组合的延迟代价可对照。",
+    "failure_condition": "滤波与迟滞叠加导致告警在 500 ms 内未发布。",
+    "priority": "critical",
+    "status": "untested"
+  },
+  "resources": [
+    {
+      "id": "bench",
+      "description": "能按实时采样接口输入并记录现有告警时间戳的温控台架，含冻结的基线设置。",
+      "availability": "available",
+      "basis": "受控用户输入提供台架接口说明与设置标识 THERM-R2。"
+    },
+    {
+      "id": "trace",
+      "description": "台架升温阶跃和无越界振铃的本地输入脚本参数及独立事件标签。",
+      "availability": "available",
+      "basis": "受控用户输入列出刺激参数集 STIM-v1 与参考通道。"
+    },
+    {
+      "id": "slot",
+      "description": "待确认的单个设备预约，最多 30 分钟。",
+      "availability": "unknown",
+      "basis": "受控用户输入给了上限，尚无预约回执。"
+    }
+  ],
+  "draft": {
+    "hypothesis_id": "h-joint-delay",
+    "requirements": [
+      {
+        "resource_id": "bench",
+        "use": "在同一台架校准输入和告警记录，接入四臂。"
+      },
+      {
+        "resource_id": "trace",
+        "use": "向四臂提供匹配的越界与无越界刺激。"
+      },
+      {
+        "resource_id": "slot",
+        "use": "留出计时校准、16 个计时段和复位时间，整个试验受 30 分钟上限约束。",
+        "question": "能否确认同一台设备有连续 30 分钟的可用窗口，供四臂轮换和复位？"
+      }
+    ],
+    "inputs": [
+      {
+        "id": "steps-and-ringing",
+        "resource_id": "trace",
+        "selection": "冻结两类实时时序刺激，每个配对轮次含真实越界与无越界振铃；刺激种子只给台架驱动器。",
+        "mechanism": "真实越界暴露组合延迟，无越界振铃检验误警变化。"
+      }
+    ],
+    "components": [
+      {
+        "id": "filter",
+        "change": "在阈值前增加只看历史样本的因果短窗滤波。"
+      },
+      {
+        "id": "hysteresis",
+        "change": "用锁定的上下阈值替换单阈值告警状态机。"
+      }
+    ],
+    "arms": [
+      {
+        "id": "baseline",
+        "component_ids": [],
+        "procedure": "使用台架冻结的单阈值告警。"
+      },
+      {
+        "id": "filter-only",
+        "component_ids": [
+          "filter"
+        ],
+        "procedure": "滤波后接同一个基线告警。"
+      },
+      {
+        "id": "hysteresis-only",
+        "component_ids": [
+          "hysteresis"
+        ],
+        "procedure": "原始样本直接送入迟滞状态机。"
+      },
+      {
+        "id": "combined",
+        "component_ids": [
+          "filter",
+          "hysteresis"
+        ],
+        "procedure": "滤波后送入迟滞状态机。"
+      }
+    ],
+    "comparison": {
+      "baseline_arm_id": "baseline",
+      "treatment_arm_id": "combined",
+      "controls": "同台架、采样时钟、输出边界和刺激清单，按轮次轮换臂的先后，臂间恢复到同一初态并记录复位。",
+      "available_information": "控制器只接到当前与过去样本；预定刺激、参考越界标签和未来时钟由台架评分器隔离。",
+      "sampling": "封存 4 个配对轮次，每轮每臂一个 60 秒计时段，预留 14 分钟用于校准、复位及余量。超过额度则保留未完成段。",
+      "combination": {
+        "interpretation": "四臂配对比较各组件的边际效果，并用同轮延迟差的差检查交互代价。",
+        "isolations": [
+          {
+            "from_arm_id": "baseline",
+            "to_arm_id": "filter-only",
+            "effect": "无迟滞时滤波的误警与延迟效应。"
+          },
+          {
+            "from_arm_id": "baseline",
+            "to_arm_id": "hysteresis-only",
+            "effect": "无滤波时迟滞的误警与延迟效应。"
+          },
+          {
+            "from_arm_id": "filter-only",
+            "to_arm_id": "combined",
+            "effect": "已有滤波时增加迟滞的额外延迟。"
+          },
+          {
+            "from_arm_id": "hysteresis-only",
+            "to_arm_id": "combined",
+            "effect": "已有迟滞时增加滤波的额外延迟。"
+          }
+        ]
+      }
+    },
+    "metrics": [
+      {
+        "id": "false-alarms",
+        "field": "background_false_alarms",
+        "unit": "count",
+        "scope": "各臂同轮无越界段",
+        "calculation": "按配对轮次计无越界段发布的告警数，保留有效背景时长。",
+        "start": "控制器收到无越界段首个样本。",
+        "end": "该段预先登记的评分窗口关闭。"
+      },
+      {
+        "id": "delay",
+        "field": "alarm_delay",
+        "unit": "ms",
+        "scope": "每臂每次真实越界从控制器收到首个越界样本至发布告警",
+        "calculation": "用同一校准时钟相减，保留每次真实越界的延迟和未及时发布状态。",
+        "start": "控制器收到首个参考越界样本。",
+        "end": "发布对应告警，或到 500 ms 期限仍未发布。"
+      }
+    ],
+    "failure_protocol": {
+      "log": "逐臂逐轮登记已计划、已投入、已完成、逾期、未告警、无效或未完成段及原因。",
+      "accounting": "统一到 500 ms 判迟发或缺失，已投入的逾期计入违例；设备中断和未完成留在分母核对表，缺有效配对则证据不足。"
+    },
+    "constraint_checks": [
+      {
+        "constraint_id": "causal",
+        "guard": "运行前核对控制器与评分器接口隔离；发现前视数据就停止并保留日志。"
+      },
+      {
+        "constraint_id": "deadline",
+        "metric_id": "delay",
+        "guard": "逐次检查新臂的硬期限，未在期限内发布判违例，记录测量后停止该臂。"
+      },
+      {
+        "constraint_id": "window",
+        "guard": "按设备时钟记录校准、上机和复位，接近 30 分钟时停止新计时段并保留未完成段。"
+      }
+    ],
+    "steps": [
+      {
+        "id": "setup",
+        "action": "等待预约确认后，冻结四臂顺序、刺激清单、台架时钟校准及统一停止规则。",
+        "resource_ids": [
+          "bench",
+          "trace",
+          "slot"
+        ],
+        "outputs": [
+          "预约回执",
+          "四臂配对清单与校准记录"
+        ]
+      },
+      {
+        "id": "implement",
+        "action": "实现双组件开关与事件采集入口，按用户给的台架文档连接时间戳记录。",
+        "resource_ids": [
+          "bench"
+        ],
+        "outputs": [
+          "待实现的组件适配器",
+          "共同日志格式"
+        ]
+      },
+      {
+        "id": "analyze",
+        "action": "按计划进行四臂实时测量并保留异常，按轮汇总误警、期限违例和交互延迟。",
+        "resource_ids": [
+          "bench",
+          "trace",
+          "slot"
+        ],
+        "outputs": [
+          "逐段日志",
+          "逐轮组件对照和决策表"
+        ]
+      }
+    ],
+    "decision": {
+      "primary_metric_id": "false-alarms",
+      "basis": "500 ms 和总设备时间来自受控任务。四个有效配对轮次中合计少两次误警是本次样例的筛选约定。",
+      "continue": "四轮有效配对，组合臂比基线少至少两次误警，且每次真实越界都满足告警期限。",
+      "adjust": "满足时限但某单件带来大部分收益或组合误警改善不足，按隔离结果修订参数。",
+      "stop": "组合出现任一次告警期限违例，或任何协议硬限制被破坏。",
+      "insufficient_evidence": "时钟校准失败、预约导致配对未完成，或基线几乎没有暴露可比较的背景误警。"
+    },
+    "scope": {
+      "reduced": "有限设备窗口仅覆盖冻结的温度刺激及复位后的计时段。",
+      "retained": "实际时钟、因果数据边界和同一告警期限按设备执行。",
+      "limits": "单台设备及有限刺激的结果无法验证长期漂移、现场负载和其他台架的延迟。"
+    }
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "scope": "Title-level catalog eligibility and branch triage. Direct citations are OpenAlex metadata.",
+  "works": [
+    {
+      "work_id": "https://openalex.org/W7213607715",
+      "title": "PrefixBench-H100: Characterizing Prefix Reuse and Time-to-First-Token in H100 LLM Serving",
+      "branch": "评估与负载",
+      "reason": "Title identifies prefix reuse and time-to-first-token on H100. Its OpenAlex reference list includes 9 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4391012746",
+        "https://openalex.org/W4392489911",
+        "https://openalex.org/W4401176373",
+        "https://openalex.org/W4401211704",
+        "https://openalex.org/W4404848672",
+        "https://openalex.org/W4407217670",
+        "https://openalex.org/W4408848702",
+        "https://openalex.org/W4415797413"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7202122961",
+      "title": "HiSparse: Scaling Sparse-Attention Decoding with Hierarchical KV Cache Management",
+      "branch": "注意力内核",
+      "reason": "Title identifies hierarchical KV management for sparse-attention decoding. Its OpenAlex reference list includes 8 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4400222625",
+        "https://openalex.org/W4401211704",
+        "https://openalex.org/W4415797413",
+        "https://openalex.org/W4415798413",
+        "https://openalex.org/W6966825443",
+        "https://openalex.org/W7133224090",
+        "https://openalex.org/W7133227460"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7213597347",
+      "title": "MeshKV: A Network-on-Chip KV Cache Fabric for Scalable Transformer Decoding Accelerators",
+      "branch": "共同基础",
+      "reason": "Title identifies on-chip interconnect design for transformer decoding accelerators. Its OpenAlex reference list includes 6 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4415798413",
+        "https://openalex.org/W4415799217",
+        "https://openalex.org/W6966825443",
+        "https://openalex.org/W7133224090",
+        "https://openalex.org/W7133227460"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W4415821280",
+      "title": "LLMServingSim2.0: A Unified Simulator for Heterogeneous Hardware and Serving Techniques in LLM Infrastructure",
+      "branch": "评估与负载",
+      "reason": "Title identifies a simulator for heterogeneous LLM serving hardware. Its OpenAlex reference list includes 7 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4391045969",
+        "https://openalex.org/W4396822035",
+        "https://openalex.org/W4401211704",
+        "https://openalex.org/W4404848672",
+        "https://openalex.org/W4408848702",
+        "https://openalex.org/W4415797413"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7224082282",
+      "title": "Folding Attention Biases into Keys Makes Compacted KV Caches Run on Standard Kernels",
+      "branch": "注意力内核",
+      "reason": "Title identifies compacted-cache attention on standard kernels via bias folding. Its OpenAlex reference list includes 7 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4384648639",
+        "https://openalex.org/W4387294617",
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4406032994",
+        "https://openalex.org/W4415798413",
+        "https://openalex.org/W6966825443",
+        "https://openalex.org/W7133224090"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7203640882",
+      "title": "MoE Expert Execution in Disaggregated LLM Serving with a High-Bandwidth ReRAM Near-Memory Architecture",
+      "branch": "共同基础",
+      "reason": "Title identifies near-memory ReRAM architecture for MoE inference. Its OpenAlex reference list includes 3 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4391045969",
+        "https://openalex.org/W4401211704"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7212226223",
+      "title": "Building py-kvcache: A Performance Characterization of External KV Caching for vLLM with NVMe SSDs",
+      "branch": "评估与负载",
+      "reason": "Title identifies NVMe-backed external KV cache performance in vLLM. Its OpenAlex reference list includes 6 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4400222625",
+        "https://openalex.org/W4401176373",
+        "https://openalex.org/W4405434119",
+        "https://openalex.org/W4415797413",
+        "https://openalex.org/W6966825443"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7214971423",
+      "title": "AVSG: Accelerated Vectorized Sparse Gather for Efficient KV Cache Offload in Sparse-Attention LLM Serving",
+      "branch": "注意力内核",
+      "reason": "Title identifies vectorized sparse gather for sparse-attention serving. Its OpenAlex reference list includes 4 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4400222625",
+        "https://openalex.org/W4408847395",
+        "https://openalex.org/W4415797413"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7162644759",
+      "title": "How Far Can Disaggregation Go? A Design-Space Exploration of Attention-FFN Disaggregation for Efficient MoE LLM Serving",
+      "branch": "共同基础",
+      "reason": "Title identifies the design space for attention–FFN disaggregation in MoE serving. Its OpenAlex reference list includes 4 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4386395487",
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4391045969",
+        "https://openalex.org/W4396822035"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7213529265",
+      "title": "AutoTuneBench: Trustworthy Measurement for Agent Auto-Tuning of LLM Serving Engines",
+      "branch": "评估与负载",
+      "reason": "Title identifies measurement for automated LLM serving engine tuning. Its OpenAlex reference list includes 5 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4391335474",
+        "https://openalex.org/W4404782770",
+        "https://openalex.org/W4415797413",
+        "https://openalex.org/W7196954301"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7137861966",
+      "title": "Serving Hybrid LLM Loads with SLO Guarantees Using CPU-GPU Attention Piggybacking",
+      "branch": "注意力内核",
+      "reason": "Title identifies CPU–GPU attention work sharing under service objectives. Its OpenAlex reference list includes 8 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W2626778328",
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4399453677",
+        "https://openalex.org/W4401211704",
+        "https://openalex.org/W4404401017",
+        "https://openalex.org/W4407218342",
+        "https://openalex.org/W4415152247",
+        "https://openalex.org/W4415797413"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7169836331",
+      "title": "ExpertPlex: A High-Goodput Disaggregated Serving System for MoE LLMs with Adaptive Persistent Kernels",
+      "branch": "共同基础",
+      "reason": "Title identifies persistent execution kernels for disaggregated MoE serving. Its OpenAlex reference list includes 2 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4404401017",
+        "https://openalex.org/W4415797413"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7225297722",
+      "title": "A Controlled Experimental Evaluation of Configuration and Cache Architecture in LLM Serving Engines",
+      "branch": "评估与负载",
+      "reason": "Title identifies a controlled serving configuration and cache comparison. Its OpenAlex reference list includes 5 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4400267057",
+        "https://openalex.org/W4401211704",
+        "https://openalex.org/W4412875469",
+        "https://openalex.org/W4415797413"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7225251768",
+      "title": "LeanSparse: Memory-Efficient Serving for Native Sparse-Attention LLMs",
+      "branch": "注意力内核",
+      "reason": "Title identifies memory-efficient serving for native sparse-attention models. Its OpenAlex reference list includes 6 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4391045969",
+        "https://openalex.org/W4394778349",
+        "https://openalex.org/W4399794499",
+        "https://openalex.org/W4415797413",
+        "https://openalex.org/W4417101736"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7166649151",
+      "title": "HBM Is Not All You Need: Efficient Disaggregated LLM Serving across Memory-heterogeneous Accelerators",
+      "branch": "共同基础",
+      "reason": "Title identifies inference deployment across memory-heterogeneous accelerators. Its OpenAlex reference list includes 3 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4401211704",
+        "https://openalex.org/W7133227460"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W4414977935",
+      "title": "Systematic Exploration of Multi-core Architectures for Efficient LLM Serving using ArguSim",
+      "branch": "评估与负载",
+      "reason": "Title identifies simulation-based multi-core LLM serving architecture evaluation. Its OpenAlex reference list includes 5 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4386395487",
+        "https://openalex.org/W4391012746",
+        "https://openalex.org/W4391045969",
+        "https://openalex.org/W4401211704",
+        "https://openalex.org/W4404848672"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7235850345",
+      "title": "XM-Sparse: High-Throughput Sparse-Attention LLM Serving over Scale-up Memory Pools",
+      "branch": "注意力内核",
+      "reason": "Title identifies sparse attention over scale-up memory pools. Its OpenAlex reference list includes 4 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W2801655600",
+        "https://openalex.org/W4400222625",
+        "https://openalex.org/W4415797413",
+        "https://openalex.org/W7133227460"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7225166636",
+      "title": "Introducing Cluster Efficiency to LLM Serving: Pooling Economical Accelerators over Fast Interconnects",
+      "branch": "共同基础",
+      "reason": "Title identifies accelerator pooling across fast cluster interconnects. Its OpenAlex reference list includes 7 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4321636575",
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4391045969",
+        "https://openalex.org/W4394998727",
+        "https://openalex.org/W4401211704",
+        "https://openalex.org/W4407218342",
+        "https://openalex.org/W4415797413"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7164030167",
+      "title": "AgentServeSim: Serving-System Simulation and Policy Search for LLM Agent Programs",
+      "branch": "评估与负载",
+      "reason": "Title identifies serving policy simulation for agent programs. Its OpenAlex reference list includes 5 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4391591762",
+        "https://openalex.org/W4396822035",
+        "https://openalex.org/W4404848672",
+        "https://openalex.org/W4415797413"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7213337946",
+      "title": "Grouped Value Attention: Efficient KV Caching via On-Demand Key Reconstruction",
+      "branch": "注意力内核",
+      "reason": "Title identifies grouped value attention with on-demand key reconstruction. Its OpenAlex reference list includes 5 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W2988394319",
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4389518760",
+        "https://openalex.org/W4396815229",
+        "https://openalex.org/W6966825443"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7225146394",
+      "title": "Weights That Stay: On-Chip Megakernels for Serial Heads in Speculative Decoding",
+      "branch": "共同基础",
+      "reason": "Title identifies on-chip megakernels for serial speculative-decoding heads. Its OpenAlex reference list includes 6 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4319166707",
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4391670457",
+        "https://openalex.org/W4392929853",
+        "https://openalex.org/W4406032994",
+        "https://openalex.org/W4415797413"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7140161512",
+      "title": "An experimental study of KV cache reuse strategies in chunk-level caching systems",
+      "branch": "评估与负载",
+      "reason": "Title identifies an experimental comparison of chunk-level KV reuse strategies. Its OpenAlex reference list includes 5 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387294617",
+        "https://openalex.org/W4388979610",
+        "https://openalex.org/W4394778349",
+        "https://openalex.org/W4408848702",
+        "https://openalex.org/W4415797413"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7214770294",
+      "title": "RelaxKV: Recomputation Guided by the Query with Sparse Context Attention for Efficient KV Cache Reuse",
+      "branch": "注意力内核",
+      "reason": "Title identifies query-guided recomputation using sparse context attention. Its OpenAlex reference list includes 4 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4388979610",
+        "https://openalex.org/W4394778349",
+        "https://openalex.org/W4408848702",
+        "https://openalex.org/W4415798413"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7166874293",
+      "title": "3DLS: A 3D Logic-Stacked Architecture for Disaggregated LLM Serving",
+      "branch": "共同基础",
+      "reason": "Title identifies stacked logic architecture for disaggregated language-model serving. Its OpenAlex reference list includes 2 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4401211704",
+        "https://openalex.org/W4406023746"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7221795376",
+      "title": "Compositional Performance Modeling of LLM Inference Clusters with Hierarchical KV Caching",
+      "branch": "评估与负载",
+      "reason": "Title identifies performance modeling for inference clusters with hierarchical KV caches. Its OpenAlex reference list includes 5 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4391045969",
+        "https://openalex.org/W4392489911",
+        "https://openalex.org/W4396822035",
+        "https://openalex.org/W4415797413"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7221075478",
+      "title": "Bridging KV-Cache Quantization and Linear Attention: From Theory to Pretrained Weight Migration",
+      "branch": "注意力内核",
+      "reason": "Title identifies the link between KV quantization and linear attention. Its OpenAlex reference list includes 4 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W2626778328",
+        "https://openalex.org/W4388979610",
+        "https://openalex.org/W4389518760",
+        "https://openalex.org/W6966825443"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7172490968",
+      "title": "Understanding Efficient LLM Serving: An Empirical Study of Frameworks, Optimizations Algorithms, and Real-World Adoption",
+      "branch": "评估与负载",
+      "reason": "Title identifies an empirical comparison of serving frameworks and optimizations. Its OpenAlex reference list includes 4 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4402671987",
+        "https://openalex.org/W4406032994",
+        "https://openalex.org/W4415797413"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7204209734",
+      "title": "Sigmoid Attention as a Better Substrate for Learned KV Cache Eviction",
+      "branch": "注意力内核",
+      "reason": "Title identifies sigmoid attention as the substrate for learned cache eviction. Its OpenAlex reference list includes 3 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4388979610",
+        "https://openalex.org/W7133224090",
+        "https://openalex.org/W7133227460"
+      ]
+    },
+    {
+      "work_id": "https://openalex.org/W7213593608",
+      "title": "SiliconBench: Speed, Memory, and Fidelity for LLM Serving on Unified-Memory Desktops",
+      "branch": "评估与负载",
+      "reason": "Title identifies unified-memory desktop inference speed, memory and fidelity. Its OpenAlex reference list includes 3 mapped base works. Paper-level links remain metadata only.",
+      "cites_base_work_ids": [
+        "https://openalex.org/W4387321091",
+        "https://openalex.org/W4415797413",
+        "https://openalex.org/W4416591545"
+      ]
+    }
+  ]
+}

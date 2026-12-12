@@ -1,0 +1,245 @@
+{
+  "reviews": [
+    {
+      "work_id": "https://doi.org/10.21203/rs.3.rs-10952127/v1",
+      "title": "Reasoning-Aware Error-Bounded KV-Cache Compression and Sparse Attention for Long-Context LLMs",
+      "read_level": "full_text",
+      "findings": [
+        {
+          "axis": "retrieval",
+          "observation": "RECAS measures critical-anchor recall and retained attention mass on 1,000 synthetic importance traces across four context lengths (4K–32K). Section III limits the inference one can draw about full-model retrieval quality.",
+          "source": 0,
+          "locator": "§III.A, controlled traces (PDF p. 3)",
+          "needle": "1,000 attention-importance traces",
+          "page": 3
+        },
+        {
+          "axis": "latency",
+          "observation": "The runtime experiment measures an eight-head decoder-layer surrogate on one AMD EPYC CPU thread, including sparse selection overhead.",
+          "source": 0,
+          "locator": "§III.A, reference kernel (PDF p. 4)",
+          "needle": "one CPU thread",
+          "page": 4
+        },
+        {
+          "axis": "memory",
+          "observation": "The complete-model protocol proposes 25%, 35% and 50% of full KV bytes and a batch size of one for latency. Section V leaves deployment conclusions contingent on completing the matched experiments.",
+          "source": 0,
+          "locator": "§IV.A and §V, validation design and limits (PDF p. 5)",
+          "needle": "batch size 1 for latency",
+          "page": 5
+        },
+        {
+          "axis": "latency",
+          "observation": "The complete-model protocol specifies P50 and P95 and defines prefill/decode timing boundaries separately.",
+          "source": 0,
+          "locator": "§IV.B, proposed measurement boundaries (PDF p. 5)",
+          "needle": "p50 and p95 latency",
+          "page": 5
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://assets-eu.researchsquare.com/files/rs-10952127/v1_covered_401b300f-901a-48fc-9097-e6c288c96f1f.pdf",
+          "sha256": "b8fc376d80bc89de193484c17738117c0343f14b6c2f2433c0aaa01255e48340",
+          "format": "pdf",
+          "kind": "paper",
+          "version": "Research Square v1, 2026-09-09",
+          "landing_url": "https://www.researchsquare.com/article/rs-10952127/v1"
+        }
+      ],
+      "joint_status": "not_established",
+      "remaining": "The measured trace recall and single-thread component timing do not establish distant-key answers and request-completion P99 on one mixed arrival replay with a common total GPU-memory cap.",
+      "access_notes": [
+        "The publisher v1 PDF includes a cover sheet. Page numbers count that sheet. The paper distinguishes its proposed validation contract from its measured experiments."
+      ]
+    },
+    {
+      "work_id": "https://doi.org/10.5220/0015138800004103",
+      "title": "Bit-Flip Vulnerability of Shared KV-Cache Blocks in LLM Serving Systems",
+      "read_level": "metadata_only",
+      "findings": [
+        {
+          "axis": "scope",
+          "observation": "The publisher-deposited citation identifies a security study of shared KV-cache blocks at the International Conference on Security and Cryptography. It supplies no evaluation evidence for this page-selection question.",
+          "source": 0,
+          "locator": "Crossref BibTeX record, title and booktitle",
+          "needle": "Conference on Security and Cryptography",
+          "lines": [
+            1,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://api.crossref.org/works/10.5220/0015138800004103/transform/application/x-bibtex",
+          "sha256": "f28361cfbeb3434fd78957dc7b675501414574a2865dd8406dd44ba215167dcd",
+          "format": "text",
+          "kind": "metadata",
+          "version": "2026 conference proceedings citation, accessed 2026-11-21",
+          "landing_url": "https://doi.org/10.5220/0015138800004103"
+        }
+      ],
+      "joint_status": "unresolved",
+      "remaining": "Screened out by bibliographic scope. The citation cannot determine memory caps, request mixes, retrieval quality or latency endpoints.",
+      "access_notes": [
+        "Bibliographic screening only."
+      ]
+    },
+    {
+      "work_id": "https://doi.org/10.21203/rs.3.rs-11124879/v1",
+      "title": "Efficient Long-Context Reasoning in Large Language Models: Hierarchical Token Compression with Sparse Attention and Dynamic Memory Management",
+      "read_level": "full_text",
+      "findings": [
+        {
+          "axis": "memory",
+          "observation": "CLEAR specifies a 2,048-token KV-cache capacity on a 7B backbone with hierarchical compression and routing. The controlled quantity here is tokens retained.",
+          "source": 0,
+          "locator": "§7.1, model architecture (PDF p. 19)",
+          "needle": "2048 tokens",
+          "page": 19
+        },
+        {
+          "axis": "retrieval",
+          "observation": "At 128K context, Table 3 reports 81.2% NeedleBench retrieval for CLEAR and 43.9% for StreamingLLM. The full-attention baseline exhausted memory. Rows aggregate by context length.",
+          "source": 0,
+          "locator": "§7.3, Table 3 and Figure 6 (PDF p. 21)",
+          "needle": "NeedleBench Retrieval Accuracy",
+          "page": 21
+        },
+        {
+          "axis": "latency",
+          "observation": "At 32K context, Table 4 gives CLEAR 9.6 GB, 1,847 tokens/s and 0.54 ms/token versus full attention at 42.7 GB, 312 tokens/s and 3.21 ms/token. The measured latency has a per-token denominator.",
+          "source": 0,
+          "locator": "§7.4, Table 4 (PDF p. 21)",
+          "needle": "Latency (ms/tok)",
+          "page": 21
+        },
+        {
+          "axis": "intervention",
+          "observation": "Table 5 ablates the hierarchical compressor, sparse-attention orchestrator, memory controller and adaptive routing. These comparisons give overall LongBench scores, memory and throughput.",
+          "source": 0,
+          "locator": "§7.5, Table 5 (PDF p. 22)",
+          "needle": "Ablation Study on LongBench",
+          "page": 22
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://assets-eu.researchsquare.com/files/rs-11124879/v1_covered_955c1b7b-52f8-4d87-b329-7478040132d4.pdf",
+          "sha256": "ac5980f1048c161de32d93c77e8a25c197a85ce79d640b1451dc09033b7a5909",
+          "format": "pdf",
+          "kind": "paper",
+          "version": "Research Square v1, 2026-10-12",
+          "landing_url": "https://www.researchsquare.com/article/rs-11124879/v1"
+        }
+      ],
+      "joint_status": "not_established",
+      "remaining": "The compared policies use different reported memory amounts. The paper does not identify a shared mixed-length request replay with timestamped completion P99 and distance-binned retrieval for the same requests, or an equal-read-budget isolated page-selector comparison.",
+      "access_notes": [
+        "Read the publisher v1 PDF. The memory and latency values use the actual Table 4 rows. The abstract gives a different aggregate memory-reduction factor."
+      ]
+    },
+    {
+      "work_id": "https://doi.org/10.5220/0014920900004039",
+      "title": "NIKA: Optimal KV Cache Transfer for Minimizing the Latency of Disaggregated LLM Inference",
+      "read_level": "full_text",
+      "findings": [
+        {
+          "axis": "intervention",
+          "observation": "NIKA chooses a layer-wise fraction of the prefill KV cache to transfer and recomputes the remainder at the decode GPU, yielding the complete KV cache for generation.",
+          "source": 0,
+          "locator": "§§4.2–4.3, printed p. 304 (PDF p. 4)",
+          "needle": "Layer-Wise KV Cache Partitioning",
+          "page": 4
+        },
+        {
+          "axis": "latency",
+          "observation": "The authors report up to 54% lower time to first token versus full KV transfer. The endpoint is the first generated token.",
+          "source": 0,
+          "locator": "Abstract, printed p. 301 (PDF p. 1)",
+          "needle": "54% in TTFT",
+          "page": 1
+        },
+        {
+          "axis": "workload",
+          "observation": "For throughput, NIKA varies request rate under a 300-token input and separate 200-token and 50-token output configurations. Figure 9 compares requests per second in each configuration.",
+          "source": 0,
+          "locator": "§5.4, printed p. 306 (PDF p. 6)",
+          "needle": "length to 300 tokens",
+          "page": 6
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.scitepress.org/Papers/2026/149209/149209.pdf",
+          "sha256": "223d195b1952a010461a898fa436dbe959fd2fa41fd930d64a960136d22aefc5",
+          "format": "pdf",
+          "kind": "paper",
+          "version": "CLOSER 2026 proceedings, pp. 301–308",
+          "landing_url": "https://doi.org/10.5220/0014920900004039"
+        }
+      ],
+      "joint_status": "not_established",
+      "remaining": "Layer transfer/recomputation preserves the logical KV history. The evaluated first-token and throughput endpoints do not supply distant-key quality or arrival-to-last-token P99 on a common mixed replay under an enforced whole-device cap.",
+      "access_notes": [
+        "Read the publisher proceedings PDF."
+      ]
+    },
+    {
+      "work_id": "https://doi.org/10.2139/ssrn.6869438",
+      "title": "RIS-Kernel: A Model-agnostic Architecture for Long-context LLM Inference via Sparse Attention",
+      "read_level": "full_text",
+      "findings": [
+        {
+          "axis": "memory",
+          "observation": "The June author deposit uses commodity CPU machines for its 32K/64K retrieval experiments, with 16 GB and 128 GB of host RAM. It explicitly excludes GPU execution.",
+          "source": 0,
+          "locator": "§3.5, hardware context (PDF p. 13)",
+          "needle": "No GPU was used in either evaluation",
+          "page": 13
+        },
+        {
+          "axis": "retrieval",
+          "observation": "The October author revision reports 75.00% QA accuracy for a 1%-density stochastic ensemble with 70 seeds at 32,768 tokens, versus 71.88% for native dense attention.",
+          "source": 1,
+          "locator": "Abstract, Qwen2-1.5B-Instruct evaluation (PDF p. 1)",
+          "needle": "75.00% accuracy",
+          "page": 1
+        },
+        {
+          "axis": "latency",
+          "observation": "In an additional generation experiment, Table 4 records execution time and generated characters per document pair across two ensemble configurations. These are per-pair CPU runs.",
+          "source": 1,
+          "locator": "Table 4, computational and generation metrics (PDF p. 11)",
+          "needle": "Characters Generated",
+          "page": 11
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://zenodo.org/records/20814085/files/riskernel_v2.pdf?download=1",
+          "sha256": "84e12e606db45499b83082535fe796aca809935d88968b61bc2cc71a14b84735",
+          "format": "pdf",
+          "kind": "paper",
+          "version": "Zenodo record 20814085, version 2, 2026-06-23",
+          "landing_url": "https://zenodo.org/records/20814085"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2607.21927v2",
+          "sha256": "12e8634618dd4140fc98af96c59bd8caef0ab3ea639bcdbecf00babdf552aeda",
+          "format": "pdf",
+          "kind": "paper",
+          "version": "arXiv:2607.21927v2, 2026-10-09",
+          "landing_url": "https://arxiv.org/abs/2607.21927v2"
+        }
+      ],
+      "joint_status": "not_established",
+      "remaining": "The examined versions use CPU RAM and stochastic ensembles. They do not test a GPU serving cap or a mixed online request stream with request-completion P99 and paired remote-key outcomes.",
+      "access_notes": [
+        "The SSRN landing and delivery endpoints returned HTTP 403. The author, title and 32K headline match the public Zenodo full text. The later arXiv revision is identified separately."
+      ]
+    }
+  ]
+}

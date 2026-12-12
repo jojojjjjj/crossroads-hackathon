@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#041113" />
+    <title>{{brand}} · {{pageTitle}}</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/atlas.css" />
+    <link rel="stylesheet" href="/network.css" />
+    <link rel="stylesheet" href="/method-plate.css" />
+    <link rel="stylesheet" href="/relation-plate.css" />
+    <link rel="stylesheet" href="/reader.css" />
+    <link rel="stylesheet" href="/overview.css" />
+    <link rel="stylesheet" href="/hierarchy.css" />
+    <link rel="stylesheet" href="/worldtree.css" />
+    <script defer src="/{{edition}}/labels.js"></script>
+    <script defer src="/overview.js"></script>
+    <script defer src="/hierarchy.js"></script>
+    <script defer src="/network.js"></script>
+    <script defer src="/method-plate.js"></script>
+    <script defer src="/relation-plate.js"></script>
+    <script defer src="/sync.js"></script>
+    <script defer src="/atlas.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" class="guide-specimen-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <g id="guide-lance-leaf"><path class="specimen-blade" d="M0 0Q-6-9 0-23Q6-9 0 0Z"/><path d="M0 0Q1-11 0-21 M0-6l-2-4 M.4-11l2-4"/></g>
+        <g id="guide-oval-leaf"><path class="specimen-blade" d="M0 0C-9-4-8-12-2-19C3-18 10-7 0 0Z"/><path d="M0 0Q1-8-2-18 M0-5l-4-3 M0-6l4-5 M-.6-10l-3-3"/></g>
+        <g id="guide-fan-leaf"><path class="specimen-blade" d="M0 0C-2-4-10-8-14-10Q-13-15-10-15Q-9-18-6-17Q-4-21-1-20L1-17L2-21Q6-23 8-20Q12-21 13-17Q16-18 16-14C9-9 3-5 0 0Z"/><path d="M0 0Q-5-9-11-13 M0 0Q-4-11-7-16 M0 0Q-2-12-2-18 M0 0Q2-10 5-19 M0 0Q4-8 10-17 M0 0Q7-8 14-15"/></g>
+        <g id="guide-pinna"><path class="specimen-blade" d="M0 0Q3-3 3-6L5-4L6-10L8-7L10-13L11-11L14-15Q14-10 12-8L13-8L9-5L10-5L5-2Z"/><path d="M0 0Q9-7 14-15"/></g>
+        <g id="guide-needles"><path d="M0 0Q-9-5-14-12 M0 0Q-8-7-10-17 M0 0Q-5-7-6-19 M0 0Q-2-10-1-20 M0 0Q2-8 5-18 M0 0Q6-8 10-14 M0 0Q7-6 13-9"/></g>
+        <symbol id="guide-specimen-0" viewBox="0 0 54 58">
+          <path class="specimen-stem" d="M14 54Q19 41 27 29T36 10"/>
+          <use href="#guide-lance-leaf" transform="translate(20 42) rotate(-34) scale(.9)"/>
+          <use href="#guide-lance-leaf" transform="translate(22 37) rotate(55) scale(1.05)"/>
+          <use href="#guide-lance-leaf" transform="translate(28 28) rotate(-24) scale(.94)"/>
+          <use href="#guide-lance-leaf" transform="translate(32 21) rotate(52) scale(.74)"/>
+          <use href="#guide-lance-leaf" transform="translate(34 17) rotate(14) scale(.63)"/>
+        </symbol>
+        <symbol id="guide-specimen-1" viewBox="0 0 54 58">
+          <path class="specimen-stem" d="M11 54Q24 37 33 18L39 5"/>
+          <use href="#guide-lance-leaf" transform="translate(18 45) rotate(-29) scale(.88 .71)"/>
+          <use href="#guide-lance-leaf" transform="translate(19 43) rotate(75) scale(1 .76)"/>
+          <use href="#guide-lance-leaf" transform="translate(24 35) rotate(-23) scale(.86 .75)"/>
+          <use href="#guide-lance-leaf" transform="translate(25 33) rotate(75) scale(.87 .73)"/>
+          <use href="#guide-lance-leaf" transform="translate(29 26) rotate(-17) scale(.75 .63)"/>
+          <use href="#guide-lance-leaf" transform="translate(30 24) rotate(68) scale(.76 .61)"/>
+          <use href="#guide-lance-leaf" transform="translate(33 18) rotate(-10) scale(.60 .49)"/>
+          <use href="#guide-lance-leaf" transform="translate(34 16) rotate(61) scale(.57 .47)"/>
+          <use href="#guide-lance-leaf" transform="translate(36 12) rotate(21) scale(.48 .43)"/>
+        </symbol>
+        <symbol id="guide-specimen-2" viewBox="0 0 54 58">
+          <path class="specimen-stem" d="M15 53Q18 41 24 30L33 17 M19 42Q16 33 12 29 M23 33Q31 31 37 28"/>
+          <use href="#guide-fan-leaf" transform="translate(33 18) rotate(15) scale(.77)"/>
+          <use href="#guide-fan-leaf" transform="translate(13 31) rotate(-39) scale(.66)"/>
+          <use href="#guide-fan-leaf" transform="translate(35 29) rotate(47) scale(.62)"/>
+        </symbol>
+        <symbol id="guide-specimen-3" viewBox="0 0 54 58">
+          <path class="specimen-stem" d="M12 54Q24 41 30 28L37 13 M23 39Q18 32 16 27 M26 35L37 29"/>
+          <use href="#guide-needles" transform="translate(16 28) rotate(-28) scale(.88)"/>
+          <use href="#guide-needles" transform="translate(37 29) rotate(48) scale(.86)"/>
+          <use href="#guide-needles" transform="translate(33 21) rotate(5) scale(.97)"/>
+          <use href="#guide-needles" transform="translate(22 40) rotate(-50) scale(.64)"/>
+        </symbol>
+        <symbol id="guide-specimen-4" viewBox="0 0 54 58">
+          <path class="specimen-stem" d="M14 54Q23 38 27 29T34 13 M22 39L18 32 M25 34L33 29"/>
+          <use href="#guide-oval-leaf" transform="translate(18 33) rotate(-31) scale(.95)"/>
+          <use href="#guide-oval-leaf" transform="translate(32 30) rotate(53) scale(.98)"/>
+          <use href="#guide-oval-leaf" transform="translate(29 24) rotate(-16) scale(.96)"/>
+          <use href="#guide-oval-leaf" transform="translate(33 17) rotate(31) scale(.69)"/>
+        </symbol>
+        <symbol id="guide-specimen-5" viewBox="0 0 54 58">
+          <path class="specimen-stem" d="M12 54Q24 39 31 23L38 6"/>
+          <use href="#guide-pinna" transform="translate(18 46) rotate(-85) scale(1.12 .88)"/>
+          <use href="#guide-pinna" transform="translate(20 43) rotate(36) scale(1.13 .9)"/>
+          <use href="#guide-pinna" transform="translate(23 38) rotate(-79)"/>
+          <use href="#guide-pinna" transform="translate(24 36) rotate(28) scale(1.1 .93)"/>
+          <use href="#guide-pinna" transform="translate(27 31) rotate(-71) scale(.89)"/>
+          <use href="#guide-pinna" transform="translate(28 29) rotate(26) scale(.92)"/>
+          <use href="#guide-pinna" transform="translate(30 24) rotate(-66) scale(.8)"/>
+          <use href="#guide-pinna" transform="translate(31 22) rotate(22) scale(.78)"/>
+          <use href="#guide-pinna" transform="translate(33 17) rotate(-64) scale(.64)"/>
+          <use href="#guide-pinna" transform="translate(34 15) rotate(15) scale(.56)"/>
+          <use href="#guide-pinna" transform="translate(36 10) rotate(-16) scale(.38)"/>
+        </symbol>
+      </defs>
+    </svg>
+    <header class="mast">
+      <div class="mast-inner">
+        <a class="brand" id="brand-home" href="/{{edition}}/" aria-label="{{atlasHome}}">
+          <img src="/mark.svg" alt="" width="37" height="37" />
+          <div class="brand-lockup"><span class="brand-primary">{{brand}}</span><span class="brand-secondary">{{brandCompanion}}</span></div>
+        </a>
+        <div class="connection" id="connection">
+          <a class="mast-library" href="/{{edition}}/library/"><span data-icon="library"></span>{{libTitle}}</a>
+          <span class="status"><span id="status-text" role="status">{{connecting}}</span></span>
+          <button type="button" class="stage-toggle" id="stage-toggle" aria-pressed="false" hidden>
+            <span data-icon="projector"></span><span id="stage-label">{{present}}</span>
+          </button>
+          <button type="button" class="renderer-switch" id="renderer-switch">2D</button>
+          <a class="edition-switch" id="edition-switch" href="/{{other}}/" hreflang="{{other}}"><span data-icon="globe"></span>{{editionLink}}</a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <div class="domain"><span id="domain-name">{{mapTitle}}</span><span id="section-ref" hidden></span></div>
+          <h1 id="page-title">{{topic}}</h1>
+          <dl class="stats" id="library-stats">
+            <div id="date-span" hidden><dt class="visually-hidden">{{yearDistribution}}</dt><dd id="collection-span"></dd></div>
+            <div><dt>{{libGraphCoverage}}</dt><dd id="paper-count">—</dd></div>
+            <div><dt>{{areaUnit}}</dt><dd id="area-count">—</dd></div>
+            <div><dt>{{topicUnit}}</dt><dd id="sub-count">—</dd></div>
+          </dl>
+          <dl class="stats scope-stats" id="scope-stats" hidden></dl>
+        </div>
+        <figure class="collection-years" id="collection-years" hidden>
+          <figcaption>{{yearDistribution}}</figcaption>
+          <svg id="year-chart" viewBox="0 0 180 52" role="img"></svg>
+        </figure>
+      </section>
+      <div id="load-error" role="alert" hidden></div>
+      <section class="atlas-home" id="overview-page" aria-label="{{atlasHome}}" hidden>
+        <nav id="sibling-switch" class="sibling-switch" aria-label="{{siblingTopics}}" hidden>
+          <span class="sibling-heading" id="sibling-heading"></span>
+          <div class="sibling-items" id="sibling-items"></div>
+        </nav>
+        <div class="compact-modes" role="group" aria-label="{{browseMode}}">
+          <button type="button" id="compact-map" aria-controls="map-board" aria-pressed="true"><span data-icon="network"></span>{{graph}}</button>
+          <button type="button" id="compact-guide" aria-controls="guide-panel" aria-pressed="false"><span data-icon="list"></span>{{atlasGuide}}</button>
+        </div>
+        <section class="atlas-map-board" id="map-board">
+          <header class="atlas-map-bar">
+            <div class="map-location-copy">
+              <span id="pin-caption" class="pin-caption" hidden>{{pinnedLocation}}</span>
+              <nav class="atlas-crumbs" id="overview-crumbs" aria-label="{{locationInAtlas}}"></nav>
+            </div>
+            <div class="map-location-tools">
+              <span id="overview-count" class="atlas-range"></span>
+              <button type="button" id="locate-scope" class="locator" hidden></button>
+              <button type="button" id="clear-location" class="unpin" hidden><span data-icon="x"></span>{{clearLocation}}</button>
+            </div>
+          </header>
+          <div id="overview-canvas" tabindex="-1" aria-label="{{atlasHome}}"></div>
+          <div id="forest-home"><section id="forest-scene" tabindex="-1"></section></div>
+          <nav class="scope-pager" id="map-pager" hidden></nav>
+          <footer class="atlas-map-key">
+            <span><i class="key-trunk"></i><span id="trunk-label">{{keyTrunk}}</span></span>
+            <span id="topic-legend"><i class="key-forks" id="legend-marks" aria-hidden="true"></i>{{themeSymbols}}</span>
+            <span><i class="key-paper"></i>{{keyPaper}}</span>
+          </footer>
+        </section>
+        <aside class="atlas-guide" id="guide-panel" aria-labelledby="guide-title">
+          <div class="guide-head"><h2 id="guide-title">{{atlasGuide}}</h2></div>
+          <form class="guide-search" id="guide-search" action="/{{edition}}/library/" role="search">
+            <button type="submit" data-icon="search" aria-label="{{libSearchAll}}"></button>
+            <input id="overview-search" name="q" type="search" placeholder="{{libSearchAll}}" aria-label="{{libSearchAll}}" autocomplete="off">
+            <input id="guide-search-origin" type="hidden" name="from" value="/{{edition}}/">
+            <kbd>/</kbd>
+          </form>
+          <a class="guide-library" id="guide-library" href="/{{edition}}/library/" hidden>{{libViewTopic}}</a>
+          <div class="guide-context" id="guide-context"></div>
+          <div class="guide-items" id="guide-items"></div>
+          <nav class="scope-pager" id="guide-pager" hidden></nav>
+          <details id="classification-note" class="guide-note"><summary>{{groupingSource}}</summary><p id="grouping-note-copy"></p></details>
+        </aside>
+      </section>
+      <nav class="reader-toolbar">
+        <button type="button" id="reader-back"><span aria-hidden="true">←</span><span id="reader-back-label"></span></button>
+        <div class="reader-path">
+          <div id="reader-origin"><small></small><span id="reader-origin-name"></span></div>
+          <div class="reader-steps">
+            <button type="button" class="path-pan" id="path-earlier" hidden>‹</button>
+            <ol id="reader-visits"></ol>
+            <button type="button" class="path-pan" id="path-later" hidden>›</button>
+          </div>
+        </div>
+        <span id="reader-status" role="status" aria-live="polite" aria-atomic="true"></span>
+        <button type="button" id="open-index" aria-expanded="false" aria-controls="index"><span data-icon="list"></span>{{sectionContents}}</button>
+      </nav>
+      <div class="workbench" id="workbench" hidden>
+        <div id="forest-dock"></div>
+        <aside class="index" id="index" aria-labelledby="index-title">
+          <nav id="paper-sections" aria-label="{{sectionContents}}"></nav>
+            <header class="hierarchy-head">
+              <div class="paper-location-copy">
+                <span class="section-reference" id="paper-section-ref" hidden></span>
+                <nav class="atlas-crumbs paper-crumbs" id="paper-crumbs" aria-label="{{locationInAtlas}}"></nav>
+              </div>
+              <div class="entry-navigation">
+                <a class="return-library" id="return-library" href="/{{edition}}/library/" hidden>{{libBackResults}}</a>
+                <button type="button" id="locate-paper" class="locator"></button>
+              </div>
+            </header>
+          <header class="index-head">
+            <h2 id="index-title">{{libNearby}}</h2>
+            <span class="index-total" id="index-total"></span>
+            <button class="index-close icon-btn" id="index-close" aria-label="{{closeIndex}}" type="button" data-icon="x"></button>
+          </header>
+          <form class="guide-search detail-search" action="/{{edition}}/library/" role="search">
+            <button type="submit" data-icon="search" aria-label="{{libSearchAll}}"></button>
+            <input id="paper-search" name="q" type="search" placeholder="{{libSearchAll}}" aria-label="{{libSearchAll}}">
+            <input id="paper-search-origin" type="hidden" name="from">
+          </form>
+          <a class="index-library" id="topic-library" href="/{{edition}}/library/">{{libViewTopic}}</a>
+          <div class="papers" id="papers" aria-label="{{libNearby}}"></div>
+        </aside>
+        <button type="button" class="index-scrim" id="index-scrim" aria-label="{{closeIndex}}" tabindex="-1" hidden></button>
+        <div class="content">
+          <div class="detail-maps">
+          <section class="hierarchy-shell" aria-labelledby="hierarchy-title">
+            <div id="reader-opening"></div>
+            <div id="forest-inline"></div>
+            <div id="paper-hierarchy"></div>
+          </section>
+          <details id="reader-relations" class="reader-disclosure">
+            <summary id="reader-relations-label"></summary>
+            <section id="direct-relations" hidden></section>
+          <section class="map-shell" id="relationship-plate" aria-label="{{networkAria}}">
+            <header class="map-head">
+              <div class="map-heading"><h2 id="research-title">{{network}}</h2><span class="map-count" id="map-count"></span></div>
+              <div class="semantic-toolbar">
+                <label class="context-toggle" title="{{contextHelp}}">
+                  <input type="checkbox" id="context-toggle" aria-controls="plot relation-list" />
+                  <span>{{contextEdges}}</span>
+                </label>
+                <div class="zoom-tools">
+                  <button type="button" data-icon="minus" id="zoom-out" aria-label="{{zoomOut}}" title="{{zoomOut}}"></button>
+                  <button type="button" class="zoom-readout" id="zoom-fit" aria-label="{{fit}}" title="{{fit}}">100%</button>
+                  <button type="button" data-icon="plus" id="zoom-in" aria-label="{{zoomIn}}" title="{{zoomIn}}"></button>
+                </div>
+              </div>
+              <div class="map-actions">
+                <div class="map-switch" role="group" aria-label="{{view}}">
+                <button type="button" id="graph-tab" aria-pressed="true"><span data-icon="network"></span>{{graph}}</button>
+                <button type="button" id="list-tab" aria-pressed="false"><span data-icon="list"></span>{{list}}</button>
+                </div>
+              </div>
+            </header>
+            <div class="plot" id="plot">
+              <div class="research-viewport">
+                <svg id="network" role="group" aria-label="{{graphHelp}}"></svg>
+              </div>
+            </div>
+            <div class="relation-list" id="relation-list" hidden></div>
+            <footer class="map-foot">
+              <div class="plate-caption">
+                <span class="semantic-heading" id="selected-edge-description" aria-live="polite"></span>
+                <span class="semantic-heading chart-preview" id="relation-preview" aria-hidden="true" hidden></span>
+              </div>
+              <button class="map-hint" id="jump-inspector" type="button"><span id="jump-label">{{readEvidence}}</span><span data-icon="down"></span></button>
+            </footer>
+          </section>
+          </details>
+          </div>
+          <section class="inspector" id="inspector" aria-label="{{inspector}}" tabindex="-1">
+            <details id="reader-record" class="reader-disclosure">
+            <summary>{{paperTab}} · {{evidenceTab}}</summary>
+            <header class="inspector-tabs" role="group" aria-label="{{inspector}}">
+              <button id="evidence-tab" type="button" aria-pressed="true"><span data-icon="quote"></span>{{evidenceTab}}</button>
+              <button id="paper-tab" type="button" aria-pressed="false"><span data-icon="paper"></span>{{paperTab}}</button>
+            </header>
+            <div id="inspector-body"></div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

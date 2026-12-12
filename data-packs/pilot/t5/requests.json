@@ -1,0 +1,27 @@
+{
+  "format": "crossroads-domain-acceptance/1",
+  "cases": [
+    {
+      "id": "paged-decode",
+      "domain": "Paged attention kernels for batched decoding",
+      "constraints": [
+        "Serve requests of unequal context length with a KV cache stored in non-contiguous physical pages.",
+        "Investigate decode latency while preserving the attention computation."
+      ]
+    },
+    {
+      "id": "contiguous-decode",
+      "domain": "Paged attention kernels for batched decoding",
+      "constraints": [
+        "The serving interface requires each sequence's KV cache to occupy one physically contiguous allocation.",
+        "The attention kernel cannot use a page table or translate logical token blocks to physical pages."
+      ]
+    }
+  ],
+  "acceptance": [
+    "Start each case with only its domain and deployment constraints. Historical calibration, titles, method identifiers and paper identifiers are not supplied as discovery inputs.",
+    "Select a seed from retrieved bottlenecks and record its rank and the reason for selecting it. A proposed transfer needs a cross-branch step with source locations for both endpoints.",
+    "Separate evidence for a published mechanism from evidence of decode latency in the proposed setting. Record untested conditions and the limits of local prior-work screening.",
+    "Assess the second deployment independently. Report a directly documented interface conflict or unresolved evidence, and retain the sources at both endpoints."
+  ]
+}

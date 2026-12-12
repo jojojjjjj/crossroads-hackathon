@@ -1,0 +1,181 @@
+{
+  "works": [
+    {
+      "paper_id": "arxiv:2309.17453",
+      "title": "Efficient Streaming Language Models with Attention Sinks",
+      "version": "v4",
+      "url": "https://arxiv.org/html/2309.17453v4",
+      "sha256": "6d02f75b566eefce051773fa070ab0416dc9d076eea6a2e418022426aca81c64",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 3.2, rolling cache",
+          "anchor": "S3.SS2",
+          "needle": "four initial tokens",
+          "observation": "StreamingLLM keeps a few initial attention sinks and the most recent KV entries, assigning relative positions within the cache."
+        },
+        {
+          "axis": "workload",
+          "locator": "Appendix C, table 7, StreamEval protocol",
+          "anchor": "A3.T7",
+          "needle": "100 queries",
+          "observation": "Each StreamEval line contains 23 tokens. Accuracy is averaged over 100 samples of 100 queries at specified query–answer distances."
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Appendix C, table 7, rows 100 and 200",
+          "anchor": "A3.T7",
+          "needle": "4+4092",
+          "observation": "On Llama-2-7B-32K-Instruct, at 2,300 tokens of separation the 4+2044 cache gives 0% accuracy and 4+4092 gives 61.60%. At 4,600 tokens, 4+4092 gives 0% and 4+8188 gives 62.75%."
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 4.1, long-stream language modeling",
+          "anchor": "S4.SS1",
+          "needle": "4 million tokens",
+          "observation": "The four-million-token result measures streaming perplexity with a bounded KV cache. Appendix C tests access to distant answers separately."
+        }
+      ],
+      "remaining": "The distance sweep isolates lost access after eviction. It supplies no paired online request-completion P99 or matched total GPU-memory allocation.",
+      "version_date": "2024-04-07"
+    },
+    {
+      "paper_id": "arxiv:2410.10819",
+      "title": "DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads",
+      "version": "v1",
+      "url": "https://arxiv.org/html/2410.10819v1",
+      "sha256": "d00efe25385468b029becff95af20ef7f4bacfa6bd6f6df6d90c6de167629d66",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 2.3, decoding cache layouts",
+          "anchor": "S2.SS3.SSS0.Px3",
+          "needle": "two KV caches",
+          "observation": "Retrieval heads keep all historical KV entries; streaming heads keep sink and recent entries. An offline head assignment determines the policy at inference."
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 3.2, long-context configurations",
+          "anchor": "S3.SS2",
+          "needle": "same KV cache budget",
+          "observation": "For long-context Llama-3-8B, DuoAttention uses 50% retrieval heads, 64 sink tokens and 256 recent tokens. The comparison matches the compressed methods on KV budget."
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Appendix A.2, table 3, Average and PassageRetrieval-en",
+          "anchor": "A1.T3",
+          "needle": "40.21",
+          "observation": "On Llama-3-8B-Instruct-1048K, full attention, StreamingLLM and DuoAttention score 40.08, 32.26 and 40.21 on LongBench average. Their English passage retrieval scores are 81, 49 and 87. Both compressed columns use a 50% KV budget."
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 3.2, NIAH evaluation and figure 6",
+          "anchor": "S3.SS2",
+          "needle": "all sequence depths",
+          "observation": "The authors test needle retrieval by insertion depth and sequence length, reaching 1048K tokens for the context-extended Llama-3-8B model."
+        }
+      ],
+      "remaining": "These task scores and depth tests provide a static-head control. They do not pair mixed-arrival per-request P99 with retrieval outcomes at a common total-device memory cap.",
+      "version_date": "2024-10-14"
+    },
+    {
+      "paper_id": "arxiv:2502.14866",
+      "title": "LServe: Efficient Long-sequence LLM Serving with Unified Sparse Attention",
+      "version": "v2",
+      "url": "https://arxiv.org/html/2502.14866v2",
+      "sha256": "aa9a61a89970f46a0633fb9b6ccfa8a7b90b35d8181bf41c2beb57b94d8d70f9",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 3.3, head classification",
+          "anchor": "S3.SS3.p1",
+          "needle": "sparsity quantile",
+          "observation": "LServe reuses DuoAttention’s calibrated gates to assign retrieval and streaming heads."
+        },
+        {
+          "axis": "memory",
+          "locator": "Section 3.2, two cache layouts",
+          "anchor": "S3.SS2.p2",
+          "needle": "separate KV caches",
+          "observation": "The dense cache stores key statistics for selecting decode pages. A selected-token budget specifies access during attention and leaves total GPU allocation unresolved."
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Section 4.1, table 3, Llama-3-8B RULER",
+          "anchor": "S4.T3",
+          "needle": "LServe-4096",
+          "observation": "At 128K, dense, 4096-token selection and 8192-token selection score 83.8, 81.0 and 81.7 on RULER. At 256K the scores are 79.4, 75.7 and 79.1. These are aggregate benchmark scores."
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 4, table 5, sequence-length columns",
+          "anchor": "S4.T5",
+          "needle": "Decoding Latency",
+          "observation": "Table 5 separates measurements into 4K, 8K, 16K, 32K and 64K context lengths. It gives no mixed-arrival trace or joint input/output-length distribution."
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 4, table 5, 32K column",
+          "anchor": "S4.T5",
+          "needle": "14.86",
+          "observation": "On Llama-2-7B at 32K, Quest and LServe take 3.61 and 2.32 seconds in prefill; decode latencies are 14.86 and 10.24 ms. Quest is marked out of memory at 64K."
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 5.3, page selection overhead",
+          "anchor": "S5.SS3.SSS0.Px1",
+          "needle": "0.24 ms",
+          "observation": "At 128K context with a 4K attention budget, page selection costs 0.24 ms and sparse attention 0.12 ms before amortizing selection over decode steps."
+        }
+      ],
+      "remaining": "The length sweeps and stage timings leave per-request completion P99 on a heterogeneous trace unmeasured in these comparisons.",
+      "version_date": "2025-04-21"
+    },
+    {
+      "paper_id": "arxiv:2406.10774",
+      "title": "Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference",
+      "version": "v2",
+      "url": "https://arxiv.org/html/2406.10774v2",
+      "sha256": "1b3014a9fcf55ee14049c0922711023e7c43737c1848f9b70f965dff7887e8d8",
+      "findings": [
+        {
+          "axis": "intervention",
+          "locator": "Section 3.5, memory accesses",
+          "anchor": "S3.SS5",
+          "needle": "whole KV cache",
+          "observation": "Quest reads per-page key extrema, ranks pages using the current query and computes attention over selected pages. Reduced KV reads can coexist with retained history."
+        },
+        {
+          "axis": "workload",
+          "locator": "Section 4.2.2, passkey placement",
+          "anchor": "S4.SS2.SSS2",
+          "needle": "different depth ratios",
+          "observation": "The experiment places a passkey at varying depths, prefills the passage, then feeds the question token by token. The table aggregates over test placements."
+        },
+        {
+          "axis": "retrieval",
+          "locator": "Section 4, table 1, 10K and 100K rows",
+          "anchor": "S4.T1",
+          "needle": "96%",
+          "observation": "At 10K context and 64-token budget, LongChat-7B obtains 99% passkey accuracy with Quest and 1% with StreamingLLM. At 100K and 1024-token budget, Yarn-Llama-2-7B scores 96% and 1%, respectively."
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 4.3.2, figure 10",
+          "anchor": "S4.SS3.SSS2",
+          "needle": "average latency",
+          "observation": "At 32K with a 2048-token budget, average single-batch decode time per token improves by 1.74× with FP16 weights or 2.23× with four-bit weights over full-cache FlashInfer. The timing excludes sampling."
+        },
+        {
+          "axis": "latency",
+          "locator": "Section 4.3.1, figure 9",
+          "anchor": "S4.F9",
+          "needle": "7.03",
+          "observation": "The isolated self-attention operation speeds up by 7.03× at 32K and 2048-token budget."
+        }
+      ],
+      "remaining": "The passkey protocol establishes a dynamic-page versus static-window comparison. Its quality table and separate decode timings cannot yield mixed-request completion P99 or a distance/P99 curve.",
+      "version_date": "2024-08-26"
+    }
+  ]
+}

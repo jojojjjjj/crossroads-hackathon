@@ -1,0 +1,111 @@
+{
+  "target_method_id": "arxiv:2312.05516#multi-token-paged-attention",
+  "candidate_method_id": "arxiv:2309.06180#paged-block-attention",
+  "reviewed_documents": {
+    "arxiv:2312.05516": "6dd60a612bf1f09dae404a0bc0a919bc7675515bf2ad95289c0b0e914df01589",
+    "arxiv:2309.06180": "6f042828c832fdfde3f36a0ef8ffb48988a99a4766234338fff0f14b91abb50f"
+  },
+  "search": {
+    "terms": [
+      "non-contiguous",
+      "pagedattention",
+      "block table",
+      "attention kernel",
+      "paged",
+      "virtual memory",
+      "KV cache"
+    ],
+    "focus": [
+      "arxiv:2312.05516",
+      "arxiv:2309.06180"
+    ],
+    "date_to": "2026-11-21"
+  },
+  "question_id": "contiguous-decode",
+  "question": "Can the reviewed non-contiguous KV access path be deployed unchanged when each sequence must occupy one contiguous physical allocation and the kernel ABI forbids block-table translation?",
+  "dimensions": [
+    {
+      "id": "contiguous_storage",
+      "requirement": "Keep every sequence in one contiguous physical allocation under the required interface.",
+      "required": true,
+      "checks": [
+        {
+          "id": "contiguous_per_sequence",
+          "field": "guarantees_one_contiguous_physical_allocation_per_sequence",
+          "op": "eq",
+          "expected": true,
+          "unit": "boolean",
+          "scope": {
+            "implementation": "vLLM PagedAttention v1",
+            "stage": "single-query generation",
+            "object": "a request's historical KV blocks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "no_block_translation",
+      "requirement": "Run the kernel without translating logical KV blocks to physical pages.",
+      "required": true,
+      "checks": [
+        {
+          "id": "forbid_indirection",
+          "field": "uses_per_request_logical_to_physical_block_table",
+          "op": "eq",
+          "expected": false,
+          "unit": "boolean",
+          "scope": {
+            "implementation": "vLLM PagedAttention v1",
+            "stage": "single-query generation",
+            "object": "a request's historical KV blocks"
+          }
+        }
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "candidate_method_id": "arxiv:2309.06180#paged-block-attention",
+      "check_id": "contiguous_per_sequence",
+      "field": "guarantees_one_contiguous_physical_allocation_per_sequence",
+      "unit": "boolean",
+      "value": false,
+      "scope": {
+        "implementation": "vLLM PagedAttention v1",
+        "stage": "single-query generation",
+        "object": "a request's historical KV blocks"
+      },
+      "evidence_ids": [
+        "arxiv:2309.06180#evidence:block-layout",
+        "arxiv:2309.06180#evidence:block-management"
+      ],
+      "rationale": "The published allocation policy permits a sequence to span separate physical blocks. The single GPU pool in Section 4.2 is subdivided and supplies no per-sequence physical-contiguity guarantee; a separately forced contiguous placement would be a different policy.",
+      "experiment_id": null
+    },
+    {
+      "candidate_method_id": "arxiv:2309.06180#paged-block-attention",
+      "check_id": "forbid_indirection",
+      "field": "uses_per_request_logical_to_physical_block_table",
+      "unit": "boolean",
+      "value": true,
+      "scope": {
+        "implementation": "vLLM PagedAttention v1",
+        "stage": "single-query generation",
+        "object": "a request's historical KV blocks"
+      },
+      "evidence_ids": [
+        "arxiv:2309.06180#evidence:block-management"
+      ],
+      "rationale": "Section 4.2 specifies a per-request block table. Adjacent physical blocks could occur by chance but the published access path still uses logical-to-physical block mapping.",
+      "experiment_id": null
+    }
+  ],
+  "domain_constraints": {
+    "The serving interface requires each sequence's KV cache to occupy one physically contiguous allocation.": [
+      "contiguous_storage"
+    ],
+    "The attention kernel cannot use a page table or translate logical token blocks to physical pages.": [
+      "no_block_translation"
+    ]
+  }
+}

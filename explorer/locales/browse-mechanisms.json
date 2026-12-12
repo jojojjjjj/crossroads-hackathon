@@ -1,0 +1,120 @@
+[
+  {
+    "branch": "KV缓存与复用", "topic": "裁剪与预算",
+    "children": [
+      { "key": "attention-based-retention", "zh": "按注意力选择历史位置", "en": "Attention-based token retention",
+        "methods": ["arxiv:2305.17118#importance-window", "arxiv:2306.14048#heavy-hitter-eviction", "arxiv:2404.14469#prompt-tail-voting"] },
+      { "key": "head-and-layer-cache-policies", "zh": "按头或层配置缓存", "en": "Per-head and per-layer cache policies",
+        "methods": ["arxiv:2310.01801#head-profile-policy", "arxiv:2406.02069#layer-pyramid-budget", "arxiv:2407.11550#per-head-adaptive-budget"] }
+    ]
+  },
+  {
+    "branch": "KV缓存与复用", "topic": "跨请求复用",
+    "children": [
+      { "key": "shared-prefix-reuse", "zh": "共享前缀复用", "en": "Shared-prefix reuse",
+        "methods": ["arxiv:2312.07104#radix-prefix-reuse", "arxiv:2402.05099#batch-shared-prefix-attention"] },
+      { "key": "reusable-prompt-segments", "zh": "提示片段复用", "en": "Reusable prompt segments",
+        "methods": ["arxiv:2311.04934#module-state-reuse", "arxiv:2405.16444#selective-chunk-recompute"] }
+    ]
+  },
+  {
+    "branch": "KV缓存与复用", "topic": "低比特表示",
+    "children": [
+      { "key": "direct-kv-quantization", "zh": "键值张量直接量化", "en": "Direct KV tensor quantization",
+        "methods": ["arxiv:2401.18079#pre-rope-key-quantization", "arxiv:2402.02750#asymmetric-quantization"] },
+      { "key": "residual-coding-and-correction", "zh": "残差编码与误差校正", "en": "Residual coding and error correction",
+        "methods": ["arxiv:2403.05527#residual-correction", "arxiv:2501.19392#layer-predictive-residual"] }
+    ]
+  },
+  {
+    "branch": "在线服务调度", "topic": "组批与队列",
+    "children": [
+      { "key": "chunked-prefill-batching", "zh": "分块预填充混批", "en": "Chunked prefill with decode batching",
+        "methods": ["arxiv:2308.16369#sarathi-piggyback", "arxiv:2401.08671#fastgen-splitfuse", "arxiv:2403.02310#sarathi-stallfree"] },
+      { "key": "iteration-level-scheduling", "zh": "迭代级调度", "en": "Iteration-level scheduling",
+        "methods": ["arxiv:2305.05920#fastserve-mlfq", "proceedings:conference:osdi22:presentation:yu#orca-iteration"] }
+    ]
+  },
+  {
+    "branch": "在线服务调度", "topic": "阶段分离",
+    "children": [
+      { "key": "phase-specific-pools", "zh": "按阶段配置资源池", "en": "Phase-specific resource pools",
+        "methods": ["arxiv:2311.18677#split-pd", "arxiv:2401.09670#dist-pd", "arxiv:2401.11181#tetri-pd"] },
+      { "key": "inter-stage-kv-transfer", "zh": "阶段间键值传输", "en": "Inter-stage KV transfer",
+        "methods": ["arxiv:2408.08147#pdserve-transfer", "proceedings:conference:fast25:presentation:qin#mooncake-store"] }
+    ]
+  },
+  {
+    "branch": "在线服务调度", "topic": "弹性与多设备",
+    "children": [
+      { "key": "request-state-migration", "zh": "请求状态迁移", "en": "Request state migration",
+        "methods": ["arxiv:2311.15566#spotserve-recovery", "arxiv:2406.03243#llumnix-migration"] }
+    ]
+  },
+  {
+    "branch": "在线服务调度", "topic": "多目标调度",
+    "children": [
+      { "key": "tenant-fair-scheduling", "zh": "多租户公平调度", "en": "Fair scheduling across tenants",
+        "methods": ["arxiv:2401.00588#vtc", "arxiv:2501.14312#dlpm"] }
+    ]
+  },
+  {
+    "branch": "投机解码", "topic": "verification-and-acceptance",
+    "children": [
+      { "key": "relaxed-verification", "zh": "宽松验收规则", "en": "Relaxed acceptance rules",
+        "methods": ["arxiv:1811.03115#blockwise-approx", "arxiv:2203.16487#specdec", "arxiv:2501.19309#judge"] },
+      { "key": "rejection-sampling", "zh": "拒绝采样与分布校正", "en": "Rejection sampling and distribution correction",
+        "methods": ["arxiv:2211.17192#leviathan-sampling", "arxiv:2302.01318#chen-sampling"] }
+    ]
+  },
+  {
+    "branch": "投机解码", "topic": "draft-generation",
+    "children": [
+      { "key": "multi-head-drafting", "zh": "多解码头草稿", "en": "Multi-head drafting",
+        "methods": ["arxiv:2401.10774#medusa-heads", "arxiv:2402.05109#hydra"] },
+      { "key": "hidden-state-drafting", "zh": "隐藏状态驱动草稿", "en": "Hidden-state-conditioned drafting",
+        "methods": ["arxiv:2401.15077#eagle-tree", "arxiv:2403.09919#redrafter", "arxiv:2503.01840#eagle3"] },
+      { "key": "ngram-candidates", "zh": "检索匹配的候选序列", "en": "Matched candidate sequences",
+        "methods": ["arxiv:2311.08252#rest", "arxiv:2402.02057#lookahead"] }
+    ]
+  },
+  {
+    "branch": "投机解码", "topic": "early-exit-and-self-speculation",
+    "children": [
+      { "key": "layer-skipping", "zh": "跳层草稿", "en": "Layer-skipping drafts",
+        "methods": ["arxiv:2309.08168#draft-verify", "arxiv:2410.06916#swift"] },
+      { "key": "intermediate-layer-exit", "zh": "中间层退出", "en": "Intermediate-layer exits",
+        "methods": ["arxiv:2207.07061#calm", "arxiv:2404.16710#layerskip-exit", "arxiv:2404.18911#kangaroo"] }
+    ]
+  },
+  {
+    "branch": "投机解码", "topic": "trees-and-budgets",
+    "children": [
+      { "key": "candidate-tree-verification", "zh": "候选树验证", "en": "Candidate tree verification",
+        "methods": ["arxiv:2305.09781#specinfer-tree", "arxiv:2402.12374#sequoia", "arxiv:2406.16858#eagle2-tree"] },
+      { "key": "speculation-length-control", "zh": "投机长度控制", "en": "Speculation length control",
+        "methods": ["arxiv:2405.04304#disco", "arxiv:2406.14066#turbospec"] }
+    ]
+  },
+  {
+    "branch": "注意力内核", "topic": "mask-and-layout-interfaces",
+    "children": [
+      { "key": "programmable-masks", "zh": "掩码表示与编译", "en": "Mask representations and compilation",
+        "methods": ["arxiv:2410.01359#column-mask", "arxiv:2412.05496#flex-mask-compiler"] }
+    ]
+  },
+  {
+    "branch": "注意力内核", "topic": "tiling-and-partitioning",
+    "children": [
+      { "key": "io-aware-gpu-tiling", "zh": "访存感知的 GPU 分块", "en": "IO-aware GPU tiling",
+        "methods": ["arxiv:2205.14135#tiled-exact-attention", "arxiv:2307.08691#partitioned-tiled-attention"] }
+    ]
+  },
+  {
+    "branch": "共同基础", "topic": "kv-heads-and-representations",
+    "children": [
+      { "key": "shared-kv-heads", "zh": "共享键值头", "en": "Shared KV heads",
+        "methods": ["arxiv:1911.02150#multi-query-attention", "arxiv:2305.13245#grouped-query-attention"] }
+    ]
+  }
+]

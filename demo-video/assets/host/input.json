@@ -1,0 +1,432 @@
+[
+ [
+  5.062,
+  [
+   "› $re",
+   ""
+  ],
+  5,
+  0,
+  false
+ ],
+ [
+  5.146,
+  [
+   "› $resea",
+   ""
+  ],
+  8,
+  0,
+  false
+ ],
+ [
+  5.227,
+  [
+   "› $research",
+   ""
+  ],
+  11,
+  0,
+  false
+ ],
+ [
+  5.33,
+  [
+   "› $research-tr",
+   ""
+  ],
+  14,
+  0,
+  false
+ ],
+ [
+  5.421,
+  [
+   "› $research-trans",
+   ""
+  ],
+  17,
+  0,
+  false
+ ],
+ [
+  5.483,
+  [
+   "› $research-transfer",
+   ""
+  ],
+  20,
+  0,
+  false
+ ],
+ [
+  5.548,
+  [
+   "› $research-transfer C",
+   ""
+  ],
+  22,
+  0,
+  false
+ ],
+ [
+  5.563,
+  [
+   "› $research-transfer Ca",
+   ""
+  ],
+  23,
+  0,
+  false
+ ],
+ [
+  5.636,
+  [
+   "› $research-transfer Can f",
+   ""
+  ],
+  26,
+  0,
+  false
+ ],
+ [
+  5.72,
+  [
+   "› $research-transfer Can flas",
+   ""
+  ],
+  29,
+  0,
+  false
+ ],
+ [
+  5.805,
+  [
+   "› $research-transfer Can flashca",
+   ""
+  ],
+  32,
+  0,
+  false
+ ],
+ [
+  5.89,
+  [
+   "› $research-transfer Can flashcard",
+   ""
+  ],
+  35,
+  0,
+  false
+ ],
+ [
+  5.976,
+  [
+   "› $research-transfer Can flashcard sch",
+   ""
+  ],
+  38,
+  0,
+  false
+ ],
+ [
+  6.067,
+  [
+   "› $research-transfer Can flashcard schedu",
+   ""
+  ],
+  41,
+  0,
+  false
+ ],
+ [
+  6.163,
+  [
+   "› $research-transfer Can flashcard schedulin",
+   ""
+  ],
+  44,
+  0,
+  false
+ ],
+ [
+  6.241,
+  [
+   "› $research-transfer Can flashcard scheduling h",
+   ""
+  ],
+  47,
+  0,
+  false
+ ],
+ [
+  6.325,
+  [
+   "› $research-transfer Can flashcard scheduling help",
+   ""
+  ],
+  50,
+  0,
+  false
+ ],
+ [
+  6.407,
+  [
+   "› $research-transfer Can flashcard scheduling help ti",
+   ""
+  ],
+  53,
+  0,
+  false
+ ],
+ [
+  6.491,
+  [
+   "› $research-transfer Can flashcard scheduling help time",
+   ""
+  ],
+  56,
+  0,
+  false
+ ],
+ [
+  6.579,
+  [
+   "› $research-transfer Can flashcard scheduling help time sta",
+   ""
+  ],
+  59,
+  0,
+  false
+ ],
+ [
+  6.659,
+  [
+   "› $research-transfer Can flashcard scheduling help time standi",
+   ""
+  ],
+  62,
+  0,
+  false
+ ],
+ [
+  6.746,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   ""
+  ],
+  65,
+  0,
+  false
+ ],
+ [
+  6.826,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing rem",
+   ""
+  ],
+  68,
+  0,
+  false
+ ],
+ [
+  6.919,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing remind",
+   ""
+  ],
+  71,
+  0,
+  false
+ ],
+ [
+  7.06,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders"
+  ],
+  11,
+  1,
+  false
+ ],
+ [
+  7.132,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? C"
+  ],
+  14,
+  1,
+  false
+ ],
+ [
+  7.213,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Comp"
+  ],
+  17,
+  1,
+  false
+ ],
+ [
+  7.295,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare"
+  ],
+  20,
+  1,
+  false
+ ],
+ [
+  7.399,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare wi"
+  ],
+  23,
+  1,
+  false
+ ],
+ [
+  7.475,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with"
+  ],
+  26,
+  1,
+  false
+ ],
+ [
+  7.562,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with fix"
+  ],
+  29,
+  1,
+  false
+ ],
+ [
+  7.651,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with fixed"
+  ],
+  32,
+  1,
+  false
+ ],
+ [
+  7.747,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with fixed tim"
+  ],
+  35,
+  1,
+  false
+ ],
+ [
+  7.828,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with fixed timing"
+  ],
+  38,
+  1,
+  false
+ ],
+ [
+  7.916,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with fixed timing at"
+  ],
+  41,
+  1,
+  false
+ ],
+ [
+  8.008,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with fixed timing at th"
+  ],
+  44,
+  1,
+  false
+ ],
+ [
+  8.104,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with fixed timing at the s"
+  ],
+  47,
+  1,
+  false
+ ],
+ [
+  8.183,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with fixed timing at the same"
+  ],
+  50,
+  1,
+  false
+ ],
+ [
+  8.264,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with fixed timing at the same pr"
+  ],
+  53,
+  1,
+  false
+ ],
+ [
+  8.357,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with fixed timing at the same promp"
+  ],
+  56,
+  1,
+  false
+ ],
+ [
+  8.444,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with fixed timing at the same prompt b"
+  ],
+  59,
+  1,
+  false
+ ],
+ [
+  8.533,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with fixed timing at the same prompt budg"
+  ],
+  62,
+  1,
+  false
+ ],
+ [
+  8.625,
+  [
+   "› $research-transfer Can flashcard scheduling help time standing",
+   "  reminders? Compare with fixed timing at the same prompt budget."
+  ],
+  65,
+  1,
+  false
+ ]
+]
